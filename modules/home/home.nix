@@ -16,9 +16,19 @@ in {
     ./zsh.nix
     ./zen.nix
     ./waybar.nix
+    ./veila.nix
   ];
+
   config = lib.mkMerge [
     {
+      nixpkgs.overlays = [
+        (final: prev: {
+          unstable = import inputs.nixpkgs-unstable {
+            system = prev.stdenv.hostPlatform.system;
+            config.allowUnfree = true;
+          };
+        })
+      ];
       home = {
         packages = with pkgs;
           [
@@ -46,6 +56,7 @@ in {
           "fastfetch"
           "matuwall"
           "tmux"
+          "veila"
           "wofi"
           "wallp"
           "starship.toml"

@@ -170,6 +170,7 @@ static const Key keys[] = {
 	{ 0,                         XKB_KEY_XF86AudioPlay,            spawn,            {.v = play_pause}},
 	{ MODKEY,                    XKB_KEY_s,                        spawn,            {.v = grimfullcmd} },
 	{ MODKEY,                    XKB_KEY_space,                    spawn,            SHCMD("pkill wofi || wofi --show drun") },
+	{ MODKEY|WLR_MODIFIER_ALT,   XKB_KEY_l,                        spawn,            SHCMD("veila lock")},
 	{ MODKEY,                    XKB_KEY_Return,                   spawn,            {.v = termcmd} },
 	{ MODKEY,                    XKB_KEY_b,                        spawn,            {.v = browsercmd} },
     { MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_B,                        toggleblur,       {0} },

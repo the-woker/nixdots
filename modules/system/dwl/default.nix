@@ -112,6 +112,7 @@ in {
     dwlPatch
   ];
 
+  security.pam.services.veila = {};
   xdg.portal = {
     enable = true;
     wlr.enable = true;
@@ -123,6 +124,9 @@ in {
   programs.waybar.enable = true;
 
   environment.loginShellInit = ''
-    [ "$(tty)" = /dev/tty1 ] && exec dwl
+    if [ "$(tty)" = /dev/tty1 ]; then
+      dwl -s 'dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=dwl && systemctl --user restart veilad.service veila.service && veila lock --wait-ready'
+      systemctl --user stop veila.service veilad.service
+    fi
   '';
 }

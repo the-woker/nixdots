@@ -48,6 +48,7 @@
       url = "github:the-woker/grub-theme";
       flake = false;
     };
+    veila.url = "github:naurissteins/Veila";
   };
 
   outputs = {
