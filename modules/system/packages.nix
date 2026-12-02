@@ -5,6 +5,39 @@
   ...
 }: let
   targetSystem = pkg: pkg.packages.x86_64-linux.default;
+  bt-connect = pkgs.writeShellApplication {
+    name = "bt-connect";
+
+    runtimeInputs = with pkgs; [
+      bluez
+      gnugrep
+      coreutils
+    ];
+
+    text = ''
+      DEVICE="''${1:-}"
+
+      if [[ -z "$DEVICE" ]]; then
+        echo "Usage: $(basename "$0") <MAC_ADDRESS>" >&2
+        exit 1
+      fi
+
+      if [[ ! "$DEVICE" =~ ^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$ ]]; then
+        echo "Error: Invalid MAC address format '$DEVICE'." >&2
+        exit 1
+      fi
+
+      bluetoothctl power on >/dev/null
+
+      if bluetoothctl info "$DEVICE" | grep -q "Connected: yes"; then
+        bluetoothctl disconnect "$DEVICE"
+        sleep 1
+        bluetoothctl connect "$DEVICE"
+      else
+        bluetoothctl connect "$DEVICE"
+      fi
+    '';
+  };
 in {
   nixpkgs.overlays = [
     inputs.matuwall.overlays.default
@@ -113,6 +146,7 @@ in {
       spotifywm
       pdfminer
       fd
+      bt-connect
     ]
     ++ (with pkgs.unstable; [
       matuwall

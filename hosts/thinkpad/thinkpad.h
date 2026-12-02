@@ -27,7 +27,7 @@ static int blur_enabled = 1;
 
 /* Autostart */
 static const char *const autostart[] = {
-	"bluetoothctl", "connect", "9C:DE:F0:52:E1:0B", NULL,
+	"bt-connect", "9C:DE:F0:52:E1:0B", NULL,
 	"waybar", NULL,
 	"awww-daemon", NULL,
 	"mpris-proxy", NULL,
@@ -214,7 +214,7 @@ static const Key keys[] = {
 	TAGKEYS(          XKB_KEY_7, 6),
 	TAGKEYS(          XKB_KEY_8, 7),
 	TAGKEYS(          XKB_KEY_9, 8),
-	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_q,                        quit,             {0} },
+	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_q,                        spawn,            SHCMD("killall -9 zsh") },
 
 	/* Ctrl-Alt-Backspace and Ctrl-Alt-Fx used to be handled by X server */
 	{ WLR_MODIFIER_CTRL|WLR_MODIFIER_ALT,XKB_KEY_BackSpace,        quit,             {0} },
