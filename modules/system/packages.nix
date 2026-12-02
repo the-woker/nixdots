@@ -113,7 +113,6 @@ in {
       spotifywm
       pdfminer
       fd
-      gimp
     ]
     ++ (with pkgs.unstable; [
       matuwall
