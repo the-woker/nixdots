@@ -7,22 +7,26 @@
   cfg = settings.systemSettings.font;
 in {
   config = lib.mkIf cfg.enable {
-    hardware.bluetooth = {
-      enable = true;
-      powerOnBoot = true;
-      settings.General = {
-        experimental = true; # show battery
-
-        Privacy = "device";
-        JustWorksRepairing = "always";
-        Class = "0x000100";
-        FastConnectable = true;
-      };
-    };
-
     hardware = {
       xone.enable = true;
       xpadneo.enable = true;
+      bluetooth = {
+        enable = true;
+        powerOnBoot = true;
+        settings = {
+          Policy = {
+            AutoEnable = true;
+          };
+          General = {
+            experimental = true; # show battery
+
+            Privacy = "device";
+            JustWorksRepairing = "always";
+            Class = "0x000100";
+            FastConnectable = true;
+          };
+        };
+      };
     };
     boot = {
       extraModulePackages = with config.boot.kernelPackages; [xpadneo];
