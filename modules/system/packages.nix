@@ -88,7 +88,7 @@ in {
       psmisc
       yt-dlp
       awww
-      nvtopPackages.nvidia
+      nvtop
       lm_sensors
       dmidecode
       wine
@@ -113,6 +113,7 @@ in {
       spotifywm
       pdfminer
       fd
+      gimp
     ]
     ++ (with pkgs.unstable; [
       matuwall

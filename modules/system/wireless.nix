@@ -32,27 +32,41 @@ in {
     };
 
     security.rtkit.enable = true;
-    services.pipewire = {
-      enable = true;
-      alsa = {
+    services = {
+      pipewire = {
+        wireplumber.extraConfig."10-bluez" = {
+          "monitor.bluez.properties" = {
+            "bluez5.enable-sbc-xq" = true;
+            "bluez5.enable-msbc" = true;
+            "bluez5.codecs" = [
+              "ldac"
+              "aptx"
+              "aptx_hd"
+              "aac"
+              "sbc"
+            ];
+          };
+        };
         enable = true;
-        support32Bit = true;
+        alsa = {
+          enable = true;
+          support32Bit = true;
+        };
+        pulse.enable = true;
       };
-      pulse.enable = true;
-    };
+      blueman.enable = true;
+      avahi = {
+        enable = true;
+        nssmdns4 = true;
+        openFirewall = true;
 
-    services.blueman.enable = true;
-    services.avahi = {
-      enable = true;
-      nssmdns4 = true;
-      openFirewall = true;
-
-      settings = {
-        publish = {
-          disable-publishing = false;
-          disable-user-service-publishing = false;
-          publish-addresses = true;
-          publish-workstation = true;
+        settings = {
+          publish = {
+            disable-publishing = false;
+            disable-user-service-publishing = false;
+            publish-addresses = true;
+            publish-workstation = true;
+          };
         };
       };
     };

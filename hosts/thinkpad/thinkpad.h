@@ -31,6 +31,7 @@ static const char *const autostart[] = {
 	"waybar", NULL,
 	"awww-daemon", NULL,
 	"mpris-proxy", NULL,
+	"awww img ../berserk.png", NULL,
 	NULL /* terminate */
 };
 
@@ -56,7 +57,7 @@ static const Layout layouts[] = {
  * due to https://gitlab.freedesktop.org/xorg/xserver/-/issues/899 */
 static const MonitorRule monrules[] = {
 	/* name       mfact  nmaster scale layout       rotate/reflect              x   y   resx resy rate    mode adaptive */
-	{ "eDP-1",       0.55f, 1,      1,    &layouts[0], WL_OUTPUT_TRANSFORM_NORMAL, -1, -1, 1920,   1080,   60.0f,   0,   1 },
+	{ "eDP-1",       0.55f, 1,      1,    &layouts[0], WL_OUTPUT_TRANSFORM_NORMAL, -1, -1, 1920,   1080,   60.0f,   0,   0 },
 };
 
 /* keyboard */
@@ -137,7 +138,6 @@ tagandview(const Arg *arg)
 /* commands */
 static const char *termcmd[]    = { "ghostty", NULL };
 static const char *browsercmd[] = { "zen", NULL };
-static const char *wallcmd[]    = { "matuwall", NULL };
 
 static const char *upvol[]      = { "wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SINK@", "2%+", NULL };
 static const char *downvol[]    = { "wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "2%-", NULL };
@@ -150,7 +150,9 @@ static const char *brightdown[] = { "brightnessctl", "s", "5%-", NULL};
 static const char *play_prev[]      = { "playerctl", "previous", NULL};
 static const char *play_pause[]      = { "playerctl", "play-pause", NULL};
 static const char *play_next[]      = { "playerctl", "next", NULL};
-static const char *grimcmd[]    = { "/bin/sh", "-c", "grim -g \"$(slurp)\" \"$HOME/Screenshots/$(date '+%Y-%m-%d %H:%M:%S').png\"", NULL };
+static const char *slurp[]    = { "/bin/sh", "-c", "grim -g \"$(slurp)\" \"$HOME/Screenshots/$(date '+%Y-%m-%d %H:%M:%S').png\"", NULL };
+static const char *grimfullcmd[] = { "/bin/sh", "-c", "grim \"$HOME/Screenshots/$(date '+%Y-%m-%d_%H-%M-%S').png\"", NULL };
+
 
 #include "shifttag.c"
 static const Key keys[] = {
@@ -166,9 +168,8 @@ static const Key keys[] = {
 	{ 0,                         XKB_KEY_F10,                      spawn,            {.v = play_pause} },
 	{ 0,                         XKB_KEY_F11,                      spawn,            {.v = play_next} },
 	{ 0,                         XKB_KEY_XF86AudioPlay,            spawn,            {.v = play_pause}},
-	{ MODKEY,                    XKB_KEY_s,                        spawn,            {.v = grimcmd} },
+	{ MODKEY,                    XKB_KEY_s,                        spawn,            {.v = grimfullcmd} },
 	{ MODKEY,                    XKB_KEY_space,                    spawn,            SHCMD("pkill wofi || wofi --show drun") },
-	{ MODKEY,                    XKB_KEY_w,                        spawn,            {.v = wallcmd} },
 	{ MODKEY,                    XKB_KEY_Return,                   spawn,            {.v = termcmd} },
 	{ MODKEY,                    XKB_KEY_b,                        spawn,            {.v = browsercmd} },
     { MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_B,                        toggleblur,       {0} },

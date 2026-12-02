@@ -28,6 +28,7 @@ static const char *const autostart[] = {
 	"waybar", NULL,
 	"awww-daemon", NULL,
 	"mpris-proxy", NULL,
+	"awww img ../berserk.png", NULL,
 	NULL /* terminate */
 };
 
@@ -125,7 +126,6 @@ static const enum libinput_config_tap_button_map button_map = LIBINPUT_CONFIG_TA
 /* commands */
 static const char *termcmd[]    = { "ghostty", NULL };
 static const char *browsercmd[] = { "zen", NULL };
-static const char *wallcmd[]    = { "matuwall", NULL };
 
 static const char *upvol[]      = { "wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SINK@", "2%+", NULL };
 static const char *downvol[]    = { "wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "2%-", NULL };
@@ -147,7 +147,6 @@ static const Key keys[] = {
 	{ 0,                         XKB_KEY_XF86AudioPlay,            spawn,            {.v = play_pause} },
 	{ 0,                         XKB_KEY_XF86AudioNext,            spawn,            {.v = next} },
 	{ MODKEY,                    XKB_KEY_space,                    spawn,            SHCMD("pkill wofi || wofi --show drun") },
-	{ MODKEY,                    XKB_KEY_w,                        spawn,            {.v = wallcmd} },
 	{ MODKEY,                    XKB_KEY_Return,                   spawn,            {.v = termcmd} },
 	{ MODKEY,                    XKB_KEY_b,                        spawn,            {.v = browsercmd} },
     { MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_B,                        toggleblur,       {0} },

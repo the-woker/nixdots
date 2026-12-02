@@ -1,4 +1,7 @@
 {...}: let
+  primary-accent = "#d40000";
+  secondary-accent = "#850505";
+  third-accent = "#c40606";
 in {
   programs.waybar = {
     enable = true;
@@ -29,7 +32,7 @@ in {
       }
 
       #tags button {
-        color: #850505;
+        color: ${secondary-accent};
         background-color: transparent;
         border: none;
         border-radius: 4px;
@@ -39,11 +42,11 @@ in {
       }
 
       #tags button.occupied:not(.focused) {
-        color: #b00707;
+        color: ${third-accent};
       }
 
       #tags button.focused {
-        color: #d40000;
+        color: ${primary-accent};
       }
 
       #tags button:hover {
@@ -54,7 +57,7 @@ in {
 
       #mpris {
         background-color: #0a0a0a;
-        color: #d40000;
+        color: ${primary-accent};
         border: 1px solid #242424;
         border-radius: 6px;
         padding: 0px 10px;
@@ -64,7 +67,7 @@ in {
       }
 
       #mpris.paused {
-        color: #850505;
+        color: ${secondary-accent};
       }
 
       #clock,
@@ -75,7 +78,7 @@ in {
       #custom-reload,
       #custom-power {
         background-color: #0a0a0a;
-        color: #d40000;
+        color: ${primary-accent};
         border: 1px solid #242424;
         border-radius: 6px;
         padding: 0px 10px;
@@ -85,12 +88,12 @@ in {
       }
 
       #custom-reload {
-        color: #d40000;
+        color: ${primary-accent};
       }
 
       #custom-power {
         padding: 0px 8px;
-        color: #d40000;
+        color: ${primary-accent};
         font-size: 13px;
       }
     '';
