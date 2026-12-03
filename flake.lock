@@ -209,6 +209,22 @@
         "type": "github"
       }
     },
+    "nixpkgs_10": {
+      "locked": {
+        "lastModified": 1789426278,
+        "narHash": "sha256-GnotcvKtbTMnoVx6G4E7ZdUX6487Dky74dqq3pU7iRk=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "efe6f071ede9d21c37462d2d6682d5e670099684",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1764521362,
@@ -323,16 +339,16 @@
     },
     "nixpkgs_9": {
       "locked": {
-        "lastModified": 1789426278,
-        "narHash": "sha256-GnotcvKtbTMnoVx6G4E7ZdUX6487Dky74dqq3pU7iRk=",
+        "lastModified": 1764521362,
+        "narHash": "sha256-M101xMtWdF1eSD0xhiR8nG8CXRlHmv6V+VoY65Smwf4=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "efe6f071ede9d21c37462d2d6682d5e670099684",
+        "rev": "871b9fd269ff6246794583ce4ee1031e1da71895",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-unstable",
+        "ref": "25.11",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -374,6 +390,24 @@
         "type": "github"
       }
     },
+    "quad": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_9"
+      },
+      "locked": {
+        "lastModified": 1796319219,
+        "narHash": "sha256-WOyyZCiVaWO1mBzuOnZR8HaK5qMhDXePqWPn/xuAq6k=",
+        "owner": "the-woker",
+        "repo": "quad",
+        "rev": "c1839de6490bda969a6ba6503743923bc6bbfcde",
+        "type": "github"
+      },
+      "original": {
+        "owner": "the-woker",
+        "repo": "quad",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "configs-main": "configs-main",
@@ -390,6 +424,7 @@
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nu": "nu",
         "nvim": "nvim",
+        "quad": "quad",
         "sops-nix": "sops-nix",
         "veila": "veila",
         "zen-browser": "zen-browser"
@@ -417,7 +452,7 @@
     },
     "veila": {
       "inputs": {
-        "nixpkgs": "nixpkgs_9"
+        "nixpkgs": "nixpkgs_10"
       },
       "locked": {
         "lastModified": 1795606222,

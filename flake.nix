@@ -40,6 +40,7 @@
       url = "github:the-woker/configs/thinkpad";
       flake = false;
     };
+    quad.url = "github:the-woker/quad";
     nvim.url = "github:the-woker/nvim";
     fetch.url = "github:areofyl/fetch";
     matuwall.url = "github:naurissteins/Matuwall";
