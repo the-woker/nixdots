@@ -1,8 +1,4 @@
-{
-  lib,
-  settings,
-  ...
-}: {
+{settings, ...}: {
   nixpkgs.config.allowUnfree = true;
 
   zramSwap = {
