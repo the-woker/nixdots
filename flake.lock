@@ -3,11 +3,11 @@
     "configs-main": {
       "flake": false,
       "locked": {
-        "lastModified": 1796234692,
-        "narHash": "sha256-bALnQOQkYWUJC7AEavZ9Igyacy3xmQyDbVvgI3cJITg=",
+        "lastModified": 1796403236,
+        "narHash": "sha256-uxcp+/j8o/czc2Ajl1OPckjkvTsBi/McBnI+wZOxs64=",
         "owner": "the-woker",
         "repo": "configs",
-        "rev": "909a4f6b95a93ada133f898731d5324d07a498ce",
+        "rev": "fda80203560b847c2baf632c8084ceb6f40b84ce",
         "type": "github"
       },
       "original": {
@@ -19,11 +19,11 @@
     "configs-thinkpad": {
       "flake": false,
       "locked": {
-        "lastModified": 1796240301,
-        "narHash": "sha256-iUP6JdAwjMJ/hRAX4KcdptAX12sdoDks5hTqAx0M980=",
+        "lastModified": 1796403180,
+        "narHash": "sha256-uv1xAuaA1aZWs6iGQu63rGjTZcJbVmP9BOY4eq82zLQ=",
         "owner": "the-woker",
         "repo": "configs",
-        "rev": "04efdf7b9087fccd4e80275ea4203b600fdde95b",
+        "rev": "17d4dbbf926c9a01aad09caa7b1e0858039e142f",
         "type": "github"
       },
       "original": {
@@ -76,11 +76,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1794516764,
-        "narHash": "sha256-rgKJmdRJ3OcqQbHF7PA2XNA8tT2M4sbnAv4OudmqGeU=",
+        "lastModified": 1796403833,
+        "narHash": "sha256-r4HIZjCK1+20hEosDTaRbX5VMW7bp/YMKoIGr3BkmDE=",
         "owner": "the-woker",
         "repo": "fibpass",
-        "rev": "6e076ea86df5537cf87e8f914965c26d935015ce",
+        "rev": "4684f39408d765d3099b1290df354f1c5023c91f",
         "type": "github"
       },
       "original": {
@@ -149,11 +149,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1794629830,
-        "narHash": "sha256-3g6qBw7SQa0wZLzYyfFD18tQE04kss3KfacKEU9SySI=",
+        "lastModified": 1796403902,
+        "narHash": "sha256-PXBLKIWOmbavBI071LRtE6m1e85nLHOkchM49rMD+eA=",
         "owner": "the-woker",
         "repo": "newp",
-        "rev": "c465e04f10eee594ba914a7cd1a84191af246dee",
+        "rev": "1ce6d758b582de3c32bdf22ee17f5dfaf9f109f9",
         "type": "github"
       },
       "original": {
@@ -358,11 +358,11 @@
         "nixpkgs": "nixpkgs_6"
       },
       "locked": {
-        "lastModified": 1795464220,
-        "narHash": "sha256-+wsWHFe1fiSmgz6BFaBZjWQaRQHnLQ3Ay1TBNwBWnFA=",
+        "lastModified": 1796403967,
+        "narHash": "sha256-G6iLjBFmOB7ZJhKNeFQ3g0kT1FMogkgeBBV2FboiTec=",
         "owner": "the-woker",
         "repo": "nu",
-        "rev": "2feb4db9135ce74a21df48ca43578833f2bfe6d6",
+        "rev": "a62dfc3398e198489dabe1595c62cffebaf52225",
         "type": "github"
       },
       "original": {
@@ -377,11 +377,11 @@
         "wrappers": "wrappers"
       },
       "locked": {
-        "lastModified": 1796241729,
-        "narHash": "sha256-rq9YBZJpngfnlEFr2rNw+JpuuK3AhqA1xeTzYsXutXw=",
+        "lastModified": 1796403316,
+        "narHash": "sha256-ycpR4gQtfVZmrrVjM+L3L4YrqQfiShqm9IOvkZ+BxtM=",
         "owner": "the-woker",
         "repo": "nvim",
-        "rev": "706effbbabdfbcdbf08e4783a22eccc77afe4e3e",
+        "rev": "c469630e0f0cb159f56b54331bbe95b571cb8bc8",
         "type": "github"
       },
       "original": {
@@ -395,11 +395,11 @@
         "nixpkgs": "nixpkgs_9"
       },
       "locked": {
-        "lastModified": 1796319219,
-        "narHash": "sha256-WOyyZCiVaWO1mBzuOnZR8HaK5qMhDXePqWPn/xuAq6k=",
+        "lastModified": 1796403934,
+        "narHash": "sha256-DMiIWx51DOramfxy2mamX2rFZrgZNspZO5rYTOwheOo=",
         "owner": "the-woker",
         "repo": "quad",
-        "rev": "c1839de6490bda969a6ba6503743923bc6bbfcde",
+        "rev": "daba370b49194cb0606dd670c8b2700eb0492baa",
         "type": "github"
       },
       "original": {
