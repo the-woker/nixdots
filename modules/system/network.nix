@@ -1,6 +1,7 @@
 {
   lib,
   settings,
+  pkgs,
   ...
 }: let
   cfg = settings.systemSettings.network;
@@ -29,6 +30,15 @@ in {
     programs.localsend = {
       enable = true;
       openFirewall = true;
+      package = pkgs.localsend.overrideAttrs (old: {
+        nativeBuildInputs = (old.nativeBuildInputs or []) ++ [pkgs.makeWrapper];
+        postFixup =
+          (old.postFixup or "")
+          + ''
+            wrapProgram $out/bin/localsend_app \
+              --prefix LD_LIBRARY_PATH : "${pkgs.lib.makeLibraryPath [pkgs.zlib]}"
+          '';
+      });
     };
   };
 }
