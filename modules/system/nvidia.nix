@@ -1,7 +1,5 @@
 {
-  inputs,
   settings,
-  pkgs,
   lib,
   config,
   ...

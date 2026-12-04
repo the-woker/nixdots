@@ -52,12 +52,7 @@
     veila.url = "github:naurissteins/Veila";
   };
 
-  outputs = {
-    nixpkgs,
-    nix-flatpak,
-    nixpkgs-unstable,
-    ...
-  } @ inputs: let
+  outputs = {nixpkgs, ...} @ inputs: let
     system = "x86_64-linux";
     pkgs = import nixpkgs {
       inherit system;

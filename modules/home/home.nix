@@ -1,5 +1,4 @@
 {
-  config,
   settings,
   lib,
   pkgs,
@@ -24,7 +23,7 @@ in {
       nixpkgs.overlays = [
         (final: prev: {
           unstable = import inputs.nixpkgs-unstable {
-            system = prev.stdenv.hostPlatform.system;
+            system = final.stdenv.hostPlatform.system;
             config.allowUnfree = true;
           };
         })

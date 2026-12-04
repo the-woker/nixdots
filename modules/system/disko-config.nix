@@ -1,14 +1,11 @@
 {
   lib,
-  config,
   settings,
   inputs,
   ...
-}:
-let
+}: let
   cfg = settings.systemSettings.disko;
-in
-{
+in {
   imports = [
     inputs.disko.nixosModules.disko
   ];
@@ -28,7 +25,7 @@ in
                   type = "filesystem";
                   format = "vfat";
                   mountpoint = "/boot";
-                  mountOptions = [ "umask=0077" ];
+                  mountOptions = ["umask=0077"];
                 };
               };
               root = {

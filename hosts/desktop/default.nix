@@ -1,20 +1,12 @@
-{
-  inputs,
-  pkgs,
-  ...
-}:
-let
+{...}: let
   settings = import ./settings.nix;
-in
-{
-
+in {
   _module.args = {
     inherit settings;
-    disks = [ "/dev/nvme0n1" ];
+    disks = ["/dev/nvme0n1"];
   };
 
   imports = [
     ../../modules
   ];
-
 }

@@ -1,14 +1,11 @@
 {
   pkgs,
   lib,
-  config,
   settings,
   ...
-}:
-let
+}: let
   cfg = settings.systemSettings.steam;
-in
-{
+in {
   config = lib.mkIf cfg.enable {
     programs.steam = {
       enable = true;
