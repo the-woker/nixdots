@@ -15,19 +15,19 @@
     ];
 
     text = ''
-      DEVICE="''${1:-}"
+        DEVICE="''${1:-}"
 
-      if [[ -z "$DEVICE" ]]; then
-        echo "Usage: $(basename "$0") <MAC_ADDRESS>" >&2
-        exit 1
-      fi
+        if [[ -z "$DEVICE" ]]; then
+          echo "Usage: $(basename "$0") <MAC_ADDRESS>" >&2
+          exit 1
+        fi
 
-      if [[ ! "$DEVICE" =~ ^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$ ]]; then
-        echo "Error: Invalid MAC address format '$DEVICE'." >&2
-        exit 1
-      fi
+        if [[ ! "$DEVICE" =~ ^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$ ]]; then
+          echo "Error: Invalid MAC address format '$DEVICE'." >&2
+          exit 1
+        fi
 
-      bluetoothctl power on >/dev/null
+        bluetoothctl power on >/dev/null
 
       if bluetoothctl info "$DEVICE" | grep -q "Connected: yes"; then
         bluetoothctl disconnect "$DEVICE"
