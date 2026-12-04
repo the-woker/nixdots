@@ -80,7 +80,6 @@ in {
       cmake
       ninja
       btop
-      steam
       lazygit
       nixpkgs-fmt
       nil
@@ -127,7 +126,6 @@ in {
       bluez-experimental
       nixfmt
       bluetui
-      lutris
       uxplay
       avahi
       gum

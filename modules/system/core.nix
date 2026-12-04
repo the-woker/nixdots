@@ -30,6 +30,10 @@
     clean.extraArgs = "--keep-since 4d --keep 3";
     flake = "/home/${settings.name}/nixdots";
   };
+
+  systemd.coredump.settings.Coredump = {
+    MaxUse = "500M";
+  };
   services.tlp = {
     enable = settings.systemSettings.tlp.enable;
     settings = {

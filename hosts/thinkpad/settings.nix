@@ -15,12 +15,12 @@
     disko.enable = true;
     flatpak.enable = false;
     font.enable = true;
-    mango.enable = true;
+    mango.enable = false;
     network.enable = true;
     nvidia.enable = false;
     obs.enable = false;
     sops.enable = true;
-    steam.enable = true;
+    steam.enable = false;
     users.enable = true;
     wireless.enable = true;
   };
