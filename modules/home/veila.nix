@@ -1,6 +1,7 @@
 {
   inputs,
   pkgs,
+  lib,
   ...
 }: let
   veilaPkg = pkgs.unstable.veila;
@@ -23,8 +24,6 @@ in {
     veilad = {
       Unit = {
         Description = "Veila screen lock daemon";
-        After = ["graphical-session.target"];
-        PartOf = ["graphical-session.target"];
       };
       Service = {
         ExecStart = "${veilaPkg}/bin/veilad";
@@ -33,14 +32,18 @@ in {
         RestartSec = 2;
       };
       Install = {
-        WantedBy = ["graphical-session.target"];
+        WantedBy = ["default.target"];
       };
     };
 
     veila = {
       Unit = {
-        After = ["veilad.service"];
-        Requires = ["veilad.service"];
+        After = lib.mkForce ["veilad.service"];
+        Requires = lib.mkForce ["veilad.service"];
+        PartOf = lib.mkForce [];
+      };
+      Install = {
+        WantedBy = lib.mkForce ["default.target"];
       };
     };
   };

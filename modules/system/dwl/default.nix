@@ -125,8 +125,8 @@ in {
 
   environment.loginShellInit = ''
     if [ "$(tty)" = /dev/tty1 ]; then
-      dwl -s 'dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=dwl && systemctl --user start graphical-session.target && systemctl --user restart veilad.service veila.service && veila lock --wait-ready'
-      systemctl --user stop graphical-session.target veila.service veilad.service
+      dwl -s 'dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=dwl && systemctl --user restart veilad.service veila.service && veila lock --wait-ready'
+      systemctl --user stop veila.service veilad.service
     fi
   '';
 }
