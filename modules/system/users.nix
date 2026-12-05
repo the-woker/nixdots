@@ -9,7 +9,7 @@ in {
   config = lib.mkIf cfg.enable {
     users = {
       defaultUserShell = pkgs.zsh;
-      mutableUsers = true;
+      mutableUsers = false;
       users.${settings.name} = {
         isNormalUser = true;
         extraGroups = [

@@ -18,7 +18,7 @@
     mango.enable = true;
     nvidia.enable = true;
     network.enable = true;
-    obs.enable = true;
+    obs.enable = false;
     sops.enable = true;
     steam.enable = true;
     users.enable = true;
