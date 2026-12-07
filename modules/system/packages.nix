@@ -98,7 +98,6 @@ in {
       age
       sops
       yazi
-      discord
       vlc
       protonup-qt
       unrar
@@ -145,6 +144,7 @@ in {
       bt-connect
       ghostscript
       paps
+      vesktop
     ]
     ++ (with pkgs.unstable; [
       matuwall
