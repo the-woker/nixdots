@@ -27,7 +27,7 @@ static int blur_enabled = 1;
 
 /* Autostart */
 static const char *const autostart[] = {
-	"bt-connect", "9C:DE:F0:52:E1:0B", NULL,
+	"bt-connect", "58:18:62:ED:6A:27", NULL,
 	"waybar", NULL,
 	"awww-daemon", NULL,
 	"mpris-proxy", NULL,

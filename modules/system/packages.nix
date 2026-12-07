@@ -143,6 +143,8 @@ in {
       pdfminer
       fd
       bt-connect
+      ghostscript
+      paps
     ]
     ++ (with pkgs.unstable; [
       matuwall
