@@ -50,7 +50,7 @@ index 13c5322..782047d 100644
  /* tagging - TAGCOUNT must be no greater than 31 */
  #define TAGCOUNT (9)
  
-+#define blur_params 2, 2, 0, 0.703125, 0.4375, 0.875 // passes, radius, noise, brightness, contrast, saturation
++#define blur_params 3, 5, 0.02, 0.80, 0.90, 1.0 // passes, radius, noise, brightness, contrast, saturation
 +static int blur_enabled = 1;
 +
  /* logging */
@@ -470,10 +470,10 @@ index 4cfd0fd..55c8260 100644
  	m->fullscreen_bg = wlr_scene_rect_create(layers[LyrFS], 0, 0, fullscreen_bg);
  	wlr_scene_node_set_enabled(&m->fullscreen_bg->node, 0);
  
-+  m->blur = wlr_scene_optimized_blur_create(&scene->tree, m->m.width, m->m.height);
-+  wlr_scene_node_set_position(&m->blur->node, m->m.x, m->m.y);
-+  wlr_scene_node_reparent(&m->blur->node, layers[LyrBlur]);
-+  wlr_scene_node_set_enabled(&m->blur->node, blur_enabled);
++	m->blur = wlr_scene_optimized_blur_create(&scene->tree, m->m.width, m->m.height);
++	wlr_scene_node_set_position(&m->blur->node, m->m.x, m->m.y);
++	wlr_scene_node_reparent(&m->blur->node, layers[LyrBlur]);
++	wlr_scene_node_set_enabled(&m->blur->node, false);
 +
  	/* Adds this to the output layout in the order it was configured.
  	 *
@@ -763,7 +763,7 @@ index 4cfd0fd..55c8260 100644
  
 +  c->blur = wlr_scene_blur_create(c->scene, c->geom.width, c->geom.height);
 +  wlr_scene_node_lower_to_bottom(&c->blur->node);
-+  wlr_scene_blur_set_should_only_blur_bottom_layer(c->blur, true);
++  wlr_scene_blur_set_should_only_blur_bottom_layer(c->blur, false);
 +  wlr_scene_node_set_enabled(&c->blur->node, blur_enabled);
 +
  unset_fullscreen:
@@ -926,7 +926,7 @@ index 4cfd0fd..55c8260 100644
 +	Monitor *m = NULL;
 +	blur_enabled = !blur_enabled;
 +	wl_list_for_each(m, &mons, link)
-+		wlr_scene_node_set_enabled(&m->blur->node, blur_enabled);
++		wlr_scene_node_set_enabled(&m->blur->node, false);
 +	wl_list_for_each(c, &clients, link)
 +		wlr_scene_node_set_enabled(&c->blur->node, blur_enabled);
 +}
