@@ -39,6 +39,11 @@ in {
         ta = "tmux attach";
         py = "python";
         headp = "bluetoothctl connect 9C:DE:F0:52:E1:0B";
+        gph = "git push";
+        gpl = "git pull";
+        gc = "git commit -m";
+        ga = "git add";
+        gcl = "git clone --depth 1";
       };
 
       sessionVariables = {

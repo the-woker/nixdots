@@ -146,6 +146,7 @@ in {
       paps
       vesktop
       lswt
+      thunderbird-bin
     ]
     ++ (with pkgs.unstable; [
       matuwall
