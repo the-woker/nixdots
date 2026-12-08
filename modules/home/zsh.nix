@@ -44,6 +44,7 @@ in {
         gc = "git commit -m";
         ga = "git add";
         gcl = "git clone --depth 1";
+        e = "$EDITOR";
       };
 
       sessionVariables = {

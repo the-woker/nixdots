@@ -43,7 +43,7 @@ index 8304245..10be215 100644
  dist: clean
  	mkdir -p dwl-$(VERSION)
 diff --git a/config.def.h b/config.def.h
-index 13c5322..782047d 100644
+index 13c5322..937a709 100644
 --- a/config.def.h
 +++ b/config.def.h
 @@ -18,13 +18,22 @@ static const float fullscreen_bg[]         = {0.0f, 0.0f, 0.0f, 1.0f}; /* You ca
@@ -143,7 +143,7 @@ index 13c5322..782047d 100644
  	{ MODKEY,                    XKB_KEY_comma,       focusmon,         {.i = WLR_DIRECTION_LEFT} },
  	{ MODKEY,                    XKB_KEY_period,      focusmon,         {.i = WLR_DIRECTION_RIGHT} },
 diff --git a/dwl.c b/dwl.c
-index 4cfd0fd..55c8260 100644
+index 4cfd0fd..96b6030 100644
 --- a/dwl.c
 +++ b/dwl.c
 @@ -1,6 +1,7 @@
@@ -275,15 +275,16 @@ index 4cfd0fd..55c8260 100644
  static void togglefloating(const Arg *arg);
  static void togglefullscreen(const Arg *arg);
  static void toggletag(const Arg *arg);
-@@ -368,6 +402,7 @@ static void urgent(struct wl_listener *listener, void *data);
+@@ -368,6 +402,8 @@ static void urgent(struct wl_listener *listener, void *data);
  static void view(const Arg *arg);
  static void virtualkeyboard(struct wl_listener *listener, void *data);
  static void virtualpointer(struct wl_listener *listener, void *data);
++static void warpcursor(const Client *c);
 +static void winview(const Arg *a);
  static Monitor *xytomon(double x, double y);
  static void xytonode(double x, double y, struct wlr_surface **psurface,
  		Client **pc, LayerSurface **pl, double *nx, double *ny);
-@@ -462,6 +497,9 @@ static struct wl_listener start_drag = {.notify = startdrag};
+@@ -462,6 +498,9 @@ static struct wl_listener start_drag = {.notify = startdrag};
  static struct wl_listener new_session_lock = {.notify = locksession};
  static struct wl_listener new_foreign_toplevel_capture_request = {.notify = capturerequest};
  
@@ -293,7 +294,7 @@ index 4cfd0fd..55c8260 100644
  #ifdef XWAYLAND
  static void activatex11(struct wl_listener *listener, void *data);
  static void associatex11(struct wl_listener *listener, void *data);
-@@ -476,6 +514,9 @@ static struct wl_listener xwayland_ready = {.notify = xwaylandready};
+@@ -476,6 +515,9 @@ static struct wl_listener xwayland_ready = {.notify = xwaylandready};
  static struct wlr_xwayland *xwayland;
  #endif
  
@@ -303,7 +304,15 @@ index 4cfd0fd..55c8260 100644
  /* configuration, allows nested code to access above variables */
  #include "config.h"
  
-@@ -650,6 +691,27 @@ arrangelayers(Monitor *m)
+@@ -585,6 +627,7 @@ arrange(Monitor *m)
+ 		m->lt[m->sellt]->arrange(m);
+ 	motionnotify(0, NULL, 0, 0, 0, 0);
+ 	checkidleinhibitor(NULL);
++	warpcursor(focustop(selmon));
+ }
+ 
+ void
+@@ -650,6 +693,27 @@ arrangelayers(Monitor *m)
  	}
  }
  
@@ -331,7 +340,7 @@ index 4cfd0fd..55c8260 100644
  void
  axisnotify(struct wl_listener *listener, void *data)
  {
-@@ -691,6 +753,7 @@ buttonpress(struct wl_listener *listener, void *data)
+@@ -691,6 +755,7 @@ buttonpress(struct wl_listener *listener, void *data)
  	Client *c = NULL;
  	LayerSurface *l = NULL;
  	const Button *b;
@@ -339,7 +348,7 @@ index 4cfd0fd..55c8260 100644
  
  	wlr_idle_notifier_v1_notify_activity(idle_notifier, seat);
  
-@@ -730,7 +793,10 @@ buttonpress(struct wl_listener *listener, void *data)
+@@ -730,7 +795,10 @@ buttonpress(struct wl_listener *listener, void *data)
  			motionnotify(0, NULL, 0, 0, 0, 0);
  			/* Drop the window off on its new monitor */
  			selmon = xytomon(cursor->x, cursor->y);
@@ -350,7 +359,7 @@ index 4cfd0fd..55c8260 100644
  			grabc = NULL;
  			return;
  		}
-@@ -789,12 +855,22 @@ checkidleinhibitor(struct wl_surface *exclude)
+@@ -789,12 +857,22 @@ checkidleinhibitor(struct wlr_surface *exclude)
  void
  cleanup(void)
  {
@@ -373,7 +382,7 @@ index 4cfd0fd..55c8260 100644
  	if (child_pid > 0) {
  		kill(-child_pid, SIGTERM);
  		waitpid(child_pid, NULL, 0);
-@@ -823,6 +900,10 @@ cleanupmon(struct wl_listener *listener, void *data)
+@@ -823,6 +901,10 @@ cleanupmon(struct wl_listener *listener, void *data)
  	LayerSurface *l, *tmp;
  	size_t i;
  
@@ -384,7 +393,7 @@ index 4cfd0fd..55c8260 100644
  	/* m->layers[i] are intentionally not unlinked */
  	for (i = 0; i < LENGTH(m->layers); i++) {
  		wl_list_for_each_safe(l, tmp, &m->layers[i], link)
-@@ -841,6 +922,8 @@ cleanupmon(struct wl_listener *listener, void *data)
+@@ -841,6 +923,8 @@ cleanupmon(struct wl_listener *listener, void *data)
  
  	closemon(m);
  	wlr_scene_node_destroy(&m->fullscreen_bg->node);
@@ -393,7 +402,7 @@ index 4cfd0fd..55c8260 100644
  	free(m);
  }
  
-@@ -919,6 +1002,9 @@ commitlayersurfacenotify(struct wl_listener *listener, void *data)
+@@ -919,6 +1003,9 @@ commitlayersurfacenotify(struct wl_listener *listener, void *data)
  	struct wlr_scene_tree *scene_layer = layers[layermap[layer_surface->current.layer]];
  	struct wlr_layer_surface_v1_state old_state;
  
@@ -403,7 +412,7 @@ index 4cfd0fd..55c8260 100644
  	if (l->layer_surface->initial_commit) {
  		client_set_scale(layer_surface->surface, l->mon->wlr_output->scale);
  
-@@ -949,6 +1035,7 @@ commitlayersurfacenotify(struct wl_listener *listener, void *data)
+@@ -949,6 +1036,7 @@ commitlayersurfacenotify(struct wl_listener *listener, void *data)
  	}
  
  	arrangelayers(l->mon);
@@ -411,7 +420,7 @@ index 4cfd0fd..55c8260 100644
  }
  
  void
-@@ -981,6 +1068,7 @@ commitnotify(struct wl_listener *listener, void *data)
+@@ -981,6 +1069,7 @@ commitnotify(struct wl_listener *listener, void *data)
  	}
  
  	resize(c, c->geom, (c->isfloating && !c->isfullscreen));
@@ -419,7 +428,7 @@ index 4cfd0fd..55c8260 100644
  }
  
  void
-@@ -1139,6 +1227,7 @@ createmon(struct wl_listener *listener, void *data)
+@@ -1139,6 +1228,7 @@ createmon(struct wl_listener *listener, void *data)
  	/* This event is raised by the backend when a new output (aka a display or
  	 * monitor) becomes available. */
  	struct wlr_output *wlr_output = data;
@@ -427,7 +436,7 @@ index 4cfd0fd..55c8260 100644
  	const MonitorRule *r;
  	size_t i;
  	struct wlr_output_state state;
-@@ -1150,6 +1239,8 @@ createmon(struct wl_listener *listener, void *data)
+@@ -1150,6 +1240,8 @@ createmon(struct wl_listener *listener, void *data)
  	m = wlr_output->data = ecalloc(1, sizeof(*m));
  	m->wlr_output = wlr_output;
  
@@ -436,7 +445,7 @@ index 4cfd0fd..55c8260 100644
  	for (i = 0; i < LENGTH(m->layers); i++)
  		wl_list_init(&m->layers[i]);
  
-@@ -1167,16 +1258,23 @@ createmon(struct wl_listener *listener, void *data)
+@@ -1167,16 +1259,23 @@ createmon(struct wl_listener *listener, void *data)
  			strncpy(m->ltsymbol, m->lt[m->sellt]->symbol, LENGTH(m->ltsymbol));
  			wlr_output_state_set_scale(&state, r->scale);
  			wlr_output_state_set_transform(&state, r->rr);
@@ -466,7 +475,7 @@ index 4cfd0fd..55c8260 100644
  	/* Set up event listeners */
  	LISTEN(&wlr_output->events.frame, &m->frame, rendermon);
  	LISTEN(&wlr_output->events.destroy, &m->destroy, cleanupmon);
-@@ -1201,6 +1299,11 @@ createmon(struct wl_listener *listener, void *data)
+@@ -1201,6 +1300,11 @@ createmon(struct wl_listener *listener, void *data)
  	m->fullscreen_bg = wlr_scene_rect_create(layers[LyrFS], 0, 0, fullscreen_bg);
  	wlr_scene_node_set_enabled(&m->fullscreen_bg->node, 0);
  
@@ -478,7 +487,7 @@ index 4cfd0fd..55c8260 100644
  	/* Adds this to the output layout in the order it was configured.
  	 *
  	 * The output layout utility automatically adds a wl_output global to the
-@@ -1504,6 +1607,199 @@ dirtomon(enum wlr_direction dir)
+@@ -1504,6 +1608,199 @@ dirtomon(enum wlr_direction dir)
  	return selmon;
  }
  
@@ -678,7 +687,18 @@ index 4cfd0fd..55c8260 100644
  void
  focusclient(Client *c, int lift)
  {
-@@ -1624,6 +1920,49 @@ focusstack(const Arg *arg)
+@@ -1515,6 +1812,10 @@ focusclient(Client *c, int lift)
+ 	if (locked)
+ 		return;
+ 
++	/* Warp cursor to center of client if it is outside */
++	if (lift)
++		warpcursor(c);
++
+ 	/* Raise client in stacking order if requested */
+ 	if (c && lift)
+ 		wlr_scene_node_raise_to_top(&c->scene->node);
+@@ -1624,6 +1925,49 @@ focusstack(const Arg *arg)
  	focusclient(c, 1);
  }
  
@@ -728,7 +748,7 @@ index 4cfd0fd..55c8260 100644
  /* We probably should change the name of this: it sounds like it
   * will focus the topmost client of this mon, when actually will
   * only return that client */
-@@ -1673,10 +2012,25 @@ gpureset(struct wl_listener *listener, void *data)
+@@ -1673,10 +2017,25 @@ gpureset(struct wl_listener *listener, void *data)
  void
  handlesig(int signo)
  {
@@ -757,7 +777,7 @@ index 4cfd0fd..55c8260 100644
  }
  
  void
-@@ -1934,6 +2288,11 @@ mapnotify(struct wl_listener *listener, void *data)
+@@ -1934,6 +2293,11 @@ mapnotify(struct wl_listener *listener, void *data)
  	}
  	printstatus();
  
@@ -769,7 +789,7 @@ index 4cfd0fd..55c8260 100644
  unset_fullscreen:
  	m = c->mon ? c->mon : xytomon(c->geom.x, c->geom.y);
  	wl_list_for_each(w, &clients, link) {
-@@ -2257,38 +2616,9 @@ void
+@@ -2257,38 +2621,9 @@ void
  printstatus(void)
  {
  	Monitor *m = NULL;
@@ -810,7 +830,7 @@ index 4cfd0fd..55c8260 100644
  }
  
  void
-@@ -2407,6 +2737,7 @@ run(char *startup_cmd)
+@@ -2407,6 +2742,7 @@ run(char *startup_cmd)
  		die("startup: backend_start");
  
  	/* Now that the socket exists and the backend is started, run the startup command */
@@ -818,7 +838,7 @@ index 4cfd0fd..55c8260 100644
  	if (startup_cmd) {
  		int piperw[2];
  		if (pipe(piperw) < 0)
-@@ -2571,6 +2902,10 @@ setmon(Client *c, Monitor *m, uint32_t newtags)
+@@ -2571,6 +2907,10 @@ setmon(Client *c, Monitor *m, uint32_t newtags)
  		/* Make sure window actually overlaps with the monitor */
  		resize(c, c->geom, 0);
  		c->tags = newtags ? newtags : m->tagset[m->seltags]; /* assign tags of target monitor */
@@ -829,7 +849,7 @@ index 4cfd0fd..55c8260 100644
  		setfullscreen(c, c->isfullscreen); /* This will call arrange(c->mon) */
  		setfloating(c, c->isfloating);
  	}
-@@ -2631,11 +2966,13 @@ setup(void)
+@@ -2631,11 +2971,13 @@ setup(void)
  	drag_icon = wlr_scene_tree_create(&scene->tree);
  	wlr_scene_node_place_below(&drag_icon->node, &layers[LyrBlock]->node);
  
@@ -844,7 +864,7 @@ index 4cfd0fd..55c8260 100644
  		die("couldn't create renderer");
  	wl_signal_add(&drw->events.lost, &gpu_reset);
  
-@@ -2816,6 +3154,10 @@ setup(void)
+@@ -2816,6 +3158,10 @@ setup(void)
  	text_input_manager = wlr_text_input_manager_v3_create(dpy);
  	input_method_relay = input_method_relay_create();
  
@@ -855,7 +875,7 @@ index 4cfd0fd..55c8260 100644
  	/* Make sure XWayland clients don't connect to the parent X server,
  	 * e.g when running in the x11 backend or the wayland backend and the
  	 * compositor has Xwayland support */
-@@ -2913,6 +3255,86 @@ tile(Monitor *m)
+@@ -2913,6 +3259,86 @@ tile(Monitor *m)
  	}
  }
  
@@ -942,7 +962,7 @@ index 4cfd0fd..55c8260 100644
  void
  togglefloating(const Arg *arg)
  {
-@@ -2977,6 +3399,11 @@ unmaplayersurfacenotify(struct wl_listener *listener, void *data)
+@@ -2977,6 +3403,11 @@ unmaplayersurfacenotify(struct wl_listener *listener, void *data)
  		arrangelayers(l->mon);
  	if (l->layer_surface->surface == seat->keyboard_state.focused_surface)
  		focusclient(focustop(selmon), 1);
@@ -954,7 +974,7 @@ index 4cfd0fd..55c8260 100644
  	motionnotify(0, NULL, 0, 0, 0, 0);
  }
  
-@@ -3083,6 +3510,9 @@ updatemons(struct wl_listener *listener, void *data)
+@@ -3083,6 +3514,9 @@ updatemons(struct wl_listener *listener, void *data)
  		wlr_scene_node_set_position(&m->fullscreen_bg->node, m->m.x, m->m.y);
  		wlr_scene_rect_set_size(m->fullscreen_bg, m->m.width, m->m.height);
  
@@ -964,10 +984,31 @@ index 4cfd0fd..55c8260 100644
  		if (m->lock_surface) {
  			struct wlr_scene_tree *scene_tree = m->lock_surface->surface->data;
  			wlr_scene_node_set_position(&scene_tree->node, m->m.x, m->m.y);
-@@ -3206,6 +3636,17 @@ virtualpointer(struct wl_listener *listener, void *data)
+@@ -3206,6 +3640,38 @@ virtualpointer(struct wl_listener *listener, void *data)
  	wlr_seat_set_capabilities(seat, seat->capabilities | WL_SEAT_CAPABILITY_POINTER);
  }
  
++void
++warpcursor(const Client *c) {
++	if (cursor_mode != CurNormal) {
++		return;
++	}
++	if (!c && selmon) {
++		wlr_cursor_warp_closest(cursor,
++			  NULL,
++			  selmon->w.x + selmon->w.width / 2.0 ,
++			  selmon->w.y + selmon->w.height / 2.0);
++	}
++	else if ( c && (cursor->x < c->geom.x ||
++		cursor->x > c->geom.x + c->geom.width ||
++		cursor->y < c->geom.y ||
++		cursor->y > c->geom.y + c->geom.height))
++		wlr_cursor_warp_closest(cursor,
++			  NULL,
++			  c->geom.x + c->geom.width / 2.0,
++			  c->geom.y + c->geom.height / 2.0);
++}
++
 +void
 +winview(const Arg *a) {
 +	Arg b = {0};
