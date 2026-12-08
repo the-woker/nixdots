@@ -145,6 +145,7 @@ in {
       ghostscript
       paps
       vesktop
+      lswt
     ]
     ++ (with pkgs.unstable; [
       matuwall
