@@ -80,7 +80,6 @@ in {
       cmake
       ninja
       btop
-      lazygit
       nixpkgs-fmt
       nil
       fzf
