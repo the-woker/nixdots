@@ -57,14 +57,6 @@ in {
         TZDIR = "/etc/zoneinfo";
       };
       siteFunctions = {
-        y = ''
-          local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
-          command yazi "$@" --cwd-file="$tmp"
-          IFS= read -r  cwd < "$tmp"
-            [ "''${cwd}" != "''${PWD}" ] && [ "''${cwd}" ] && builtin cd -- "''${cwd}"
-          rm -f -- "$tmp"
-        '';
-
         r = ''
           local tmp="$(mktemp -t "ranger-cwd.XXXXXX")" cwd
           command ranger --choosedir="$tmp" "$@"
@@ -76,7 +68,7 @@ in {
 
       initContent = ''
         bindkey -s '^T' 'tmux\n'
-        bindkey -s '^E' 'y\n'
+        bindkey -s '^E' 'r\n'
 
         eval "$(starship init zsh)"
         eval "$(zoxide init zsh)"

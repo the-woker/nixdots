@@ -96,7 +96,6 @@ in {
       icu
       age
       sops
-      yazi
       vlc
       protonup-qt
       unrar
