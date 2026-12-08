@@ -101,7 +101,6 @@ in {
       vlc
       protonup-qt
       unrar
-      quickshell
       jq
       limine-full
       ghostty
@@ -153,6 +152,7 @@ in {
     ])
     ++ map targetSystem (
       with inputs; [
+        ac
         newp
         quad
         fibpass
