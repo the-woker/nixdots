@@ -21,10 +21,8 @@ in {
         die = "shutdown -h now";
         nrs = "sudo nixos-rebuild switch --flake ~/nixdots#${settings.hostname}";
         hms = "home-manager switch --flake ~/nixdots#${settings.name}@${settings.hostname}";
-        hmup = "nix flake update configs --flake ~/nixdots && home-manager switch -b backup --flake ~/nixdots#${settings.name}@${settings.hostname}";
         tat = "tmux attach -t";
         tns = "tmux new-session";
-        lg = "lazygit";
         f = "clear; fastfetch";
         nv = "nvim";
         ls = "ls --color=auto";
@@ -59,17 +57,6 @@ in {
         TZDIR = "/etc/zoneinfo";
       };
       siteFunctions = {
-        udots = ''
-          cd ~/configs || return 1
-          git add .
-          local files
-          files=$(git diff --cached --name-only | tr '\n' ',' | sed 's/,$//' | sed 's/,/, /g')
-          local msg="Update configs''${files:+: $files}"
-          git commit -m "$msg"
-          git push
-          nix flake update configs --flake ~/nixdots
-          home-manager switch --flake ~/nixdots#${settings.name}@${settings.hostname}
-        '';
         y = ''
           local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
           command yazi "$@" --cwd-file="$tmp"
