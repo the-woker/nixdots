@@ -64,6 +64,14 @@ in {
             [ "''${cwd}" != "''${PWD}" ] && [ "''${cwd}" ] && builtin cd -- "''${cwd}"
           rm -f -- "$tmp"
         '';
+
+        r = ''
+          local tmp="$(mktemp -t "ranger-cwd.XXXXXX")" cwd
+          command ranger --choosedir="$tmp" "$@"
+          IFS= read -r cwd < "$tmp"
+          [ "''${cwd}" != "''${PWD}" ] && [ "''${cwd}" ] && builtin cd -- "''${cwd}"
+          rm -f -- "$tmp"
+        '';
       };
 
       initContent = ''

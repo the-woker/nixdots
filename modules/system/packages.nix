@@ -145,6 +145,7 @@ in {
       vesktop
       lswt
       thunderbird-bin
+      ranger
     ]
     ++ (with pkgs.unstable; [
       matuwall
