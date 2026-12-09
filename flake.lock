@@ -37,11 +37,11 @@
     "configs-thinkpad": {
       "flake": false,
       "locked": {
-        "lastModified": 1796403180,
-        "narHash": "sha256-uv1xAuaA1aZWs6iGQu63rGjTZcJbVmP9BOY4eq82zLQ=",
+        "lastModified": 1796836259,
+        "narHash": "sha256-llIYLFbNEWfiS/nYkhcCWN/TnVH1z+PoA97r6oA9TQw=",
         "owner": "the-woker",
         "repo": "configs",
-        "rev": "17d4dbbf926c9a01aad09caa7b1e0858039e142f",
+        "rev": "2d95f4b4b445d34b4c68f23d6d1446461476cd5d",
         "type": "github"
       },
       "original": {

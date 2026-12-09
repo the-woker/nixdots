@@ -59,7 +59,7 @@ in {
       siteFunctions = {
         r = ''
           local tmp="$(mktemp -t "ranger-cwd.XXXXXX")" cwd
-          command ranger --choosedir="$tmp" "$@"
+          command ranger --datadir="$HOME/.local/share/ranger" --choosedir="$tmp" "$@"
           IFS= read -r cwd < "$tmp"
           [ "''${cwd}" != "''${PWD}" ] && [ "''${cwd}" ] && builtin cd -- "''${cwd}"
           rm -f -- "$tmp"

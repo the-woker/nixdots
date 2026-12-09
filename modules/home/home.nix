@@ -53,11 +53,10 @@ in {
         apps = [
           "ghostty"
           "fastfetch"
-          "matuwall"
+          "ranger"
           "tmux"
           "veila"
           "wofi"
-          "wallp"
           "starship.toml"
         ];
       in
@@ -66,6 +65,7 @@ in {
             inherit name;
             value = {
               source = "${configsSrc}/${name}";
+              recursive = true;
             };
           })
           apps
