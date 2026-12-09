@@ -13,7 +13,7 @@ index 8304245..10be215 100644
  
 @@ -20,8 +20,9 @@ all: dwl
  dwl: dwl.c client.h config.h ime.h util.h config.mk cursor-shape-v1-protocol.h \
- 	ext-image-copy-capture-v1-protocol.h \
+	ext-image-copy-capture-v1-protocol.h \
  	pointer-constraints-unstable-v1-protocol.h wlr-layer-shell-unstable-v1-protocol.h \
 -	wlr-output-power-management-unstable-v1-protocol.h xdg-shell-protocol.h
 -	$(CC) dwl.c $(DWLCFLAGS) $(LDFLAGS) $(LDLIBS) -o $@
