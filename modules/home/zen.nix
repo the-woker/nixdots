@@ -16,7 +16,7 @@
     name = guid;
     value = {
       install_url = "https://addons.mozilla.org/en-US/firefox/downloads/latest/${shortId}/latest.xpi";
-      installation_mode = "normal_installed";
+      installation_mode = "force_installed";
     };
   };
 
@@ -28,7 +28,7 @@
   extensions = [
     (extension "vimium-ff" "{d7742d87-e61d-4b78-b8a1-b469842139fa}")
     (extension "adnauseam" "adnauseam@rednoise.org")
-    (extension "trackmenot-fork" "trackmenot-fork@paradonym")
+    (extension "trackmenot-fork" "trackmenot-fork@paradonym.github")
     (extension "bitwarden-password-manager" "{446900e4-71c2-419f-a6a7-df9c091e268b}")
   ];
 
