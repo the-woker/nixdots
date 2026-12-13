@@ -3,11 +3,11 @@
     "configs-main": {
       "flake": false,
       "locked": {
-        "lastModified": 1796403236,
-        "narHash": "sha256-uxcp+/j8o/czc2Ajl1OPckjkvTsBi/McBnI+wZOxs64=",
+        "lastModified": 1797123441,
+        "narHash": "sha256-5TbbGst5e5GUSkBxkaNyZZ9TG6Rj92q3gBLSCncCr84=",
         "owner": "the-woker",
         "repo": "configs",
-        "rev": "fda80203560b847c2baf632c8084ceb6f40b84ce",
+        "rev": "6821eba16f56dbcda9bf123404583095021264d1",
         "type": "github"
       },
       "original": {
