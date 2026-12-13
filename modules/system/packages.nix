@@ -151,7 +151,6 @@ in {
     ])
     ++ map targetSystem (
       with inputs; [
-        ac
         newp
         quad
         fibpass

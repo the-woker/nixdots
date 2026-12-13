@@ -45,7 +45,6 @@
     fetch.url = "github:areofyl/fetch";
     matuwall.url = "github:naurissteins/Matuwall";
     nu.url = "github:the-woker/nu";
-    ac.url = "github:the-woker/ac";
     grub = {
       url = "github:the-woker/grub-theme";
       flake = false;
