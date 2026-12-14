@@ -170,7 +170,7 @@ static const Key keys[] = {
 	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_s,                        spawn,            SHCMD("grim -g \"$(slurp)\" \"/path/to/pics/$(date +'%m-%d-%Y-%H%M%S').png\"") },
 	{ MODKEY,                    XKB_KEY_space,                    spawn,            SHCMD("pkill wofi || wofi --show drun") },
 	{ MODKEY|WLR_MODIFIER_ALT,   XKB_KEY_l,                        spawn,            SHCMD("veila lock")},
-	{ MODKEY,                    XKB_KEY_p,                        spawn,            SHCMD("pkill rofi-rbw || rofi-rbw -a copy") },
+	{ MODKEY,                    XKB_KEY_p,                        spawn,            SHCMD("pkill rofi-rbw || rofi-rbw -a copy -t username") },
 	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_p,                        spawn,            SHCMD("pkill rofi-rbw || rofi-rbw -a copy -t password") },
 	{ MODKEY,                    XKB_KEY_Return,                   spawn,            {.v = termcmd} },
 	{ MODKEY,                    XKB_KEY_b,                        spawn,            {.v = browsercmd} },
