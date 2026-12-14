@@ -167,6 +167,7 @@ static const Key keys[] = {
 	{ 0,                         XKB_KEY_F11,                      spawn,            {.v = play_next} },
 	{ 0,                         XKB_KEY_XF86AudioPlay,            spawn,            {.v = play_pause}},
 	{ MODKEY,                    XKB_KEY_s,                        spawn,            {.v = grimfullcmd} },
+	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_s,                        spawn,            SHCMD("grim -g \"$(slurp)\" \"/path/to/pics/$(date +'%m-%d-%Y-%H%M%S').png\"") },
 	{ MODKEY,                    XKB_KEY_space,                    spawn,            SHCMD("pkill wofi || wofi --show drun") },
 	{ MODKEY|WLR_MODIFIER_ALT,   XKB_KEY_l,                        spawn,            SHCMD("veila lock")},
 	{ MODKEY,                    XKB_KEY_p,                        spawn,            SHCMD("pkill rofi-rbw || rofi-rbw") },
