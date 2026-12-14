@@ -42,6 +42,8 @@ in {
         gc = "git commit -m";
         ga = "git add";
         gcl = "git clone --depth 1";
+        gd = "git diff";
+        gdh = "git diff HEAD";
         e = "$EDITOR";
       };
 
