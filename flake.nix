@@ -38,7 +38,6 @@
     quad.url = "github:the-woker/quad";
     nvim.url = "github:the-woker/nvim";
     fetch.url = "github:areofyl/fetch";
-    matuwall.url = "github:naurissteins/Matuwall";
     nu.url = "github:the-woker/nu";
     grub = {
       url = "github:the-woker/grub-theme";

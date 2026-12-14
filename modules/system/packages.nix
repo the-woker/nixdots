@@ -104,7 +104,6 @@
   };
 in {
   nixpkgs.overlays = [
-    inputs.matuwall.overlays.default
     (final: prev: {
       moldStdenv = prev.stdenvAdapters.useMoldLinker prev.stdenv;
       withMold = pkg: pkg.override {stdenv = final.moldStdenv;};
@@ -217,8 +216,7 @@ in {
       bitwarden-desktop
     ]
     ++ (with pkgs.unstable; [
-      matuwall
-    ])
+      ])
     ++ map targetSystem (
       with inputs; [
         newp
