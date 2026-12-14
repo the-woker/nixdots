@@ -32,11 +32,14 @@ in {
         packages = with pkgs;
           [
             clang-tools
-
             gcc
             cmake
             ninja
             gdb
+            wtype
+            rbw
+            pinentry-gnome3
+            mullvad-browser
           ]
           ++ map targetSystem (
             with inputs; [

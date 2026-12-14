@@ -3,8 +3,7 @@
   settings,
   pkgs,
   ...
-}:
-{
+}: {
   "${settings.name}" = inputs.home-manager.lib.homeManagerConfiguration {
     inherit pkgs;
     extraSpecialArgs = {
@@ -14,6 +13,7 @@
         ;
     };
     modules = [
+      inputs.sops-nix.homeManagerModules.sops
       ./home.nix
     ];
   };
