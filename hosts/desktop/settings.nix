@@ -5,7 +5,6 @@
   confBranch = "main";
   configH = ./desktop.h;
   homeSettings = {
-    zen.enable = true;
     zsh.enable = true;
     theme.enable = true;
   };

@@ -214,6 +214,7 @@ in {
       wtype
       rofi-rbw-wayland
       rbw-sops-register
+      bitwarden-desktop
     ]
     ++ (with pkgs.unstable; [
       matuwall

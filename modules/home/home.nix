@@ -13,7 +13,6 @@ in {
   imports = [
     ./theme.nix
     ./zsh.nix
-    ./zen.nix
     ./waybar.nix
     ./veila.nix
   ];
