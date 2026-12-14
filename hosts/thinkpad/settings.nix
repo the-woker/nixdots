@@ -5,7 +5,7 @@
   confBranch = "thinkpad";
   configH = ./thinkpad.h;
   homeSettings = {
-    zen.enable = true;
+    zen.enable = false;
     zsh.enable = true;
     theme.enable = true;
   };

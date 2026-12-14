@@ -136,7 +136,7 @@ tagandview(const Arg *arg)
 
 /* commands */
 static const char *termcmd[]    = { "ghostty", NULL };
-static const char *browsercmd[] = { "zen", NULL };
+static const char *browsercmd[] = { "mullvad-browser", NULL };
 
 static const char *upvol[]      = { "wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SINK@", "2%+", NULL };
 static const char *downvol[]    = { "wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "2%-", NULL };
@@ -149,7 +149,6 @@ static const char *brightdown[] = { "brightnessctl", "s", "5%-", NULL};
 static const char *play_prev[]      = { "playerctl", "previous", NULL};
 static const char *play_pause[]      = { "playerctl", "play-pause", NULL};
 static const char *play_next[]      = { "playerctl", "next", NULL};
-static const char *slurp[]    = { "/bin/sh", "-c", "grim -g \"$(slurp)\" \"$HOME/Screenshots/$(date '+%Y-%m-%d %H:%M:%S').png\"", NULL };
 static const char *grimfullcmd[] = { "/bin/sh", "-c", "grim \"$HOME/Screenshots/$(date '+%Y-%m-%d_%H-%M-%S').png\"", NULL };
 
 
@@ -170,6 +169,8 @@ static const Key keys[] = {
 	{ MODKEY,                    XKB_KEY_s,                        spawn,            {.v = grimfullcmd} },
 	{ MODKEY,                    XKB_KEY_space,                    spawn,            SHCMD("pkill wofi || wofi --show drun") },
 	{ MODKEY|WLR_MODIFIER_ALT,   XKB_KEY_l,                        spawn,            SHCMD("veila lock")},
+	{ MODKEY,                    XKB_KEY_p,                        spawn,            SHCMD("pkill rofi-rbw || rofi-rbw") },
+	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_p,                        spawn,            SHCMD("pkill rofi-rbw || rofi-rbw -a copy -t password") },
 	{ MODKEY,                    XKB_KEY_Return,                   spawn,            {.v = termcmd} },
 	{ MODKEY,                    XKB_KEY_b,                        spawn,            {.v = browsercmd} },
     { MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_B,                        toggleblur,       {0} },
