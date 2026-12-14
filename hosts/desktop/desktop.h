@@ -24,11 +24,12 @@ static int log_level = WLR_ERROR;
 static int blur_enabled = 1;
 #define blur_params 3, 6, 0.0, 1.0, 1.0, 1.0 // passes, radius, noise, brightness, contrast, saturation
 
+/* Autostart */
 static const char *const autostart[] = {
+	"bt-connect", "58:18:62:ED:6A:27", NULL,
 	"waybar", NULL,
-	"awww-daemon", NULL,
 	"mpris-proxy", NULL,
-	"/bin/sh", "-c", "sleep 0.2 && awww img /home/ratjerky/nixdots/hosts/berserk.png", NULL,
+	"wbg", "-s", "/home/ratjerky/nixdots/hosts/berserk.png", NULL,
 	NULL /* terminate */
 };
 

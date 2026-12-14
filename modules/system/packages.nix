@@ -170,13 +170,11 @@ in {
       satty
       slurp
       ffmpeg
-      swaybg
       wl-color-picker
       tmux
       usbutils
       psmisc
       yt-dlp
-      awww
       nvtop
       lm_sensors
       dmidecode
@@ -214,6 +212,7 @@ in {
       rofi-rbw-wayland
       rbw-sops-register
       bitwarden-desktop
+      wbg
     ]
     ++ (with pkgs.unstable; [
       ])
