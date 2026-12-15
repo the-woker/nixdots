@@ -78,7 +78,7 @@ in {
             notifications_url = null;
             lock_timeout = 3600;
             sync_interval = 3600;
-            pinentry = "${pkgs.pinentry-gnome3}/bin/pinentry-gnome3";
+            pinentry = "${pkgs.pinentry-rofi}/bin/pinentry-rofi";
             client_cert_path = null;
           };
         };

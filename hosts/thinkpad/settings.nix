@@ -4,6 +4,7 @@
   hostname = "thinkpad";
   confBranch = "thinkpad";
   configH = ./thinkpad.h;
+  stConfigH = ./st.h;
   homeSettings = {
     zsh.enable = true;
     theme.enable = true;

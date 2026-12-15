@@ -210,9 +210,12 @@ in {
       pinentry-gnome3
       wtype
       rofi-rbw-wayland
+      rofi
       rbw-sops-register
       bitwarden-desktop
       wbg
+      xrdb
+      libreoffice
     ]
     ++ (with pkgs.unstable; [
       ])

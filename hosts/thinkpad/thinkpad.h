@@ -134,7 +134,7 @@ tagandview(const Arg *arg)
 #define SHCMD(cmd) { .v = (const char*[]){ "/bin/sh", "-c", cmd, NULL } }
 
 /* commands */
-static const char *termcmd[]    = { "ghostty", NULL };
+static const char *termcmd[]    = { "st", NULL };
 static const char *browsercmd[] = { "mullvad-browser", NULL };
 
 static const char *upvol[]      = { "wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SINK@", "2%+", NULL };
@@ -166,11 +166,11 @@ static const Key keys[] = {
 	{ 0,                         XKB_KEY_F11,                      spawn,            {.v = play_next} },
 	{ 0,                         XKB_KEY_XF86AudioPlay,            spawn,            {.v = play_pause}},
 	{ MODKEY,                    XKB_KEY_s,                        spawn,            {.v = grimfullcmd} },
-	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_s,                        spawn,            SHCMD("grim -g \"$(slurp)\" \"/path/to/pics/$(date +'%m-%d-%Y-%H%M%S').png\"") },
+	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_s,                        spawn,            SHCMD("grim -g \"$(slurp)\" \"/pics/$(date +'%m-%d-%Y-%H%M%S').png\"") },
 	{ MODKEY,                    XKB_KEY_space,                    spawn,            SHCMD("pkill wofi || wofi --show drun") },
 	{ MODKEY|WLR_MODIFIER_ALT,   XKB_KEY_l,                        spawn,            SHCMD("veila lock")},
-	{ MODKEY,                    XKB_KEY_p,                        spawn,            SHCMD("pkill rofi-rbw || rofi-rbw -a copy -t username") },
-	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_p,                        spawn,            SHCMD("pkill rofi-rbw || rofi-rbw -a copy -t password") },
+	{ MODKEY,                    XKB_KEY_p,                        spawn,            SHCMD("pkill rofi-rbw || rofi-rbw --selector wofi -a copy -t username") },
+	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_p,                        spawn,            SHCMD("pkill rofi-rbw || rofi-rbw --selector wofi -a copy -t password") },
 	{ MODKEY,                    XKB_KEY_Return,                   spawn,            {.v = termcmd} },
 	{ MODKEY,                    XKB_KEY_b,                        spawn,            {.v = browsercmd} },
     { MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_B,                        toggleblur,       {0} },
