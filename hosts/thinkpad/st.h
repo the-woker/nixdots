@@ -106,7 +106,7 @@ static const char *colorname[] = {
 	"#e5c179",
 	"#7d8fa4",
 	"#a47996",
-	"#85a7a5",
+	"#0e717c",
 	"#b3b8c3",
 
 	/* 8 bright colors */
@@ -116,7 +116,7 @@ static const char *colorname[] = {
 	"#e5c179",
 	"#7d8fa4",
 	"#a47996",
-	"#85a7a5",
+	"#0e717c",
 	"#b3b8c3",
 
 	[255] = 0,

@@ -18,7 +18,7 @@
 
     ST_DIR="$HOME/nixdots/modules/system/st"
     WORK_DIR="/tmp/st-work"
-    CONFIG_H="$HOME/nixdots/hosts/$HOST/st.h"
+    CONFIG_H="$HOME/nixdots/modules/system/st/st.h"
     COMBINED_PATCH="$ST_DIR/patches/combined.patch"
 
     case "''${1:-}" in
@@ -90,7 +90,7 @@ in {
     (final: prev: {
       st = prev.st.override {
         stdenv = prev.stdenvAdapters.useMoldLinker prev.stdenv;
-        conf = builtins.readFile settings.stConfigH;
+        conf = builtins.readFile ./st.h;
         patches = lib.optional (builtins.pathExists ./patches/combined.patch) ./patches/combined.patch;
       };
     })

@@ -53,7 +53,6 @@ in {
       };
       xdg.configFile = let
         apps = [
-          "ghostty"
           "fastfetch"
           "ranger"
           "tmux"

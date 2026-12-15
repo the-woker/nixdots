@@ -164,7 +164,6 @@ in {
       unrar
       jq
       limine-full
-      ghostty
       wl-clipboard
       grim
       satty
