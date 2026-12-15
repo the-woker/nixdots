@@ -10,8 +10,7 @@
     case "$HOST" in
       desktop|thinkpad) ;;
       *)
-        echo "Error: Unsupported hostname '$HOST'. Expected 'desktop' or 'thinkpad'."
-        exit 1
+        echo "Error: Unsupported hostname '$HOST'. Expected 'desktop' or 'thinkpad'." exit 1
         ;;
     esac
 
