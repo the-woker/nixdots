@@ -15,6 +15,7 @@ in {
     ./zsh.nix
     ./waybar.nix
     ./veila.nix
+    ./starship.nix
   ];
 
   config = lib.mkMerge [
@@ -58,7 +59,6 @@ in {
           "tmux"
           "veila"
           "wofi"
-          "starship.toml"
         ];
       in
         builtins.listToAttrs (
