@@ -19,11 +19,11 @@
     "configs-thinkpad": {
       "flake": false,
       "locked": {
-        "lastModified": 1797266578,
-        "narHash": "sha256-ZSuXOEwBjbXD/Wcy3GKwa7FICF7Ymot/5i5A7nloFkg=",
+        "lastModified": 1797438468,
+        "narHash": "sha256-/Cc8kJWZFzBGLndwnBJVutyArEjCFaiK8ptCxaQavQE=",
         "owner": "the-woker",
         "repo": "configs",
-        "rev": "0e86fbaf5d8dbe87536ea69940187cac95bcc898",
+        "rev": "b2401038747332d69c08ba12e92cc5fddc882bab",
         "type": "github"
       },
       "original": {
@@ -435,11 +435,11 @@
         "nixpkgs": "nixpkgs_9"
       },
       "locked": {
-        "lastModified": 1797394668,
-        "narHash": "sha256-5gwtsQS6MlVAwH6So824haawrxuKTRMHcIvDY3DpUqI=",
+        "lastModified": 1797438957,
+        "narHash": "sha256-/Cq82BzCUHJGfcZrQ8dyR0JCVsshUjvjHQxOfuyZSeo=",
         "owner": "the-woker",
         "repo": "st",
-        "rev": "c3ab2c4c4d89aff63862570bc3cff43c55764f0a",
+        "rev": "ad61097da3e5001720fd4326b657509b2a305299",
         "type": "github"
       },
       "original": {
