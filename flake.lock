@@ -190,6 +190,22 @@
         "type": "github"
       }
     },
+    "nixpkgs_10": {
+      "locked": {
+        "lastModified": 1789426278,
+        "narHash": "sha256-GnotcvKtbTMnoVx6G4E7ZdUX6487Dky74dqq3pU7iRk=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "efe6f071ede9d21c37462d2d6682d5e670099684",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1764521362,
@@ -304,11 +320,11 @@
     },
     "nixpkgs_9": {
       "locked": {
-        "lastModified": 1789426278,
-        "narHash": "sha256-GnotcvKtbTMnoVx6G4E7ZdUX6487Dky74dqq3pU7iRk=",
+        "lastModified": 1797189117,
+        "narHash": "sha256-vrZ57D6py3H5lm1PIVOoIsn2MKetRMkXCz/YKuyb19A=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "efe6f071ede9d21c37462d2d6682d5e670099684",
+        "rev": "39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
         "type": "github"
       },
       "original": {
@@ -390,6 +406,7 @@
         "nvim": "nvim",
         "quad": "quad",
         "sops-nix": "sops-nix",
+        "st-wl": "st-wl",
         "veila": "veila"
       }
     },
@@ -413,9 +430,27 @@
         "type": "github"
       }
     },
-    "veila": {
+    "st-wl": {
       "inputs": {
         "nixpkgs": "nixpkgs_9"
+      },
+      "locked": {
+        "lastModified": 1797394668,
+        "narHash": "sha256-5gwtsQS6MlVAwH6So824haawrxuKTRMHcIvDY3DpUqI=",
+        "owner": "the-woker",
+        "repo": "st",
+        "rev": "c3ab2c4c4d89aff63862570bc3cff43c55764f0a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "the-woker",
+        "repo": "st",
+        "type": "github"
+      }
+    },
+    "veila": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_10"
       },
       "locked": {
         "lastModified": 1797111206,

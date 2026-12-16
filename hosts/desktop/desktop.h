@@ -132,8 +132,8 @@ tagandview(const Arg *arg)
 #define SHCMD(cmd) { .v = (const char*[]){ "/bin/sh", "-c", cmd, NULL } }
 
 /* commands */
-static const char *termcmd[]    = { "st", NULL };
-static const char *browsercmd[] = { "mullvad", NULL };
+static const char *termcmd[]    = { "st-wl", NULL };
+static const char *browsercmd[] = { "mullvad-browser", NULL };
 
 static const char *upvol[]      = { "wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SINK@", "2%+", NULL };
 static const char *downvol[]    = { "wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "2%-", NULL };
