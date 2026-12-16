@@ -73,28 +73,13 @@ in {
       #clock,
       #wireplumber,
       #battery,
-      #cpu,
-      #memory,
-      #custom-reload,
-      #custom-power {
+      #memory {
         background-color: #0a0a0a;
         color: ${primary-accent};
         border: 1px solid #242424;
         border-radius: 6px;
         padding: 0px 10px;
-        margin-top: 2px;
-        margin-bottom: 2px;
-        margin-right: 8px;
-      }
-
-      #custom-reload {
-        color: ${primary-accent};
-      }
-
-      #custom-power {
-        padding: 0px 8px;
-        color: ${primary-accent};
-        font-size: 13px;
+        margin: 2px 8px 2px 0px;
       }
     '';
     settings = {
@@ -118,10 +103,7 @@ in {
           "clock"
           "wireplumber"
           "battery"
-          "cpu"
           "memory"
-          "custom/reload"
-          "custom/power"
         ];
 
         "dwl/tags" = {
@@ -167,24 +149,10 @@ in {
           on-click = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
         };
 
-        cpu = {
-          format = " {usage}%";
-        };
-
         memory = {
           interval = 5;
           format = " {used:.2f}GiB";
           tooltip-format = "Total: {total:.2f}GiB\nAvailable: {avail:.2f}GiB\nSwap Used: {swapUsed:.2f}GiB";
-        };
-
-        "custom/reload" = {
-          format = "↻";
-          on-click = "reboot";
-        };
-
-        "custom/power" = {
-          format = "⏻";
-          on-click = "poweroff";
         };
       };
     };
