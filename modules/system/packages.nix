@@ -215,6 +215,7 @@ in {
       wbg
       xrdb
       libreoffice
+      protonmail-desktop
     ]
     ++ (with pkgs.unstable; [
       ])
