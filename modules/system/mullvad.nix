@@ -1,6 +1,54 @@
-{...}: {
-  services.mullvad-vpn = {
-    gui.enable = true;
-    enable = true;
+{
+  config,
+  lib,
+  settings,
+  ...
+}: let
+  cfg = settings.systemSettings.mullvad;
+  mullvadBin = "${config.services.mullvad-vpn.package}/bin/mullvad";
+  accountPath = config.sops.secrets."mullvad-account".path;
+in {
+  config = lib.mkIf cfg.enable {
+    sops.secrets."mullvad-account" = {
+      owner = "root";
+      mode = "0400";
+    };
+
+    services.mullvad-vpn = {
+      enable = true;
+      gui.enable = true;
+    };
+
+    systemd.services."mullvad-setup" = {
+      description = "Declarative Mullvad VPN configuration";
+      after = ["mullvad-daemon.service" "sops-nix.service"];
+      wants = ["mullvad-daemon.service"];
+      wantedBy = ["multi-user.target"];
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+      };
+      script = ''
+        for i in $(seq 1 15); do
+          if ${mullvadBin} status >/dev/null 2>&1; then
+            break
+          fi
+          sleep 1
+        done
+
+        ACCOUNT_NUMBER=$(tr -d '[:space:]' < "${accountPath}" 2>/dev/null || true)
+        CURRENT_ACCOUNT=$(${mullvadBin} account get 2>/dev/null | awk '/Mullvad account:/ {print $3}' || true)
+
+        if [ -n "$ACCOUNT_NUMBER" ] && [ "$CURRENT_ACCOUNT" != "$ACCOUNT_NUMBER" ]; then
+          ${mullvadBin} account login "$ACCOUNT_NUMBER" || true
+        fi
+
+        ${mullvadBin} auto-connect set off || true
+        ${mullvadBin} lockdown-mode set off || true
+        ${mullvadBin} lan set allow || true
+        ${mullvadBin} dns set default --block-ads --block-trackers --block-malware || true
+        ${mullvadBin} tunnel set wireguard --quantum-resistant auto || true
+      '';
+    };
   };
 }

@@ -10,6 +10,7 @@
     theme.enable = true;
   };
   systemSettings = {
+    mullvad.enable = true;
     tlp.enable = false;
     windows.enable = false;
     disko.enable = true;

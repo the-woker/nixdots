@@ -1,5 +1,5 @@
 {
-  description = "NixOS + Home Manager + NVF + MangoWM";
+  description = "NixOS + Home Manager + Dwl";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
