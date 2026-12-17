@@ -435,11 +435,11 @@
         "nixpkgs": "nixpkgs_9"
       },
       "locked": {
-        "lastModified": 1797476786,
-        "narHash": "sha256-/ugyHPlyr7+ldm40UhohVNuJJpoisHTKQBob1+HsPLg=",
+        "lastModified": 1797480646,
+        "narHash": "sha256-8mahp7Bh1jKOo9YFnFm761dHhOYgbNbctHfgcbahfxI=",
         "owner": "the-woker",
         "repo": "st",
-        "rev": "63cf7b4d34738beae07e49da8f9ea88c8d5c3f9b",
+        "rev": "51d0ea626694558814106b9e1accc1f79cb423f8",
         "type": "github"
       },
       "original": {

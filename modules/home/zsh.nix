@@ -21,6 +21,7 @@ in {
         die = "shutdown -h now";
         nrs = "sudo nixos-rebuild switch --flake ~/nixdots#${settings.hostname}";
         hms = "home-manager switch --flake ~/nixdots#${settings.name}@${settings.hostname}";
+        nfu = "nix flake update";
         tat = "tmux attach -t";
         tns = "tmux new-session";
         f = "clear; fastfetch";
