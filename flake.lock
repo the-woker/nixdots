@@ -19,11 +19,11 @@
     "configs-thinkpad": {
       "flake": false,
       "locked": {
-        "lastModified": 1797449736,
-        "narHash": "sha256-xJXTVXp/BpSaiIX4arIdeIEa4hOuEO6htVXAlr+1IDQ=",
+        "lastModified": 1797452459,
+        "narHash": "sha256-5Xof8/jJmo8BKbEksc7nw7rfUJLhBbVTLYrNPPlOmCk=",
         "owner": "the-woker",
         "repo": "configs",
-        "rev": "fd27c6cb4270946e9c31b01726fa48caed52c247",
+        "rev": "cd6fe6add530a592e9cdeb5a4b37c875a7db2942",
         "type": "github"
       },
       "original": {
@@ -112,11 +112,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797138132,
-        "narHash": "sha256-Pxvay1c8AFqkWxksNkV3MF1vt8HlNSbP+hqBeVnub4U=",
+        "lastModified": 1797414674,
+        "narHash": "sha256-thQ5ByiHf5zinfMJowaRq2KdJ9BIi/bqYUQ6l2/ZwkY=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "e07373d2912055ee814b53067971ab098ac153d6",
+        "rev": "e101d9a9c6366e12006d2e540d8491b6396fe568",
         "type": "github"
       },
       "original": {
@@ -176,11 +176,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1796840808,
-        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+        "lastModified": 1797333387,
+        "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
         "type": "github"
       },
       "original": {
@@ -240,11 +240,11 @@
     },
     "nixpkgs_4": {
       "locked": {
-        "lastModified": 1796840808,
-        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+        "lastModified": 1797333387,
+        "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
         "type": "github"
       },
       "original": {
@@ -453,11 +453,11 @@
         "nixpkgs": "nixpkgs_10"
       },
       "locked": {
-        "lastModified": 1797111206,
-        "narHash": "sha256-LC4TOssQjtYpcMaEvKIdb2XJaj9w0uiSwZZ8+V2FEMU=",
+        "lastModified": 1797418821,
+        "narHash": "sha256-7uiB/RmRFgG3bXC97dJO61LhLx6u18gj+7MGI6TiLlg=",
         "owner": "naurissteins",
         "repo": "Veila",
-        "rev": "a80af448568cc0fed58c6c39d62e30eba55e8d83",
+        "rev": "7584b9c0d2cd3cc1221f1efd43fad733766e813b",
         "type": "github"
       },
       "original": {
