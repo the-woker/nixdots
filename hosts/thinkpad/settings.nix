@@ -21,7 +21,7 @@
     nvidia.enable = false;
     obs.enable = false;
     sops.enable = true;
-    steam.enable = false;
+    steam.enable = true;
     users.enable = true;
     wireless.enable = true;
   };

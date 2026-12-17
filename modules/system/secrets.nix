@@ -56,31 +56,6 @@ in {
           passwd = {
             neededForUsers = true;
           };
-          "bitwarden/email" = {
-            owner = settings.name;
-          };
-          "bitwarden/client_id" = {
-            owner = settings.name;
-          };
-          "bitwarden/client_secret" = {
-            owner = settings.name;
-          };
-        };
-
-        templates."rbw-config.json" = {
-          owner = settings.name;
-          path = "/home/${settings.name}/.config/rbw/config.json";
-          content = builtins.toJSON {
-            email = config.sops.placeholder."bitwarden/email";
-            base_url = null;
-            identity_url = null;
-            ui_url = null;
-            notifications_url = null;
-            lock_timeout = 3600;
-            sync_interval = 3600;
-            pinentry = "${pkgs.pinentry-rofi}/bin/pinentry-rofi";
-            client_cert_path = null;
-          };
         };
       };
     })

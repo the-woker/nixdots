@@ -31,6 +31,7 @@ static const char *const autostart[] = {
 	"waybar", NULL,
 	"mpris-proxy", NULL,
 	"wbg", "-s", "/home/ratjerky/nixdots/hosts/berserk.png", NULL,
+	"rbw-unlock", NULL,
 	NULL /* terminate */
 };
 
