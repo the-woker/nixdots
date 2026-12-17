@@ -131,40 +131,28 @@ tagandview(const Arg *arg)
 /* helper for spawning shell commands in the pre dwm-5.0 fashion */
 #define SHCMD(cmd) { .v = (const char*[]){ "/bin/sh", "-c", cmd, NULL } }
 
-/* commands */
-static const char *termcmd[]    = { "st-wl", NULL };
-static const char *browsercmd[] = { "mullvad-browser", NULL };
-
-static const char *upvol[]      = { "wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SINK@", "2%+", NULL };
-static const char *downvol[]    = { "wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "2%-", NULL };
-static const char *mutevol[]    = { "wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@", "toggle", NULL };
-static const char *mutemic[]    = { "wpctl", "set-mute", "@DEFAULT_AUDIO_SOURCE@", "toggle", NULL };
-
-static const char *prev[]      = { "playerctl", "previous", NULL};
-static const char *play_pause[]      = { "playerctl", "play-pause", NULL};
-static const char *next[]      = { "playerctl", "next", NULL};
 #include "shifttag.c"
 static const Key keys[] = {
 	/* Note that Shift changes certain key codes: 2 -> at, etc. */
 	/* modifier                  key                               function          argument */
-	{ 0,                         XKB_KEY_XF86AudioRaiseVolume,     spawn,            {.v = upvol} },
-	{ 0,                         XKB_KEY_XF86AudioLowerVolume,     spawn,            {.v = downvol} },
-	{ 0,                         XKB_KEY_XF86AudioMute,            spawn,            {.v = mutevol} },
-	{ 0,                         XKB_KEY_XF86AudioMicMute,         spawn,            {.v = mutemic} },
-	{ 0,                         XKB_KEY_XF86AudioPrev,            spawn,            {.v = prev} },
-	{ 0,                         XKB_KEY_XF86AudioPlay,            spawn,            {.v = play_pause} },
-	{ 0,                         XKB_KEY_XF86AudioNext,            spawn,            {.v = next} },
+	{ 0,                         XKB_KEY_XF86AudioRaiseVolume,     spawn,            SHCMD("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 2%+") },
+	{ 0,                         XKB_KEY_XF86AudioLowerVolume,     spawn,            SHCMD("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 2%-") },
+	{ 0,                         XKB_KEY_XF86AudioMute,            spawn,            SHCMD("wpctl set-mute -l 1.0 @DEFAULT_AUDIO_SINK@ toggle") },
+	{ 0,                         XKB_KEY_XF86AudioMicMute,         spawn,            SHCMD("wpctl set-mute -l 1.0 @DEFAULT_AUDIO_SOURCE@ toggle") },
+	{ 0,                         XKB_KEY_XF86AudioPrev,            spawn,            SHCMD("playerctl previous") },
+	{ 0,                         XKB_KEY_XF86AudioPlay,            spawn,            SHCMD("playerctl play-pause") },
+	{ 0,                         XKB_KEY_XF86AudioNext,            spawn,            SHCMD("playerctl next") },
 	{ MODKEY,                    XKB_KEY_space,                    spawn,            SHCMD("pkill wofi || wofi --show drun") },
-	{ MODKEY,                    XKB_KEY_Return,                   spawn,            {.v = termcmd} },
-	{ MODKEY,                    XKB_KEY_b,                        spawn,            {.v = browsercmd} },
+	{ MODKEY,                    XKB_KEY_Return,                   spawn,            SHCMD("st-wl") },
+	{ MODKEY,                    XKB_KEY_b,                        spawn,            SHCMD("mullvad-browser") },
+	{ MODKEY,                    XKB_KEY_p,                        spawn,            SHCMD("pkill rofi-rbw || rofi-rbw --selector wofi -a copy -t username") },
+	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_p,                        spawn,            SHCMD("pkill rofi-rbw || rofi-rbw --selector wofi -a copy -t password") },
     { MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_B,                        toggleblur,       {0} },
     { MODKEY|WLR_MODIFIER_CTRL,  XKB_KEY_b,                        toggleblurfocused,{0} },
 	{ MODKEY,                    XKB_KEY_j,                        focusstack,       {.i = +1} },
 	{ MODKEY,                    XKB_KEY_k,                        focusstack,       {.i = -1} },
 	{ MODKEY,                    XKB_KEY_h,                        focusdir,         {.ui = 0} },
 	{ MODKEY,                    XKB_KEY_l,                        focusdir,         {.ui = 1} },
-	{ MODKEY,                    XKB_KEY_p,                        spawn,            SHCMD("pkill rofi-rbw || rofi-rbw --selector wofi -a copy -t username") },
-	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_p,                        spawn,            SHCMD("pkill rofi-rbw || rofi-rbw --selector wofi -a copy -t password") },
 	{ MODKEY,                    XKB_KEY_k,                        focusdir,         {.ui = 2} },
 	{ MODKEY,                    XKB_KEY_j,                        focusdir,         {.ui = 3} },
 	{ MODKEY,                    XKB_KEY_i,                        incnmaster,       {.i = +1} },

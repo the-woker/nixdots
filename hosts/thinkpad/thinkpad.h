@@ -133,46 +133,28 @@ tagandview(const Arg *arg)
 /* helper for spawning shell commands in the pre dwm-5.0 fashion */
 #define SHCMD(cmd) { .v = (const char*[]){ "/bin/sh", "-c", cmd, NULL } }
 
-/* commands */
-static const char *termcmd[]    = { "st-wl", NULL };
-static const char *browsercmd[] = { "mullvad-browser", NULL };
-
-static const char *upvol[]      = { "wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SINK@", "2%+", NULL };
-static const char *downvol[]    = { "wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "2%-", NULL };
-static const char *mutevol[]    = { "wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@", "toggle", NULL };
-static const char *mutemic[]    = { "wpctl", "set-mute", "@DEFAULT_AUDIO_SOURCE@", "toggle", NULL };
-
-static const char *brightup[]   = { "brightnessctl", "s", "5%+", NULL};
-static const char *brightdown[] = { "brightnessctl", "s", "5%-", NULL};
-
-static const char *play_prev[]      = { "playerctl", "previous", NULL};
-static const char *play_pause[]      = { "playerctl", "play-pause", NULL};
-static const char *play_next[]      = { "playerctl", "next", NULL};
-static const char *grimfullcmd[] = { "/bin/sh", "-c", "grim \"$HOME/Screenshots/$(date '+%Y-%m-%d_%H-%M-%S').png\"", NULL };
-
-
 #include "shifttag.c"
 static const Key keys[] = {
 	/* Note that Shift changes certain key codes: 2 -> at, etc. */
 	/* modifier                  key                               function          argument */
-	{ 0,                         XKB_KEY_XF86AudioRaiseVolume,     spawn,            {.v = upvol} },
-	{ 0,                         XKB_KEY_XF86AudioLowerVolume,     spawn,            {.v = downvol} },
-	{ 0,                         XKB_KEY_XF86AudioMute,            spawn,            {.v = mutevol} },
-	{ 0,                         XKB_KEY_XF86AudioMicMute,         spawn,            {.v = mutemic} },
-	{ 0,                         XKB_KEY_XF86MonBrightnessUp,      spawn,            {.v = brightup}},
-	{ 0,                         XKB_KEY_XF86MonBrightnessDown,    spawn,            {.v = brightdown}},
-	{ 0,                         XKB_KEY_F9,                       spawn,            {.v = play_prev} },
-	{ 0,                         XKB_KEY_F10,                      spawn,            {.v = play_pause} },
-	{ 0,                         XKB_KEY_F11,                      spawn,            {.v = play_next} },
-	{ 0,                         XKB_KEY_XF86AudioPlay,            spawn,            {.v = play_pause}},
-	{ MODKEY,                    XKB_KEY_s,                        spawn,            {.v = grimfullcmd} },
+	{ 0,                         XKB_KEY_XF86AudioRaiseVolume,     spawn,            SHCMD("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 2%+") },
+	{ 0,                         XKB_KEY_XF86AudioLowerVolume,     spawn,            SHCMD("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 2%-") },
+	{ 0,                         XKB_KEY_XF86AudioMute,            spawn,            SHCMD("wpctl set-mute -l 1.0 @DEFAULT_AUDIO_SINK@ toggle") },
+	{ 0,                         XKB_KEY_XF86AudioMicMute,         spawn,            SHCMD("wpctl set-mute -l 1.0 @DEFAULT_AUDIO_SOURCE@ toggle") },
+	{ 0,                         XKB_KEY_XF86MonBrightnessUp,      spawn,            SHCMD("brightnessctl s 5%+")},
+	{ 0,                         XKB_KEY_XF86MonBrightnessDown,    spawn,            SHCMD("brightnessctl s 5%-")},
+	{ 0,                         XKB_KEY_F9,                       spawn,            SHCMD("playerctl previous")},
+	{ 0,                         XKB_KEY_F10,                      spawn,            SHCMD("playerctl play-pause")},
+	{ 0,                         XKB_KEY_F11,                      spawn,            SHCMD("playerctl next")},
+	{ 0,                         XKB_KEY_XF86AudioPlay,            spawn,            SHCMD("playerctl play-pause")},
+	{ MODKEY,                    XKB_KEY_s,                        spawn,            SHCMD("grim \"$HOME/Screenshots/$(date '+%Y-%m-%d_%H-%M-%S').png\"") },
 	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_s,                        spawn,            SHCMD("grim -g \"$(slurp)\" \"/pics/$(date +'%m-%d-%Y-%H%M%S').png\"") },
 	{ MODKEY,                    XKB_KEY_space,                    spawn,            SHCMD("pkill wofi || wofi --show drun") },
 	{ MODKEY|WLR_MODIFIER_ALT,   XKB_KEY_l,                        spawn,            SHCMD("veila lock")},
 	{ MODKEY,                    XKB_KEY_p,                        spawn,            SHCMD("pkill rofi-rbw || rofi-rbw --selector wofi -a copy -t username") },
 	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_p,                        spawn,            SHCMD("pkill rofi-rbw || rofi-rbw --selector wofi -a copy -t password") },
-	{ MODKEY,                    XKB_KEY_Return,                   spawn,            {.v = termcmd} },
-	{ MODKEY,                    XKB_KEY_b,                        spawn,            {.v = browsercmd} },
+	{ MODKEY,                    XKB_KEY_Return,                   spawn,            SHCMD("st-wl") },
+	{ MODKEY,                    XKB_KEY_b,                        spawn,            SHCMD("mullvad-browser") },
     { MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_B,                        toggleblur,       {0} },
     { MODKEY|WLR_MODIFIER_CTRL,  XKB_KEY_b,                        toggleblurfocused,{0} },
 	{ MODKEY,                    XKB_KEY_h,                        focusdir,         {.ui = 0} },
