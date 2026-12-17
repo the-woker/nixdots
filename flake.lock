@@ -3,11 +3,11 @@
     "configs-main": {
       "flake": false,
       "locked": {
-        "lastModified": 1797123441,
-        "narHash": "sha256-5TbbGst5e5GUSkBxkaNyZZ9TG6Rj92q3gBLSCncCr84=",
+        "lastModified": 1797476247,
+        "narHash": "sha256-R3g/ndgfJHOhshIgHozRDQxRMWGJh4TEwzxEYWbZ6rE=",
         "owner": "the-woker",
         "repo": "configs",
-        "rev": "6821eba16f56dbcda9bf123404583095021264d1",
+        "rev": "ffd816db6a3de1daa9f073a10f756a242d529e7f",
         "type": "github"
       },
       "original": {
@@ -435,11 +435,11 @@
         "nixpkgs": "nixpkgs_9"
       },
       "locked": {
-        "lastModified": 1797438957,
-        "narHash": "sha256-/Cq82BzCUHJGfcZrQ8dyR0JCVsshUjvjHQxOfuyZSeo=",
+        "lastModified": 1797476786,
+        "narHash": "sha256-/ugyHPlyr7+ldm40UhohVNuJJpoisHTKQBob1+HsPLg=",
         "owner": "the-woker",
         "repo": "st",
-        "rev": "ad61097da3e5001720fd4326b657509b2a305299",
+        "rev": "63cf7b4d34738beae07e49da8f9ea88c8d5c3f9b",
         "type": "github"
       },
       "original": {

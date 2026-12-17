@@ -163,6 +163,8 @@ static const Key keys[] = {
 	{ MODKEY,                    XKB_KEY_k,                        focusstack,       {.i = -1} },
 	{ MODKEY,                    XKB_KEY_h,                        focusdir,         {.ui = 0} },
 	{ MODKEY,                    XKB_KEY_l,                        focusdir,         {.ui = 1} },
+	{ MODKEY,                    XKB_KEY_p,                        spawn,            SHCMD("pkill rofi-rbw || rofi-rbw --selector wofi -a copy -t username") },
+	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_p,                        spawn,            SHCMD("pkill rofi-rbw || rofi-rbw --selector wofi -a copy -t password") },
 	{ MODKEY,                    XKB_KEY_k,                        focusdir,         {.ui = 2} },
 	{ MODKEY,                    XKB_KEY_j,                        focusdir,         {.ui = 3} },
 	{ MODKEY,                    XKB_KEY_i,                        incnmaster,       {.i = +1} },
