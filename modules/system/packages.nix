@@ -149,6 +149,7 @@ in {
       xrdb
       libreoffice
       protonmail-desktop
+      qbittorrent
     ]
     ++ (with pkgs.unstable; [
       ])

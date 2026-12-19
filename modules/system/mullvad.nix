@@ -43,11 +43,12 @@ in {
           ${mullvadBin} account login "$ACCOUNT_NUMBER" || true
         fi
 
-        ${mullvadBin} auto-connect set off || true
-        ${mullvadBin} lockdown-mode set off || true
+        ${mullvadBin} auto-connect set on || true
+        ${mullvadBin} lockdown-mode set on || true
         ${mullvadBin} lan set allow || true
         ${mullvadBin} dns set default --block-ads --block-trackers --block-malware || true
         ${mullvadBin} tunnel set wireguard --quantum-resistant auto || true
+        ${mullvadBin} relay set location ca || true
       '';
     };
   };
