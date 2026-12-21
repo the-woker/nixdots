@@ -12,12 +12,6 @@ in {
     enable = true;
     package = veilaPkg;
     service.enable = true;
-
-    idle = {
-      enable = true;
-      lockAfter = 300;
-      lockBeforeSleep = true;
-    };
   };
 
   systemd.user.services = {

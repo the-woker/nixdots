@@ -22,6 +22,7 @@
     kernelPackages = pkgs.linuxPackages_latest;
 
     loader = {
+      systemd-boot.enable = false;
       efi = {
         canTouchEfiVariables = true;
         efiSysMountPoint = "/boot";
@@ -46,7 +47,6 @@
           }
         '';
       };
-      systemd-boot.enable = false;
     };
   };
 }
