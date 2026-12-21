@@ -37,12 +37,12 @@
         theme = "${inputs.grub}/berserk";
         configurationLimit = 5;
         extraEntries = lib.mkIf settings.systemSettings.windows.enable ''
-          menuentry "Windows" {
+          menuentry "Windows" --class windows11 {
             insmod part_gpt
             insmod fat
             insmod search_fs_uuid
             insmod chain
-            search --fs-uuid --set=root <YOUR-SDA1-UUID>
+            search --fs-uuid --set=root 7082-DAFE
             chainloader /EFI/Microsoft/Boot/bootmgfw.efi
           }
         '';
