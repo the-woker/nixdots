@@ -28,6 +28,12 @@
           Interface = "wg0-mullvad";
           InterfaceName = "wg0-mullvad";
           BTProtocol = "TCP";
+          Encryption = 0;
+          MaxConnections = 500;
+          MaxConnectionsPerTorrent = 100;
+          MaxUploads = 20;
+          MaxUploadsPerTorrent = 4;
+          GlobalMaxSeedingMinutes = -1;
         };
       };
     };

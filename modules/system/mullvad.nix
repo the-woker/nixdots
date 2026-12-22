@@ -24,6 +24,7 @@ in {
       after = ["mullvad-daemon.service" "sops-nix.service"];
       wants = ["mullvad-daemon.service"];
       wantedBy = ["multi-user.target"];
+      restartIfChanged = true;
       serviceConfig = {
         Type = "oneshot";
         RemainAfterExit = true;
@@ -47,8 +48,10 @@ in {
         ${mullvadBin} lockdown-mode set on || true
         ${mullvadBin} lan set allow || true
         ${mullvadBin} dns set default --block-ads --block-trackers --block-malware || true
-        ${mullvadBin} tunnel set wireguard --quantum-resistant auto || true
-        ${mullvadBin} relay set location ca || true
+
+        ${mullvadBin} relay set tunnel-protocol wireguard || true
+        ${mullvadBin} tunnel set wireguard --quantum-resistant off --mtu 1380 || true
+        ${mullvadBin} relay set location ca van || true
       '';
     };
   };

@@ -150,6 +150,9 @@ in {
       libreoffice
       protonmail-desktop
       qbittorrent
+      mkvtoolnix
+      exfat
+      ghostty
     ]
     ++ (with pkgs.unstable; [
       ])
