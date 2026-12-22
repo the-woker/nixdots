@@ -21,6 +21,7 @@
     obs.enable = false;
     sops.enable = true;
     steam.enable = true;
+    tailscale.enable = true;
     users.enable = true;
     wireless.enable = true;
   };

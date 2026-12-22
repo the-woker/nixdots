@@ -10,7 +10,6 @@
       PasswordAuthentication = false;
       AllowUsers = [
         "${settings.name}@*"
-        "megan@*"
       ];
       X11Forwarding = false;
     };

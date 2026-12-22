@@ -19,6 +19,23 @@ in {
       gui.enable = true;
     };
 
+    services.tor = {
+      enable = true;
+      client.enable = true;
+      relay.onionServices.ssh = {
+        version = 3;
+        map = [
+          {
+            port = 22;
+            target = {
+              addr = "127.0.0.1";
+              port = 22;
+            };
+          }
+        ];
+      };
+    };
+
     systemd.services."mullvad-setup" = {
       description = "Declarative Mullvad VPN configuration";
       after = ["mullvad-daemon.service" "sops-nix.service"];
@@ -47,7 +64,7 @@ in {
         ${mullvadBin} auto-connect set on || true
         ${mullvadBin} lockdown-mode set on || true
         ${mullvadBin} lan set allow || true
-        ${mullvadBin} dns set default --block-ads --block-trackers --block-malware || true
+        ${mullvadBin} dns set default || true
 
         ${mullvadBin} relay set tunnel-protocol wireguard || true
         ${mullvadBin} tunnel set wireguard --quantum-resistant off --mtu 1380 || true
