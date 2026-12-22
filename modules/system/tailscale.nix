@@ -7,6 +7,15 @@
 }: let
   cfg = settings.systemSettings.tailscale or {enable = true;};
   mullvadEnabled = settings.systemSettings.mullvad.enable or false;
+
+  mullvadTailscaleFix = pkgs.writeShellScript "mullvad-tailscale-fix" ''
+    # Allow packets marked by mullvad-exclude (0x6d6f6c65) out and back in
+    ${pkgs.nftables}/bin/nft insert rule inet mullvad output meta mark 0x6d6f6c65 accept 2>/dev/null || true
+    ${pkgs.nftables}/bin/nft insert rule inet mullvad input ct mark 0x6d6f6c65 accept 2>/dev/null || true
+    # Allow all traffic on the tailscale0 virtual interface
+    ${pkgs.nftables}/bin/nft insert rule inet mullvad input iifname "tailscale0" accept 2>/dev/null || true
+    ${pkgs.nftables}/bin/nft insert rule inet mullvad output oifname "tailscale0" accept 2>/dev/null || true
+  '';
 in {
   config = lib.mkIf cfg.enable {
     services.tailscale = {
@@ -29,7 +38,25 @@ in {
           ""
           "${config.services.mullvad-vpn.package}/bin/mullvad-exclude ${pkgs.tailscale}/bin/tailscaled --state=/var/lib/tailscale/tailscaled.state --socket=/run/tailscale/tailscaled.sock --port=${toString config.services.tailscale.port}"
         ];
-        ExecStartPost = "${pkgs.bash}/bin/bash -c 'sleep 2; ${pkgs.nftables}/bin/nft insert rule inet mullvad input iifname \"tailscale0\" accept 2>/dev/null || true; ${pkgs.nftables}/bin/nft insert rule inet mullvad output oifname \"tailscale0\" accept 2>/dev/null || true; ${pkgs.nftables}/bin/nft insert rule inet mullvad output udp dport 41641 accept 2>/dev/null || true; ${pkgs.nftables}/bin/nft insert rule inet mullvad input udp sport 41641 accept 2>/dev/null || true'";
+        ExecStartPost = "${pkgs.bash}/bin/bash -c 'sleep 2; ${mullvadTailscaleFix}'";
+      };
+    };
+
+    systemd.services.mullvad-tailscale-nft = lib.mkIf mullvadEnabled {
+      description = "Maintain Mullvad nftables exceptions for Tailscale";
+      after = ["mullvad-daemon.service" "tailscaled.service"];
+      wantedBy = ["multi-user.target"];
+      serviceConfig = {
+        Type = "oneshot";
+        ExecStart = mullvadTailscaleFix;
+      };
+    };
+
+    systemd.timers.mullvad-tailscale-nft = lib.mkIf mullvadEnabled {
+      wantedBy = ["timers.target"];
+      timerConfig = {
+        OnBootSec = "10s";
+        OnUnitActiveSec = "30s";
       };
     };
   };
