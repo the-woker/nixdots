@@ -32,6 +32,7 @@ in {
       extraModulePackages = with config.boot.kernelPackages; [xpadneo];
       extraModprobeConfig = ''
         options bluetooth disable_ertm=Y
+        options snd_hda_intel power_save=0
       '';
     };
 
