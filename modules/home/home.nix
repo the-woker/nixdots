@@ -100,7 +100,7 @@ in {
     (lib.mkIf cfg.enable {
       programs.ssh.settings = {
         "*" = {
-          IdentityFile = "/run/secrets/nick-ssh-private";
+          IdentityFile = "/run/secrets/ssh-private";
         };
       };
     })
