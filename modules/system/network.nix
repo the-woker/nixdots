@@ -25,6 +25,7 @@ in {
           6001
           7011
         ];
+        interfaces."eno0".allowedTCPPorts = [8096];
       };
     };
     programs.localsend = {
