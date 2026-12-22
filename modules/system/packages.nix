@@ -153,6 +153,7 @@ in {
       mkvtoolnix
       exfat
       ghostty
+      jellyfin-desktop
     ]
     ++ (with pkgs.unstable; [
       ])
