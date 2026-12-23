@@ -120,6 +120,7 @@ in {
     rbw
     rbw-unlock
   ];
+
   sops = {
     secrets = {
       "bitwarden/password" = {
