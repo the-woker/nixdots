@@ -22,7 +22,7 @@ static const float fullscreen_bg[]         = {0.0f, 0.0f, 0.0f, 1.0f}; /* You ca
 static int log_level = WLR_ERROR;
 
 static int blur_enabled = 1;
-#define blur_params 3, 6, 0.0, 0.8, 1.0, 1.0 // passes, radius, noise, brightness, contrast, saturation
+#define blur_params 3, 6, 0.0, 1.0, 1.0, 1.0 // passes, radius, noise, brightness, contrast, saturation
 
 /* Autostart */
 static const char *const autostart[] = {

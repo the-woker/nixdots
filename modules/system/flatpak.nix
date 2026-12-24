@@ -2,12 +2,27 @@
   lib,
   settings,
   inputs,
+  pkgs,
   ...
 }: let
   cfg = settings.systemSettings.flatpak;
 in {
   imports = [inputs.nix-flatpak.nixosModules.nix-flatpak];
   config = lib.mkIf cfg.enable {
+    xdg.portal = {
+      enable = true;
+      wlr.enable = true;
+      extraPortals = [
+        pkgs.xdg-desktop-portal-gtk
+      ];
+      config = {
+        common = {
+          default = ["gtk"];
+          "org.freedesktop.impl.portal.Screencast" = ["wlr"];
+          "org.freedesktop.impl.portal.Screenshot" = ["wlr"];
+        };
+      };
+    };
     services.flatpak = {
       enable = true;
       remotes = lib.mkOptionDefault [

@@ -43,4 +43,10 @@
       STOP_CHARGE_THRESH_BAT0 = 95;
     };
   };
+
+  environment.loginShellInit = ''
+    if [ "$(tty)" = /dev/tty1 ]; then
+      exec mango -c ~/.config/mango/config.toml
+    fi
+  '';
 }
