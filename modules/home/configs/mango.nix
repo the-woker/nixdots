@@ -1,0 +1,82 @@
+{
+  pkgs,
+  settings,
+  inputs,
+  config,
+  ...
+}: let
+  tomlFormat = pkgs.formats.toml {};
+
+  tagBinds = builtins.listToAttrs (builtins.concatMap (i: [
+    {
+      name = "SUPER+${toString i}";
+      value = "view,${toString i}";
+    }
+    {
+      name = "SUPER+SHIFT+${toString i}";
+      value = "tag,${toString i}";
+    }
+    {
+      name = "SUPER+CTRL+${toString i}";
+      value = "toggleview,${toString i}";
+    }
+  ]) (builtins.genList (x: x + 1) 9));
+in {
+  imports = [inputs.mango.hmModules.mango];
+  wayland.windowManager.mango.enable = true;
+  xdg = {
+    enable = true;
+    configHome = "${config.home.homeDirectory}/.config";
+  };
+  xdg.configFile."mango/config.toml".source = tomlFormat.generate "mango-config.toml" {
+    global = {
+      exec_once = [
+        "bt-connect 58:18:62:ED:6A:27"
+        "waybar"
+        "mpris-proxy"
+        "wbg -s /home/${settings.name}/nixdots/hosts/berserk.png"
+        "rbw-unlock"
+        "veila lock"
+      ];
+
+      blur = 1;
+      blur_optimized = 1;
+      blur_params_radius = 5;
+      blur_params_num_passes = 2;
+      border_px = 0;
+      gap_inner_horizontal = 0;
+      gap_inner_vertical = 0;
+      gap_outer_horizontal = 0;
+      gap_outer_vertical = 0;
+      focused_opacity = 1.0;
+
+      animations = 1;
+      animation_type_open = "slide";
+      animation_type_close = "slide";
+      animation_duration_open = 400;
+      animation_duration_close = 800;
+
+      animation_curve_open = [0.46 1.0 0.29 1];
+      animation_curve_close = [0.08 0.92 0 1];
+    };
+
+    bind.default =
+      {
+        "SUPER+r" = "reload_config";
+        "SUPER+b" = "spawn,mullvad-browser";
+        "SUPER+p" = "spawn_shell,pkill rofi-rbw || rofi-rbw --selector wofi -a copy -t username";
+        "SUPER+SHIFT+p" = "spawn_shell,pkill rofi-rbw || rofi-rbw --selector wofi -a copy -t password";
+        "SUPER+q" = "killclient";
+        "SUPER+space" = "spawn_shell,wofi";
+        "NONE+XF86AudioRaiseVolume" = "spawn,wpctl set-volume @DEFAULT_SINK@ 2%+";
+        "NONE+XF86AudioLowerVolume" = "spawn,wpctl set-volume @DEFAULT_SINK@ 2%-";
+        "NONE+XF86AudioNext" = "spawn,playerctl next";
+        "NONE+XF86AudioPrev" = "spawn,playerctl previous";
+        "NONE+XF86AudioPlay" = "spawn,playerctl play-pause";
+        "SUPER+Return" = "spawn,st-wl";
+        "SUPER+SHIFT+q" = "quit";
+        "ALT+R" = "setkeymode,resize";
+      }
+      // tagBinds;
+  };
+}

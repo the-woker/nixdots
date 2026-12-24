@@ -1,4 +1,8 @@
-{lib, ...}:
+{
+  lib,
+  config,
+  ...
+}:
 with lib; let
   getDir = dir:
     mapAttrs (file: type:
@@ -16,4 +20,8 @@ with lib; let
   files = map (file: ./${file}) (importAll ./.);
 in {
   imports = files ++ [./fastfetch];
+
+  # home.sessionVariables = {
+  #   XDG_CONFIG_HOME = "${config.home.homeDirectory}/.config";
+  # };
 }

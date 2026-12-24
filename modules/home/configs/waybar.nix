@@ -6,7 +6,6 @@ in {
   programs.waybar = {
     enable = true;
     style = ''
-
       * {
         border: none;
         border-radius: 0;
@@ -20,10 +19,10 @@ in {
       window#waybar {
         background-color: rgba(0, 0, 0, 0);
         color: #ffffff;
-        min-height: 24px;
+        min-height: 34px;
       }
 
-      #tags {
+      #workspaces {
         background-color: #0a0a0a;
         border: 1px solid #242424;
         border-radius: 6px;
@@ -31,8 +30,9 @@ in {
         margin: 2px 0px 2px 8px;
       }
 
-      #tags button {
-        color: ${secondary-accent};
+      /* Occupied tags (not empty, not currently active) */
+      #workspaces button {
+        color: ${third-accent};
         background-color: transparent;
         border: none;
         border-radius: 4px;
@@ -41,29 +41,39 @@ in {
         margin: 1px 2px;
       }
 
-      #tags button.occupied:not(.focused) {
-        color: ${third-accent};
+      /* Empty tags */
+      #workspaces button.empty {
+        color: ${secondary-accent};
       }
 
-      #tags button.focused {
+      /* Focused / active tag */
+      #workspaces button.active {
         color: ${primary-accent};
       }
 
-      #tags button:hover {
+      #workspaces button:hover {
         box-shadow: none;
         text-shadow: none;
         background: transparent;
       }
 
-      #mpris {
+
+      #mpris,
+      #window {
         background-color: #0a0a0a;
         color: ${primary-accent};
         border: 1px solid #242424;
         border-radius: 6px;
         padding: 0px 10px;
-        margin-top: 2px;
-        margin-bottom: 2px;
-        margin-left: 8px;
+        margin: 2px 0px 2px 8px;
+      }
+
+      /* Hide window pill when no window is focused */
+      window#waybar.empty #window {
+        background-color: transparent;
+        border: none;
+        padding: 0;
+        margin: 0;
       }
 
       #mpris.paused {
@@ -95,9 +105,11 @@ in {
 
         modules-left = [
           "mpris"
+          "mango/window"
         ];
         modules-center = [
-          "dwl/tags"
+          "mango/workspaces"
+          "mango/layout"
         ];
         modules-right = [
           "clock"
@@ -106,9 +118,19 @@ in {
           "memory"
         ];
 
-        "dwl/tags" = {
-          num-tags = 9;
-          tag-labels = ["" "" "" "" "" "" "" "" ""];
+        "mango/workspaces" = {
+          format = "{icon}";
+          format-icons = {
+            default = "";
+          };
+          on-click = "activate";
+          on-click-right = "toggle";
+        };
+
+        "mango/window" = {
+          format = "{title}";
+          max-length = 45;
+          separate-outputs = true;
         };
 
         battery = {
