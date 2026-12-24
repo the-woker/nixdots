@@ -15,5 +15,5 @@ with lib; let
 
   files = map (file: ./${file}) (importAll ./.);
 in {
-  imports = files;
+  imports = files ++ [./fastfetch];
 }
