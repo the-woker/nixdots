@@ -48,10 +48,6 @@ in {
         homeDirectory = "/home/${settings.name}";
         stateVersion = "26.05";
       };
-      xdg.configFile."fastfetch" = {
-        source = inputs.fastfetch;
-        recursive = true;
-      };
 
       programs = {
         home-manager.enable = true;

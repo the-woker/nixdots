@@ -26,10 +26,6 @@
       url = "github:the-woker/fibpass";
     };
 
-    fastfetch = {
-      url = "github:the-woker/fastfetch";
-      flake = false;
-    };
     quad.url = "github:the-woker/quad";
     nvim.url = "github:the-woker/nvim";
     fetch.url = "github:areofyl/fetch";

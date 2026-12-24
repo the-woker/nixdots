@@ -1,38 +1,5 @@
 {
   "nodes": {
-    "configs-main": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797476247,
-        "narHash": "sha256-R3g/ndgfJHOhshIgHozRDQxRMWGJh4TEwzxEYWbZ6rE=",
-        "owner": "the-woker",
-        "repo": "configs",
-        "rev": "ffd816db6a3de1daa9f073a10f756a242d529e7f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "the-woker",
-        "repo": "configs",
-        "type": "github"
-      }
-    },
-    "configs-thinkpad": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797544265,
-        "narHash": "sha256-Dqu17B9Uu5iAqjG+Gf5B/ScsftA0lRbWMPMgBqkXDvI=",
-        "owner": "the-woker",
-        "repo": "configs",
-        "rev": "9b0b12a3046a2e1061dd4fca01680770b20fa905",
-        "type": "github"
-      },
-      "original": {
-        "owner": "the-woker",
-        "ref": "thinkpad",
-        "repo": "configs",
-        "type": "github"
-      }
-    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -50,22 +17,6 @@
       "original": {
         "owner": "nix-community",
         "repo": "disko",
-        "type": "github"
-      }
-    },
-    "fastfetch": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1798097350,
-        "narHash": "sha256-afrHeryeuNjiSs8G3IQO0mdeoAazLHgAxmv2VwiaVkc=",
-        "owner": "the-woker",
-        "repo": "fastfetch",
-        "rev": "faf83121af4c77b9691bc39653252949479b4d9a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "the-woker",
-        "repo": "fastfetch",
         "type": "github"
       }
     },
@@ -391,10 +342,7 @@
     },
     "root": {
       "inputs": {
-        "configs-main": "configs-main",
-        "configs-thinkpad": "configs-thinkpad",
         "disko": "disko",
-        "fastfetch": "fastfetch",
         "fetch": "fetch",
         "fibpass": "fibpass",
         "grub": "grub",
