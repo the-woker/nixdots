@@ -44,7 +44,10 @@
       url = "github:the-woker/grub-theme";
       flake = false;
     };
-    veila.url = "github:naurissteins/Veila";
+    veila = {
+      url = "github:naurissteins/Veila";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {nixpkgs, ...} @ inputs: let

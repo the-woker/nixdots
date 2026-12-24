@@ -13,9 +13,7 @@ in {
   imports = [
     ./theme.nix
     ./zsh.nix
-    ./waybar.nix
-    ./veila.nix
-    ./starship.nix
+    ./configs
   ];
 
   config = lib.mkMerge [
@@ -56,9 +54,6 @@ in {
         apps = [
           "fastfetch"
           "ranger"
-          "tmux"
-          "veila"
-          "wofi"
         ];
       in
         builtins.listToAttrs (
