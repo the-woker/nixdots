@@ -7,8 +7,6 @@
 }: let
   targetSystem = pkg: pkg.packages.x86_64-linux.default;
   cfg = settings.systemSettings.sops;
-  branch = settings.confBranch or "main";
-  configsSrc = inputs."configs-${branch}";
 in {
   imports = [
     ./theme.nix
@@ -50,22 +48,10 @@ in {
         homeDirectory = "/home/${settings.name}";
         stateVersion = "26.05";
       };
-      xdg.configFile = let
-        apps = [
-          "fastfetch"
-          "ranger"
-        ];
-      in
-        builtins.listToAttrs (
-          map (name: {
-            inherit name;
-            value = {
-              source = "${configsSrc}/${name}";
-              recursive = true;
-            };
-          })
-          apps
-        );
+      xdg.configFile."fastfetch" = {
+        source = inputs.fastfetch;
+        recursive = true;
+      };
 
       programs = {
         home-manager.enable = true;

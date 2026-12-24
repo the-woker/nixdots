@@ -2,7 +2,6 @@
   name = "ratjerky";
   email = "wokerNM@proton.me";
   hostname = "thinkpad";
-  confBranch = "thinkpad";
   configH = ./thinkpad.h;
   stConfigH = ./st.h;
   homeSettings = {

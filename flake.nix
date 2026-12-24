@@ -26,13 +26,8 @@
       url = "github:the-woker/fibpass";
     };
 
-    configs-main = {
-      url = "github:the-woker/configs";
-      flake = false;
-    };
-
-    configs-thinkpad = {
-      url = "github:the-woker/configs/thinkpad";
+    fastfetch = {
+      url = "github:the-woker/fastfetch";
       flake = false;
     };
     quad.url = "github:the-woker/quad";

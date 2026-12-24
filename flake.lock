@@ -53,6 +53,22 @@
         "type": "github"
       }
     },
+    "fastfetch": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798097350,
+        "narHash": "sha256-afrHeryeuNjiSs8G3IQO0mdeoAazLHgAxmv2VwiaVkc=",
+        "owner": "the-woker",
+        "repo": "fastfetch",
+        "rev": "faf83121af4c77b9691bc39653252949479b4d9a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "the-woker",
+        "repo": "fastfetch",
+        "type": "github"
+      }
+    },
     "fetch": {
       "inputs": {
         "nixpkgs": "nixpkgs"
@@ -378,6 +394,7 @@
         "configs-main": "configs-main",
         "configs-thinkpad": "configs-thinkpad",
         "disko": "disko",
+        "fastfetch": "fastfetch",
         "fetch": "fetch",
         "fibpass": "fibpass",
         "grub": "grub",

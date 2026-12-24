@@ -59,19 +59,10 @@ in {
         BAT_THEME = "base16";
         TZDIR = "/etc/zoneinfo";
       };
-      siteFunctions = {
-        r = ''
-          local tmp="$(mktemp -t "ranger-cwd.XXXXXX")" cwd
-          command ranger --datadir="$HOME/.local/share/ranger" --choosedir="$tmp" "$@"
-          IFS= read -r cwd < "$tmp"
-          [ "''${cwd}" != "''${PWD}" ] && [ "''${cwd}" ] && builtin cd -- "''${cwd}"
-          rm -f -- "$tmp"
-        '';
-      };
 
       initContent = ''
         bindkey -s '^T' 'tmux\n'
-        bindkey -s '^E' 'r\n'
+        bindkey -s '^E' 'y\n'
 
         eval "$(starship init zsh)"
         eval "$(zoxide init zsh)"

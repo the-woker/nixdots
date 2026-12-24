@@ -2,7 +2,6 @@
   name = "ratjerky";
   email = "wokerNM@proton.me";
   hostname = "desktop";
-  confBranch = "main";
   configH = ./desktop.h;
   homeSettings = {
     zsh.enable = true;
