@@ -1,8 +1,16 @@
-{
-  config,
-  pkgs,
-  ...
-}: {
+{pkgs, ...}: let
+  current-pane-hostname = pkgs.tmuxPlugins.mkTmuxPlugin {
+    pluginName = "current-pane-hostname";
+    version = "unstable-2025-01-01";
+    rtpFilePath = "current_pane_hostname.tmux";
+    src = pkgs.fetchFromGitHub {
+      owner = "soyuka";
+      repo = "tmux-current-pane-hostname";
+      rev = "master";
+      sha256 = "sha256-t5jRUvwiwym6f7vfKD/D0Vu1UXpxRMCLNyBbY0nZciw=";
+    };
+  };
+in {
   programs.tmux = {
     enable = true;
     prefix = "M-a";
@@ -12,6 +20,16 @@
     resizeAmount = 60;
     customPaneNavigationAndResize = true;
     terminal = "screen-256color";
+
+    plugins = [
+      {
+        plugin = current-pane-hostname;
+        extraConfig = ''
+          set -g status-right " #H | %H:%M %d-%b-%y "
+        '';
+      }
+    ];
+
     extraConfig = ''
       bind C-l send-keys C-l
       bind -n C-h select-pane -L
