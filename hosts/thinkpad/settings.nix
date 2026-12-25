@@ -18,6 +18,7 @@
     network.enable = true;
     nvidia.enable = false;
     obs.enable = false;
+    qbittorrent.enable = false;
     sops.enable = true;
     steam.enable = true;
     users.enable = true;
