@@ -19,9 +19,18 @@ in {
       after = ["mullvad-setup.service" "sops-nix.service"];
       wants = ["mullvad-setup.service"];
       preStart = lib.mkAfter ''
-        HASH=$(${pkgs.coreutils}/bin/tr -d '\r\n' < ${secretPath})
-        ${pkgs.gnused}/bin/sed -i '/^WebUI\\Password_PBKDF2=/d' ${confFile}
-        ${pkgs.gnused}/bin/sed -i "/^\[Preferences\]/a WebUI\\\\Password_PBKDF2=\"$HASH\"" ${confFile}
+        ${pkgs.python3}/bin/python3 -c '
+        import pathlib
+        conf_path = pathlib.Path("${confFile}")
+        secret = pathlib.Path("${secretPath}").read_text().strip()
+        lines = [l for l in conf_path.read_text().splitlines() if not l.startswith("WebUI\\Password_PBKDF2=")]
+        out = []
+        for l in lines:
+            out.append(l)
+            if l.strip() == "[Preferences]":
+                out.append(f"WebUI\\Password_PBKDF2={secret}")
+        conf_path.write_text("\n".join(out) + "\n")
+        '
       '';
     };
 
