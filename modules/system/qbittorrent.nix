@@ -1,14 +1,28 @@
 {
+  config,
   lib,
+  pkgs,
   settings,
   ...
 }: let
   cfg = settings.systemSettings.qbittorrent or {enable = false;};
+  secretPath = config.sops.secrets."qbittorrent-password".path;
+  confFile = "/var/lib/qbittorrent/qBittorrent/config/qBittorrent.conf";
 in {
   config = lib.mkIf cfg.enable {
+    sops.secrets."qbittorrent-password" = {
+      owner = "ratjerky";
+      mode = "0400";
+    };
+
     systemd.services.qbittorrent = {
-      after = ["mullvad-setup.service"];
+      after = ["mullvad-setup.service" "sops-nix.service"];
       wants = ["mullvad-setup.service"];
+      preStart = lib.mkAfter ''
+        HASH=$(${pkgs.coreutils}/bin/tr -d '\r\n' < ${secretPath})
+        ${pkgs.gnused}/bin/sed -i '/^WebUI\\Password_PBKDF2=/d' ${confFile}
+        ${pkgs.gnused}/bin/sed -i "/^\[Preferences\]/a WebUI\\\\Password_PBKDF2=\"$HASH\"" ${confFile}
+      '';
     };
 
     services.qbittorrent = {
@@ -27,7 +41,6 @@ in {
           WebUI = {
             Address = "*";
             Username = "ratjerky";
-            Password_PBKDF2 = "@ByteArray(...)";
             LocalHostAuth = true;
           };
         };
