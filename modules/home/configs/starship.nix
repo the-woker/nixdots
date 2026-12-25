@@ -12,6 +12,7 @@
         "\n"
         "[░▒▓](red_bright)"
         "$os"
+        "$hostname"
         "[](bg:red_deep fg:red_bright)"
         "$directory"
         "[](fg:red_deep bg:black_soft)"
@@ -40,6 +41,21 @@
         black_matte = "#0d0b0c";
         white = "#f0eded";
         ink = "#09090b";
+      };
+
+      os = {
+        style = "bg:red_bright fg:ink";
+        format = "[ $symbol ]($style)";
+        disabled = false;
+        symbols = {
+          NixOS = " ";
+        };
+      };
+
+      hostname = {
+        ssh_only = false; # Change to false if you want it visible on your local machine too
+        style = "bg:red_bright fg:ink bold";
+        format = "[$hostname ]($style)";
       };
 
       directory = {
@@ -111,15 +127,6 @@
         time_format = "%R";
         style = "bg:black_matte";
         format = "[[  $time ](fg:red_bright bg:black_matte)]($style)";
-      };
-
-      os = {
-        style = "bg:red_bright fg:ink";
-        format = "[ $symbol ]($style)";
-        disabled = false;
-        symbols = {
-          NixOS = " ";
-        };
       };
 
       character = {
