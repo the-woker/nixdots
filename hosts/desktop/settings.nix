@@ -13,6 +13,7 @@
     disko.enable = true;
     flatpak.enable = true;
     font.enable = true;
+    jellyfin.enable = true;
     mango.enable = true;
     nvidia.enable = true;
     network.enable = true;
