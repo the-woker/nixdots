@@ -18,21 +18,23 @@ in {
     systemd.services.qbittorrent = {
       after = ["mullvad-setup.service" "sops-nix.service"];
       wants = ["mullvad-setup.service"];
-      preStart = lib.mkAfter ''
-        ${pkgs.python3}/bin/python3 -c '
-        import pathlib
-        bs = chr(92)
-        conf_path = pathlib.Path("${confFile}")
-        secret = pathlib.Path("${secretPath}").read_text().strip()
-        lines = [l for l in conf_path.read_text().splitlines() if not l.startswith(f"WebUI{bs}Password_PBKDF2=")]
-        out = []
-        for l in lines:
-            out.append(l)
-            if l.strip() == f"WebUI{bs}Username=ratjerky":
-                out.append(f"WebUI{bs}Password_PBKDF2={secret}")
-        conf_path.write_text("\n".join(out) + "\n")
-        '
-      '';
+      serviceConfig.ExecStartPre = lib.mkAfter [
+        (pkgs.writeShellScript "qbittorrent-inject-password" ''
+          ${pkgs.python3}/bin/python3 -c '
+          import pathlib
+          bs = chr(92)
+          conf_path = pathlib.Path("${confFile}")
+          secret = pathlib.Path("${secretPath}").read_text().strip()
+          lines = [l for l in conf_path.read_text().splitlines() if not l.startswith(f"WebUI{bs}Password_PBKDF2=")]
+          out = []
+          for l in lines:
+              out.append(l)
+              if l.strip() == f"WebUI{bs}Username=ratjerky":
+                  out.append(f"WebUI{bs}Password_PBKDF2={secret}")
+          conf_path.write_text("\n".join(out) + "\n")
+          '
+        '')
+      ];
     };
     services.qbittorrent = {
       enable = true;
