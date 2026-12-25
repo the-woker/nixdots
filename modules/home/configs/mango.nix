@@ -59,6 +59,21 @@ in {
       animation_curve_open = [0.46 1.0 0.29 1];
       animation_curve_close = [0.08 0.92 0 1];
     };
+    rule.monitor_rule = {
+      name =
+        if settings.hostname == "thinkpad"
+        then "eDP-1"
+        else "HDMI-A-1";
+      width = 1920;
+      height = 1080;
+      refresh =
+        if settings.hostname == "desktop"
+        then 120
+        else 60;
+      x = 0;
+      y = 0;
+      scale = 1;
+    };
 
     bind.default =
       {
