@@ -1,0 +1,1 @@
+To enable remote viewing and shit within mullvad browser, go to about:config, go to network.proxy.no_proxies_on and set it to localhost, 127.0.0.1, desktop, 100.64.0.0/10, 192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12, .ts.net, .local
