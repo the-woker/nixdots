@@ -73,7 +73,7 @@ in {
         "NONE+XF86AudioNext" = "spawn,playerctl next";
         "NONE+XF86AudioPrev" = "spawn,playerctl previous";
         "NONE+XF86AudioPlay" = "spawn,playerctl play-pause";
-        "SUPER+Return" = "spawn,st-wl";
+        "SUPER+Return" = "spawn,foot";
         "SUPER+SHIFT+q" = "quit";
         "ALT+R" = "setkeymode,resize";
       }

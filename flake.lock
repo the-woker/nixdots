@@ -346,22 +346,6 @@
         "type": "github"
       }
     },
-    "nixpkgs_9": {
-      "locked": {
-        "lastModified": 1797189117,
-        "narHash": "sha256-vrZ57D6py3H5lm1PIVOoIsn2MKetRMkXCz/YKuyb19A=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nu": {
       "inputs": {
         "nixpkgs": "nixpkgs_5"
@@ -433,7 +417,6 @@
         "nvim": "nvim",
         "quad": "quad",
         "sops-nix": "sops-nix",
-        "st-wl": "st-wl",
         "veila": "veila"
       }
     },
@@ -477,24 +460,6 @@
       "original": {
         "owner": "Mic92",
         "repo": "sops-nix",
-        "type": "github"
-      }
-    },
-    "st-wl": {
-      "inputs": {
-        "nixpkgs": "nixpkgs_9"
-      },
-      "locked": {
-        "lastModified": 1797480646,
-        "narHash": "sha256-8mahp7Bh1jKOo9YFnFm761dHhOYgbNbctHfgcbahfxI=",
-        "owner": "the-woker",
-        "repo": "st",
-        "rev": "51d0ea626694558814106b9e1accc1f79cb423f8",
-        "type": "github"
-      },
-      "original": {
-        "owner": "the-woker",
-        "repo": "st",
         "type": "github"
       }
     },

@@ -2,8 +2,6 @@
   name = "ratjerky";
   email = "wokerNM@proton.me";
   hostname = "thinkpad";
-  configH = ./thinkpad.h;
-  stConfigH = ./st.h;
   homeSettings = {
     zsh.enable = true;
     theme.enable = true;

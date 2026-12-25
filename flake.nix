@@ -30,7 +30,6 @@
     nvim.url = "github:the-woker/nvim";
     fetch.url = "github:areofyl/fetch";
     nu.url = "github:the-woker/nu";
-    st-wl.url = "github:the-woker/st";
     grub = {
       url = "github:the-woker/grub-theme";
       flake = false;
