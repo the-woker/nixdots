@@ -61,7 +61,6 @@
           ./hosts/${host}
         ];
       };
-
     mkHome = host: let
       settings = import ./hosts/${host}/settings.nix;
     in
@@ -74,6 +73,58 @@
     nixosConfigurations = {
       desktop = mkHost "desktop" ["/dev/nvme0n1"];
       thinkpad = mkHost "thinkpad" ["/dev/nvme0n1"];
+
+      iso = lib.nixosSystem {
+        inherit system;
+        modules = [
+          "${nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix"
+          ({pkgs, ...}: let
+            install-nix = pkgs.writeShellApplication {
+              name = "install-nix";
+              text = ''
+                sudo disko-install \
+                --flake "/root/nixdots#''${1:-desktop}" \
+                --disk main /dev/nvme0n1 \
+                --extra-files /var/lib/sops-nix/key.txt /var/lib/sops-nix/key.txt
+              '';
+            };
+          in {
+            nix.settings.experimental-features = ["nix-command" "flakes"];
+
+            environment.systemPackages = with pkgs; [
+              git
+              install-nix
+              neovim
+            ];
+
+            isoImage.contents = [
+              {
+                source = lib.cleanSource ./.;
+                target = "/nixdots";
+              }
+              {
+                source = /var/lib/sops-nix/key.txt;
+                target = "/sops/key.txt";
+              }
+            ];
+
+            systemd.services.setup-installer-files = {
+              description = "Copy nixdots and age key to live environment";
+              wantedBy = ["multi-user.target"];
+              serviceConfig = {
+                Type = "oneshot";
+                RemainAfterExit = true;
+              };
+              script = ''
+                mkdir -p /root/nixdots /var/lib/sops-nix
+                cp -r /iso/nixdots/. /root/nixdots/
+                cp /iso/sops/key.txt /var/lib/sops-nix/key.txt
+                chmod 600 /var/lib/sops-nix/key.txt
+              '';
+            };
+          })
+        ];
+      };
     };
 
     homeConfigurations = {
