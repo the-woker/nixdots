@@ -7,7 +7,7 @@
 }: let
   cfg = settings.systemSettings.qbittorrent or {enable = false;};
   secretPath = config.sops.secrets."qbittorrent-password".path;
-  confFile = "/var/lib/qbittorrent/qBittorrent/config/qBittorrent.conf";
+  confFile = "/var/lib/qBittorrent/qBittorrent/config/qBittorrent.conf";
 in {
   config = lib.mkIf cfg.enable {
     sops.secrets."qbittorrent-password" = {
