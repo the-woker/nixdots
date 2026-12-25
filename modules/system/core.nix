@@ -44,9 +44,18 @@
     };
   };
 
-  environment.loginShellInit = ''
-    if [ "$(tty)" = /dev/tty1 ]; then
-      exec mango -c ~/.config/mango/config.toml
-    fi
-  '';
+  environment = {
+    sessionVariables = {
+      WLR_DRM_NO_ATOMIC = "1";
+      WLR_NO_HARDWARE_CURSORS = "1";
+      GBM_BACKEND = "nvidia-drm";
+      __GLX_VENDOR_LIBRARY_NAME = "nvidia";
+      NIXOS_OZONE_WL = "1";
+    };
+    loginShellInit = ''
+      if [ "$(tty)" = /dev/tty1 ]; then
+        exec mango -c ~/.config/mango/config.toml
+      fi
+    '';
+  };
 }

@@ -24,11 +24,18 @@
 in {
   imports = [inputs.mango.hmModules.mango];
   wayland.windowManager.mango.enable = true;
+
   xdg = {
     enable = true;
     configHome = "${config.home.homeDirectory}/.config";
   };
+
   xdg.configFile."mango/config.toml".source = tomlFormat.generate "mango-config.toml" {
+    env = {
+      WLR_DRM_NO_ATOMIC = "1";
+      WLR_NO_HARDWARE_CURSORS = "1";
+    };
+
     global = {
       exec_once = [
         "bt-connect 58:18:62:ED:6A:27"
@@ -39,8 +46,11 @@ in {
         "veila lock"
       ];
 
+      circle_layout = "tile,monocle";
+      monocle_tab_mode = 0;
+
       blur = 1;
-      blur_optimized = 1;
+      blur_optimized = 0;
       blur_params_radius = 5;
       blur_params_num_passes = 2;
       border_px = 0;
@@ -49,6 +59,7 @@ in {
       gap_outer_horizontal = 0;
       gap_outer_vertical = 0;
       focused_opacity = 1.0;
+      unfocused_opacity = 1.0;
 
       animations = 1;
       animation_type_open = "slide";
@@ -59,20 +70,40 @@ in {
       animation_curve_open = [0.46 1.0 0.29 1];
       animation_curve_close = [0.08 0.92 0 1];
     };
-    rule.monitor_rule = {
-      name =
-        if settings.hostname == "thinkpad"
-        then "eDP-1"
-        else "HDMI-A-1";
-      width = 1920;
-      height = 1080;
-      refresh =
-        if settings.hostname == "desktop"
-        then 120
-        else 60;
-      x = 0;
-      y = 0;
-      scale = 1;
+
+    rule = {
+      tag_rule = [
+        {
+          id = "*";
+          layout_name = "tile";
+        }
+      ];
+
+      monitor_rule = [
+        {
+          name =
+            if settings.hostname == "thinkpad"
+            then "eDP-1"
+            else "HDMI-A-1";
+          width = 1920;
+          height = 1080;
+          refresh =
+            if settings.hostname == "desktop"
+            then 120
+            else 60;
+          x = 0;
+          y = 0;
+          scale = 1;
+        }
+      ];
+
+      window_rule = [
+        {
+          app_id = "foot";
+          focused_opacity = 0.85;
+          unfocused_opacity = 0.8;
+        }
+      ];
     };
 
     bind.default =
@@ -90,6 +121,10 @@ in {
         "NONE+XF86AudioPlay" = "spawn,playerctl play-pause";
         "SUPER+Return" = "spawn,foot";
         "SUPER+SHIFT+q" = "quit";
+        "SUPER+semicolon" = "viewtoleft_have_client";
+        "SUPER+apostrophe" = "viewtoright_have_client";
+        "SUPER+f" = "spawn_shell,mmsg dispatch switch_layout && pkill -SIGUSR1 waybar";
+        "SUPER+SHIFT+f" = "togglefullscreen";
         "ALT+R" = "setkeymode,resize";
       }
       // tagBinds;

@@ -81,11 +81,13 @@
           ({pkgs, ...}: let
             install-nix = pkgs.writeShellApplication {
               name = "install-nix";
+              runtimeInputs = [pkgs.disko];
               text = ''
                 sudo disko-install \
-                --flake "/root/nixdots#''${1:-desktop}" \
-                --disk main /dev/nvme0n1 \
-                --extra-files /var/lib/sops-nix/key.txt /var/lib/sops-nix/key.txt
+                  --flake "/root/nixdots#''${1:-desktop}" \
+                  --disk main /dev/nvme0n1 \
+                  --extra-files /var/lib/sops-nix/key.txt /var/lib/sops-nix/key.txt \
+                  --extra-files /var/lib/sops-nix/key.txt /home/ratjerky/.config/sops/age/key.txt
               '';
             };
           in {
