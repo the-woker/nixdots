@@ -23,12 +23,12 @@ in {
         import pathlib
         conf_path = pathlib.Path("${confFile}")
         secret = pathlib.Path("${secretPath}").read_text().strip()
-        lines = [l for l in conf_path.read_text().splitlines() if not l.startswith("WebUI\\Password_PBKDF2=")]
+        lines = [l for l in conf_path.read_text().splitlines() if not l.startswith("Password_PBKDF2=")]
         out = []
         for l in lines:
             out.append(l)
-            if l.strip() == "[Preferences]":
-                out.append(f"WebUI\\Password_PBKDF2={secret}")
+            if l.strip() == "Username=ratjerky":
+                out.append(f"Password_PBKDF2={secret}")
         conf_path.write_text("\n".join(out) + "\n")
         '
       '';
