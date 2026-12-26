@@ -128,6 +128,15 @@ in {
         "SUPER+f" = "spawn_shell,mmsg dispatch switch_layout && pkill -SIGUSR1 waybar";
         "SUPER+SHIFT+f" = "togglefullscreen";
         "ALT+R" = "setkeymode,resize";
+        "SUPER+h" = "focusdir,left";
+        "SUPER+j" = "focusdir,down";
+        "SUPER+k" = "focusdir,up";
+        "SUPER+l" = "focusdir,right";
+
+        "SUPER+SHIFT+h" = "exchange_client,left";
+        "SUPER+SHIFT+j" = "exchange_client,down";
+        "SUPER+SHIFT+k" = "exchange_client,up";
+        "SUPER+SHIFT+l" = "exchange_client,right";
       }
       // tagBinds
       // (
