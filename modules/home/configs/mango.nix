@@ -42,8 +42,10 @@ in {
         "waybar"
         "mpris-proxy"
         "wbg -s /home/${settings.name}/nixdots/hosts/berserk.png"
-        "rbw-unlock"
         "veila lock"
+      ];
+      exec = [
+        "rbw-unlock"
       ];
 
       circle_layout = "tile,monocle";
