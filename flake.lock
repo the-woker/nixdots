@@ -370,11 +370,11 @@
         "wrappers": "wrappers"
       },
       "locked": {
-        "lastModified": 1796403316,
-        "narHash": "sha256-ycpR4gQtfVZmrrVjM+L3L4YrqQfiShqm9IOvkZ+BxtM=",
+        "lastModified": 1798254111,
+        "narHash": "sha256-WOcM3mFmHgh0J766wn+gZIrcvGF8zE6iUg9uQlmFz5A=",
         "owner": "the-woker",
         "repo": "nvim",
-        "rev": "c469630e0f0cb159f56b54331bbe95b571cb8bc8",
+        "rev": "947e57eebdb5d4623b54e7ba440fb07e2a2a648d",
         "type": "github"
       },
       "original": {
