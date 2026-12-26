@@ -31,20 +31,20 @@ in {
     ];
 
     extraConfig = ''
-         bind C-l send-keys C-l
-         bind -n C-h select-pane -L
-         bind -n C-l select-pane -R
-         bind -n C-k select-pane -U
-         bind -n C-j select-pane -D
-         bind d detach
-         bind s split-window -h
-         bind v split-window -v
+      bind C-l send-keys C-l
+      bind -n C-h select-pane -L
+      bind -n C-l select-pane -R
+      bind -n C-k select-pane -U
+      bind -n C-j select-pane -D
+      bind d detach
+      bind s split-window -h
+      bind v split-window -v
 
-         set -g status-style bg='#333333',fg=white
-         set -g pane-active-border-style fg='#333333'
-      set -g set-clipboard on
-      set -g allowpassthrough on
+      set -g status-style bg='#333333',fg=white
+      set -g pane-active-border-style fg='#333333'
+      set -g set-clipboard external
       set -as terminal-features ',foot*:clipboard'
+      set -g allowpassthrough on
     '';
   };
 }
