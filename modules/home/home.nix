@@ -74,7 +74,11 @@ in {
         qbittorrent-webui = {
           name = "qBittorrent";
           genericName = "BitTorrent Client";
-          exec = "mullvad-browser http://localhost:8080";
+          exec =
+            if settings.hostname == "desktop"
+            then "mullvad-browser http://localhost:8080"
+            else "mullvad-browser http://desktop:8080";
+
           icon = "qbittorrent";
           terminal = false;
         };
