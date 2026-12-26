@@ -128,6 +128,16 @@ in {
         "SUPER+SHIFT+f" = "togglefullscreen";
         "ALT+R" = "setkeymode,resize";
       }
-      // tagBinds;
+      // tagBinds
+      // (
+        if settings.hostname == "thinkpad"
+        then {
+          "NONE+XF86MonBrightnessUp" = "spawn,brightnessctl set 5%+";
+          "NONE+XF86MonBrightnessDown" = "spawn,brightnessctl set 5%-";
+          "SHIFT+XF86MonBrightnessUp" = "spawn,brightnessctl set 100%";
+          "SHIFT+XF86MonBrightnessDown" = "spawn,brightnessctl set 1%";
+        }
+        else {}
+      );
   };
 }

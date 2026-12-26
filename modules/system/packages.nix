@@ -153,6 +153,7 @@ in {
       exfat
       ghostty
       jellyfin-desktop
+      mpv
     ]
     ++ (with pkgs.unstable; [
       ])
