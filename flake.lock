@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "bbport": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798317803,
+        "narHash": "sha256-Pag84Yo9nYWKMHGT2GwlbFn0JWFvMCSY1MiTBJTPBRs=",
+        "owner": "the-woker",
+        "repo": "bbport",
+        "rev": "4ebf5fe4c915a7d6531430ddf3460eacc2323936",
+        "type": "github"
+      },
+      "original": {
+        "owner": "the-woker",
+        "repo": "bbport",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -403,6 +423,7 @@
     },
     "root": {
       "inputs": {
+        "bbport": "bbport",
         "disko": "disko",
         "fetch": "fetch",
         "fibpass": "fibpass",

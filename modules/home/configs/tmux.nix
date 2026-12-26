@@ -46,15 +46,17 @@ in {
 
       set -g status-style bg='#333333',fg=white
       set -g pane-active-border-style fg='#333333'
-      set -g set-clipboard external
-      set -as terminal-features ',foot*:RGB:clipboard'
+      set -g set-clipboard on
+      set -as terminal-features ',foot*:RGB:clipboard,xterm-ghostty:RGB:clipboard,xterm-256color:RGB:clipboard'
       set -s extended-keys off
       set -g allow-passthrough on
 
       set-window-option -g mode-keys vi
       bind-key -T copy-mode-vi v send-keys -X begin-selection
       bind-key -T copy-mode-vi C-v send-keys -X rectangle-toggle
-      bind-key -T copy-mode-vi y send-keys -X copy-selection-and-cancel
+      bind-key -T copy-mode-vi y if-shell '[ -n "$WAYLAND_DISPLAY" ]' \
+      'send-keys -X copy-pipe-and-cancel "${pkgs.wl-clipboard}/bin/wl-copy >/dev/null 2>&1"' \
+      'send-keys -X copy-selection-and-cancel'
       unbind -T copy-mode-vi MouseDragEnd1Pane
       ${builtins.concatStringsSep "\n" (
         builtins.genList (

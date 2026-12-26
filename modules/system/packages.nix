@@ -154,11 +154,14 @@ in {
       ghostty
       jellyfin-desktop
       mpv
+      recomplauncher
+      aria2
     ]
     ++ (with pkgs.unstable; [
       ])
     ++ map targetSystem (
       with inputs; [
+        bbport
         newp
         quad
         fibpass

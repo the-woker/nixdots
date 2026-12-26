@@ -27,5 +27,9 @@ in {
         proton-ge-bin
       ];
     };
+
+    services.udev.extraRules = ''
+      ATTRS{name}=="*DualSense*Touchpad*", ENV{ID_INPUT_MOUSE}="", ENV{ID_INPUT_TOUCHPAD}=""
+    '';
   };
 }
