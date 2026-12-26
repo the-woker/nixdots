@@ -33,10 +33,10 @@ in {
 
     extraConfig = ''
       is_vim="ps -o state= -o comm= -t '#{pane_tty}' | grep -iqE '^[^TXZ ]+ +(\\S+\\/)?\\.?g?(view|n?vim?x?)(diff)?(-wrapped)?$'"
-      bind -n C-h if-shell -F '#{m:*vim*,#{pane_current_command}}' 'send-keys C-h' 'select-pane -L'
-      bind -n C-j if-shell -F '#{m:*vim*,#{pane_current_command}}' 'send-keys C-j' 'select-pane -D'
-      bind -n C-k if-shell -F '#{m:*vim*,#{pane_current_command}}' 'send-keys C-k' 'select-pane -U'
-      bind -n C-l if-shell -F '#{m:*vim*,#{pane_current_command}}' 'send-keys C-l' 'select-pane -R'
+      bind -n C-h if-shell "$is_vim" "send-keys C-h" "select-pane -L"
+      bind -n C-j if-shell "$is_vim" "send-keys C-j" "select-pane -D"
+      bind -n C-k if-shell "$is_vim" "send-keys C-k" "select-pane -U"
+      bind -n C-l if-shell "$is_vim" "send-keys C-l" "select-pane -R"
 
       bind C-l send-keys C-l
       bind d detach
@@ -50,6 +50,12 @@ in {
       set -as terminal-features ',foot*:RGB:clipboard'
       set -s extended-keys off
       set -g allow-passthrough on
+
+      set-window-option -g mode-keys vi
+      bind-key -T copy-mode-vi v send-keys -X begin-selection
+      bind-key -T copy-mode-vi C-v send-keys -X rectangle-toggle
+      bind-key -T copy-mode-vi y send-keys -X copy-selection-and-cancel
+      unbind -T copy-mode-vi MouseDragEnd1Pane
       ${builtins.concatStringsSep "\n" (
         builtins.genList (
           x: let
