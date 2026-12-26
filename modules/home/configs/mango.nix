@@ -114,6 +114,7 @@ in {
         "SUPER+p" = "spawn_shell,pkill rofi-rbw || rofi-rbw --selector wofi -a copy -t username";
         "SUPER+SHIFT+p" = "spawn_shell,pkill rofi-rbw || rofi-rbw --selector wofi -a copy -t password";
         "SUPER+q" = "killclient";
+        "SUPER+w" = "spawn_shell,wallpicker";
         "SUPER+space" = "spawn_shell,wofi";
         "NONE+XF86AudioRaiseVolume" = "spawn,wpctl set-volume @DEFAULT_SINK@ 2%+";
         "NONE+XF86AudioLowerVolume" = "spawn,wpctl set-volume @DEFAULT_SINK@ 2%-";

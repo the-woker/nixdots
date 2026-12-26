@@ -5,6 +5,7 @@
   homeSettings = {
     zsh.enable = true;
     theme.enable = true;
+    wallpaper.enable = true;
   };
   systemSettings = {
     mullvad.enable = true;
@@ -22,6 +23,5 @@
     sops.enable = true;
     steam.enable = true;
     users.enable = true;
-    wireless.enable = true;
   };
 }
