@@ -3,8 +3,9 @@
   email = "wokerNM@proton.me";
   hostname = "desktop";
   homeSettings = {
-    zsh.enable = true;
+    wallpaper.enable = true;
     theme.enable = true;
+    zsh.enable = true;
   };
   systemSettings = {
     mullvad.enable = true;

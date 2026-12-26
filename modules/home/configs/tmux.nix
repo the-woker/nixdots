@@ -44,7 +44,7 @@ in {
       set -g pane-active-border-style fg='#333333'
       set -g set-clipboard external
       set -as terminal-features ',foot*:clipboard'
-      set -g allowpassthrough on
+      set -g allow-passthrough on
     '';
   };
 }
