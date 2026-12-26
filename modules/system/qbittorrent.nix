@@ -36,6 +36,7 @@ in {
         '')
       ];
     };
+
     services.qbittorrent = {
       enable = true;
       user = "ratjerky";
@@ -60,7 +61,10 @@ in {
             DefaultSavePath = "/home/ratjerky/Downloads";
             Interface = "wg0-mullvad";
             InterfaceName = "wg0-mullvad";
-            BTProtocol = "TCP";
+            BTProtocol = "Both";
+            DHTEnabled = true;
+            PeXEnabled = true;
+            LSDEnabled = true;
             Encryption = 0;
             MaxConnections = 500;
             MaxConnectionsPerTorrent = 100;
