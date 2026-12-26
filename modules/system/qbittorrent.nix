@@ -25,6 +25,7 @@ in {
       after = ["mullvad-setup.service" "sops-nix.service"];
       wants = ["mullvad-setup.service"];
       serviceConfig = {
+        ProtectHome = lib.mkForce false;
         ReadWritePaths = [
           "/home/ratjerky/Downloads"
           "/home/ratjerky/Videos"
