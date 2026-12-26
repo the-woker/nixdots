@@ -149,7 +149,6 @@ in {
       xrdb
       libreoffice
       protonmail-desktop
-      qbittorrent
       mkvtoolnix
       exfat
       ghostty

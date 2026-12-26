@@ -70,6 +70,14 @@ in {
           name = "Color Picker";
           terminal = false;
         };
+
+        qbittorrent-webui = {
+          name = "qBittorrent";
+          genericName = "BitTorrent Client";
+          exec = "mullvad-browser http://localhost:8080";
+          icon = "qbittorrent";
+          terminal = false;
+        };
       };
 
       services.mpris-proxy.enable = true;
