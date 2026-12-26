@@ -5,6 +5,7 @@ in {
   xdg.configFile."foot/foot.ini".source = iniFormat.generate "foot-config.ini" {
     main = {
       font = "JetBrainsMono Nerd Font:size=12";
+      osc52 = "copy-paste";
     };
 
     colors-dark = {
