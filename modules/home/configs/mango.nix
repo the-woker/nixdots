@@ -48,6 +48,7 @@ in {
 
       circle_layout = "tile,monocle";
       monocle_tab_mode = 0;
+      tap_to_click = 0;
 
       blur = 1;
       blur_optimized = 0;
