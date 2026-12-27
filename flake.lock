@@ -159,11 +159,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798329790,
-        "narHash": "sha256-jrmBjKUN9popVYxqd7EDah666MAsySaDSIbHP29twUU=",
+        "lastModified": 1798330713,
+        "narHash": "sha256-LMdiKU+PEBtjmlseS7fIz+mJYEftCQ6wHzC6lgle7fQ=",
         "owner": "the-woker",
         "repo": "jellyfin-theme",
-        "rev": "bcbb4d1012cccfb5cdb0a87add1bda7e32cd95f3",
+        "rev": "a460d52ea9f3741eacbb70f233d7203fdec9f0bb",
         "type": "github"
       },
       "original": {
