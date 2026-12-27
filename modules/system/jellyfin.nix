@@ -1,37 +1,13 @@
 {
+  inputs,
   settings,
   lib,
-  pkgs,
   ...
 }: let
   cfg = settings.systemSettings.jellyfin;
-  abyssSrc = pkgs.fetchFromGitHub {
-    owner = "AumGupta";
-    repo = "abyss-jellyfin";
-    rev = "v1.2.3";
-    hash = "sha256-tzXgVk1HKiBi5BAibD8LjJ/qTBEEGZjDEpV1LIOyeVg=";
-  };
 in {
   config = lib.mkIf cfg.enable {
-    nixpkgs.overlays = [
-      (final: prev: {
-        jellyfin-web = prev.jellyfin-web.overrideAttrs (oldAttrs: {
-          installPhase =
-            (oldAttrs.installPhase or "")
-            + ''
-              mkdir -p $out/share/jellyfin-web/ui
-              cp ${abyssSrc}/abyss.css $out/share/jellyfin-web/ui/
-              cp ${abyssSrc}/scripts/spotlight/spotlight.html $out/share/jellyfin-web/ui/
-              cp ${abyssSrc}/scripts/spotlight/spotlight.css $out/share/jellyfin-web/ui/
-              cp ${abyssSrc}/scripts/spotlight/spotlight-loader.js $out/share/jellyfin-web/ui/
-
-              substituteInPlace $out/share/jellyfin-web/index.html \
-                --replace-fail '</head>' '<link rel="stylesheet" href="ui/abyss.css"></head>' \
-                --replace-fail '</body>' '<script src="ui/spotlight-loader.js" data-abyss-spotlight></script></body>'
-            '';
-        });
-      })
-    ];
+    nixpkgs.overlays = [inputs.jellyfin-theme.overlays.default];
 
     services.jellyfin = {
       enable = true;

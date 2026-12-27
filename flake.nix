@@ -47,6 +47,10 @@
       url = "github:the-woker/bbport";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    jellyfin-theme = {
+      url = "github:the-woker/jellyfin-theme";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {nixpkgs, ...} @ inputs: let

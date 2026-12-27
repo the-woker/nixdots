@@ -152,6 +152,26 @@
         "type": "github"
       }
     },
+    "jellyfin-theme": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798329790,
+        "narHash": "sha256-jrmBjKUN9popVYxqd7EDah666MAsySaDSIbHP29twUU=",
+        "owner": "the-woker",
+        "repo": "jellyfin-theme",
+        "rev": "bcbb4d1012cccfb5cdb0a87add1bda7e32cd95f3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "the-woker",
+        "repo": "jellyfin-theme",
+        "type": "github"
+      }
+    },
     "mango": {
       "inputs": {
         "flake-parts": "flake-parts",
@@ -429,6 +449,7 @@
         "fibpass": "fibpass",
         "grub": "grub",
         "home-manager": "home-manager",
+        "jellyfin-theme": "jellyfin-theme",
         "mango": "mango",
         "newp": "newp",
         "nix-flatpak": "nix-flatpak",
