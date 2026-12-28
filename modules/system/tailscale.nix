@@ -18,6 +18,21 @@
   '';
 in {
   config = lib.mkIf cfg.enable {
+    services.resolved.enable = true;
+
+    systemd.services.tailscale-dns-fix = {
+      description = "Configure systemd-resolved split DNS for Tailscale";
+      after = ["tailscaled.service" "systemd-resolved.service"];
+      bindsTo = ["tailscaled.service"];
+      wantedBy = ["tailscaled.service"];
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+        ExecStartPre = "${pkgs.coreutils}/bin/sleep 1";
+        ExecStart = "${pkgs.systemd}/bin/resolvectl dns tailscale0 100.100.100.100";
+        ExecStartPost = "${pkgs.systemd}/bin/resolvectl domain tailscale0 ~ts.net";
+      };
+    };
     services.tailscale = {
       enable = true;
       openFirewall = true;

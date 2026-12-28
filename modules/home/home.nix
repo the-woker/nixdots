@@ -63,7 +63,22 @@ in {
           };
         };
       };
-      xdg.desktopEntries = {
+      xdg.desktopEntries = let
+        mkWebApp = {
+          name,
+          genericName,
+          icon,
+          localUrl,
+          tailscalePath,
+        }: {
+          inherit name genericName icon;
+          terminal = false;
+          exec =
+            if settings.hostname == "desktop"
+            then "mullvad-browser ${localUrl}"
+            else ''sh -c 'DNS=$(tailscale status --json | jq -r .MagicDNSSuffix); exec mullvad-browser "https://desktop.''${DNS}${tailscalePath}"' '';
+        };
+      in {
         wl-color-picker = {
           exec = "wl-color-picker";
           genericName = "Color Picker";
@@ -71,16 +86,52 @@ in {
           terminal = false;
         };
 
-        qbittorrent-webui = {
+        seerr = mkWebApp {
+          name = "Seerr";
+          genericName = "Media Request Manager";
+          icon = "applications-multimedia";
+          localUrl = "http://localhost:5055/";
+          tailscalePath = "/";
+        };
+
+        jellyfin = mkWebApp {
+          name = "Jellyfin";
+          genericName = "Media Server";
+          icon = "jellyfin";
+          localUrl = "http://localhost:8096/jellyfin/web/";
+          tailscalePath = "/jellyfin/web/";
+        };
+
+        sonarr = mkWebApp {
+          name = "Sonarr";
+          genericName = "TV Series Manager";
+          icon = "sonarr";
+          localUrl = "http://localhost:8989/sonarr";
+          tailscalePath = "/sonarr";
+        };
+
+        radarr = mkWebApp {
+          name = "Radarr";
+          genericName = "Movie Manager";
+          icon = "radarr";
+          localUrl = "http://localhost:7878/radarr";
+          tailscalePath = "/radarr";
+        };
+
+        prowlarr = mkWebApp {
+          name = "Prowlarr";
+          genericName = "Indexer Manager";
+          icon = "prowlarr";
+          localUrl = "http://localhost:9696/prowlarr";
+          tailscalePath = "/prowlarr";
+        };
+
+        qbittorrent-webui = mkWebApp {
           name = "qBittorrent";
           genericName = "BitTorrent Client";
-          exec =
-            if settings.hostname == "desktop"
-            then "mullvad-browser http://localhost:8080"
-            else "mullvad-browser http://desktop:8080";
-
           icon = "qbittorrent";
-          terminal = false;
+          localUrl = "http://localhost:8080";
+          tailscalePath = "/qbit/";
         };
       };
 

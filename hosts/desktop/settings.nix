@@ -8,6 +8,8 @@
     zsh.enable = true;
   };
   systemSettings = {
+    arr.enable = true;
+    caddy.enable = true;
     mullvad.enable = true;
     tlp.enable = false;
     windows.enable = true;

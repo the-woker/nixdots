@@ -16,19 +16,17 @@ in {
     };
 
     systemd.tmpfiles.rules = [
-      "d /home/ratjerky/Downloads 0755 ratjerky users -"
-      "d /home/ratjerky/Videos 0755 ratjerky users -"
-      "d /home/ratjerky/Videos/Shows 0755 ratjerky users -"
+      "d /mnt/media/torrents 0775 ratjerky jellyfin -"
+      "d /mnt/media/torrents/sonarr 0775 ratjerky jellyfin -"
+      "d /mnt/media/torrents/radarr 0775 ratjerky jellyfin -"
     ];
 
     systemd.services.qbittorrent = {
       after = ["mullvad-setup.service" "sops-nix.service"];
       wants = ["mullvad-setup.service"];
       serviceConfig = {
-        ProtectHome = lib.mkForce false;
         ReadWritePaths = [
-          "/home/ratjerky/Downloads"
-          "/home/ratjerky/Videos"
+          "/mnt/media/torrents"
         ];
         ExecStartPre = lib.mkAfter [
           (pkgs.writeShellScript "qbittorrent-inject-password" ''
@@ -53,7 +51,7 @@ in {
     services.qbittorrent = {
       enable = true;
       user = "ratjerky";
-      group = "users";
+      group = "jellyfin";
       webuiPort = 8080;
       openFirewall = false;
 
@@ -72,7 +70,7 @@ in {
         };
         BitTorrent = {
           Session = {
-            DefaultSavePath = "/home/ratjerky/Downloads";
+            DefaultSavePath = "/mnt/media/torrents";
             Interface = "wg0-mullvad";
             InterfaceName = "wg0-mullvad";
             BTProtocol = "Both";
