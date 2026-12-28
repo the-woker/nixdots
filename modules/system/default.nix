@@ -38,4 +38,20 @@ in {
     };
   };
   services.earlyoom.enable = true;
+  specialisation = {
+    low-ram.configuration = {
+      system.nixos.tags = ["low-ram"];
+      services = {
+        jellyfin.enable = lib.mkForce false;
+        sonarr.enable = lib.mkForce false;
+        radarr.enable = lib.mkForce false;
+        prowlarr.enable = lib.mkForce false;
+        seerr.enable = lib.mkForce false;
+        flaresolverr.enable = lib.mkForce false;
+        qbittorrent.enable = lib.mkForce false;
+        caddy.enable = lib.mkForce false;
+        tor.enable = lib.mkForce false;
+      };
+    };
+  };
 }

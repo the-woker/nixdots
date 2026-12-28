@@ -59,7 +59,21 @@ in {
         BAT_THEME = "base16";
         TZDIR = "/etc/zoneinfo";
       };
-
+      siteFunctions = {
+        lab = ''
+          case "$1" in
+            off)
+              sudo /run/booted-system/specialisation/low-ram/bin/switch-to-configuration test
+              ;;
+            on)
+              sudo /run/booted-system/bin/switch-to-configuration test
+              ;;
+            *)
+              echo "Usage: lab [on|off]"
+              ;;
+          esac
+        '';
+      };
       initContent = ''
         bindkey -s '^T' 'tmux\n'
         bindkey -s '^E' 'y\n'
