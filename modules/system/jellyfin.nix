@@ -7,6 +7,7 @@
 }: let
   cfg = settings.systemSettings.jellyfin;
   customCss = "@import url('/web/ui/abyss.css'); @import url('/web/ui/abyss-lite.css');";
+  lanSubnet = "192.168.1.96/24";
 in {
   config = lib.mkIf cfg.enable {
     nixpkgs.overlays = [inputs.jellyfin-theme.overlays.default];
@@ -37,6 +38,9 @@ in {
     '';
 
     users.users.ratjerky.extraGroups = ["video" "render" "jellyfin"];
+    networking.firewall.extraStopCommands = ''
+      iptables -D nixos-fw -s ${lanSubnet} -p tcp --dport 8096 -j ACCEPT 2>/dev/null || true
+    '';
     systemd.tmpfiles.rules =
       if settings.hostname == "desktop"
       then [

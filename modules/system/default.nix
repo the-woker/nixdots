@@ -1,6 +1,7 @@
 {
   lib,
   pkgs,
+  settings,
   ...
 }:
 with lib; let
@@ -38,7 +39,7 @@ in {
     };
   };
   services.earlyoom.enable = true;
-  specialisation = {
+  specialisation = lib.mkIf (settings.hostname == "desktop") {
     low-ram.configuration = {
       system.nixos.tags = ["low-ram"];
       services = {

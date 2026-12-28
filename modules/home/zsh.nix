@@ -60,18 +60,29 @@ in {
         TZDIR = "/etc/zoneinfo";
       };
       siteFunctions = {
-        lab = ''
-          case "$1" in
-            off)
-              sudo /run/booted-system/specialisation/low-ram/bin/switch-to-configuration test
-              ;;
-            on)
-              sudo /run/booted-system/bin/switch-to-configuration test
-              ;;
-            *)
-              echo "Usage: lab [on|off]"
-              ;;
-          esac
+        lab = lib.mkIf (settings.hostname == "desktop") ''
+          local base="/nix/var/nix/profiles/system"
+               case "$1" in
+                 off)
+                   echo "Switching to low-ram profile (stopping homelab services)..."
+                   sudo "$base/specialisation/low-ram/bin/switch-to-configuration" test
+                   ;;
+                 on)
+                   echo "Restoring full homelab profile..."
+                   sudo "$base/bin/switch-to-configuration" test
+                   ;;
+                 status)
+                   if [ -d /run/current-system/specialisation/low-ram ]; then
+                     echo "Homelab: ON (full profile active)"
+                   else
+                     echo "Homelab: OFF (low-ram profile active)"
+                   fi
+                   ;;
+                 *)
+                   echo "Usage: lab {on|off|status}"
+                   return 1
+                   ;;
+               esac
         '';
       };
       initContent = ''
