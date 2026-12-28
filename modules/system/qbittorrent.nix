@@ -82,7 +82,8 @@ in {
             MaxConnectionsPerTorrent = 100;
             MaxUploads = 20;
             MaxUploadsPerTorrent = 4;
-            GlobalMaxSeedingMinutes = -1;
+            GlobalMaxRatio = 0;
+            GlobalMaxSeedingMinutes = 0;
           };
         };
       };
