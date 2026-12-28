@@ -3,6 +3,10 @@
     enableAllFirmware = true;
     graphics.enable = true;
   };
+  services.hardware.openrgb = {
+    enable = true;
+    motherboard = "intel";
+  };
 
   nixpkgs.config.allowUnfree = true;
   programs.xwayland.enable = true;

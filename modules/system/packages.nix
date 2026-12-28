@@ -157,6 +157,7 @@ in {
       recomplauncher
       aria2
       nftables
+      openrgb
     ]
     ++ (with pkgs.unstable; [
       ])
