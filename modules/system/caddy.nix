@@ -7,11 +7,15 @@
   cfg = settings.systemSettings.caddy or {enable = false;};
 in {
   config = lib.mkIf cfg.enable {
-    sops.secrets.caddy = {
+    sops.templates."caddy-env" = {
       owner = "caddy";
       group = "caddy";
       mode = "0400";
+      content = ''
+        TAILSCALE_DNS=${config.sops.placeholder."tailscale-dns"}
+      '';
     };
+
     services.tailscale.permitCertUid = "caddy";
     systemd.services.caddy = {
       after = ["tailscaled.service" "sops-nix.service"];
@@ -20,7 +24,7 @@ in {
     services.caddy = {
       enable = true;
       openFirewall = false;
-      environmentFile = config.sops.secrets.caddy.path;
+      environmentFile = config.sops.templates."caddy-env".path;
       virtualHosts = {
         "${config.networking.hostName}.{$TAILSCALE_DNS}".extraConfig = ''
           tls {
@@ -46,7 +50,6 @@ in {
             reverse_proxy localhost:5055
           }
         '';
-
         "${config.networking.hostName}.{$TAILSCALE_DNS}:8443".extraConfig = ''
           tls {
             get_certificate tailscale
@@ -54,6 +57,18 @@ in {
           encode zstd gzip
           reverse_proxy localhost:8222 {
             header_up X-Real-IP {remote_host}
+          }
+        '';
+        "${config.networking.hostName}.{$TAILSCALE_DNS}:8444".extraConfig = ''
+          tls {
+            get_certificate tailscale
+          }
+          encode zstd gzip
+          handle /api* {
+            reverse_proxy localhost:3001
+          }
+          handle {
+            reverse_proxy localhost:8000
           }
         '';
       };

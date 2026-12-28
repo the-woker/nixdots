@@ -28,5 +28,6 @@
     users.enable = true;
     wireless.enable = true;
     vaultwarden.enable = true;
+    opengym.enable = true;
   };
 }

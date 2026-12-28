@@ -54,6 +54,10 @@ in {
         caddy.enable = lib.mkForce false;
         tor.enable = lib.mkForce false;
       };
+      systemd.services = {
+        podman-opengym-api.wantedBy = lib.mkForce [];
+        podman-opengym-web.wantedBy = lib.mkForce [];
+      };
     };
   };
 }

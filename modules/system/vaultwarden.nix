@@ -163,14 +163,13 @@ in {
           "bitwarden/email".owner = settings.name;
           "bitwarden/client_id".owner = settings.name;
           "bitwarden/client_secret".owner = settings.name;
-          "vaultwarden-url".owner = settings.name;
         };
         templates."rbw-config.json" = {
           owner = settings.name;
           path = "/home/${settings.name}/.config/rbw/config.json";
           content = builtins.toJSON {
             email = config.sops.placeholder."bitwarden/email";
-            base_url = config.sops.placeholder."vaultwarden-url";
+            base_url = "https://desktop.${config.sops.placeholder."tailscale-dns"}:8443";
             identity_url = null;
             ui_url = null;
             notifications_url = null;

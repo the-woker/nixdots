@@ -54,6 +54,10 @@ in {
           passwd = {
             neededForUsers = true;
           };
+          "tailscale-dns" = {
+            owner = "root";
+            mode = "0400";
+          };
         };
       };
     })

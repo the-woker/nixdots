@@ -142,6 +142,16 @@ in {
             exec mullvad-browser "https://desktop.''${DNS}:8443"
           ''}";
         };
+        opengym = {
+          name = "openGym";
+          genericName = "Workout Tracker";
+          icon = "applications-health";
+          terminal = false;
+          exec = "${pkgs.writeShellScript "open-opengym" ''
+            DNS=$(${pkgs.tailscale}/bin/tailscale status --json | ${pkgs.jq}/bin/jq -r .MagicDNSSuffix)
+            exec mullvad-browser "https://desktop.''${DNS}:8444"
+          ''}";
+        };
       };
 
       services.mpris-proxy.enable = true;
