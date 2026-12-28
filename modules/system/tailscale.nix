@@ -9,13 +9,18 @@
   mullvadEnabled = settings.systemSettings.mullvad.enable or false;
 
   mullvadTailscaleFix = pkgs.writeShellScript "mullvad-tailscale-fix" ''
-    # Allow packets marked by mullvad-exclude (0x6d6f6c65) out and back in
-    ${pkgs.nftables}/bin/nft insert rule inet mullvad output meta mark 0x6d6f6c65 accept 2>/dev/null || true
-    ${pkgs.nftables}/bin/nft insert rule inet mullvad input ct mark 0x6d6f6c65 accept 2>/dev/null || true
-    # Allow all traffic on the tailscale0 virtual interface
-    ${pkgs.nftables}/bin/nft insert rule inet mullvad input iifname "tailscale0" accept 2>/dev/null || true
-    ${pkgs.nftables}/bin/nft insert rule inet mullvad output oifname "tailscale0" accept 2>/dev/null || true
-    # Keep split DNS active for *.ts.net
+    RULES=$(${pkgs.nftables}/bin/nft list table inet mullvad 2>/dev/null || true)
+    echo "$RULES" | grep -q '100.64.0.0/10' || \
+      ${pkgs.nftables}/bin/nft insert rule inet mullvad mangle ip daddr 100.64.0.0/10 meta mark set 0x6d6f6c65 2>/dev/null || true
+    echo "$RULES" | grep -q 'meta mark 0x6d6f6c65' || \
+      ${pkgs.nftables}/bin/nft insert rule inet mullvad output meta mark 0x6d6f6c65 accept 2>/dev/null || true
+    echo "$RULES" | grep -q 'ct mark 0x6d6f6c65' || \
+      ${pkgs.nftables}/bin/nft insert rule inet mullvad input ct mark 0x6d6f6c65 accept 2>/dev/null || true
+    echo "$RULES" | grep -q 'iifname "tailscale0"' || \
+      ${pkgs.nftables}/bin/nft insert rule inet mullvad input iifname "tailscale0" accept 2>/dev/null || true
+    echo "$RULES" | grep -q 'oifname "tailscale0"' || \
+      ${pkgs.nftables}/bin/nft insert rule inet mullvad output oifname "tailscale0" accept 2>/dev/null || true
+
     ${pkgs.systemd}/bin/resolvectl dns tailscale0 100.100.100.100 2>/dev/null || true
     ${pkgs.systemd}/bin/resolvectl domain tailscale0 '~ts.net' 2>/dev/null || true
   '';

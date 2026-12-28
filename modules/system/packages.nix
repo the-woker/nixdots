@@ -156,6 +156,7 @@ in {
       mpv
       recomplauncher
       aria2
+      nftables
     ]
     ++ (with pkgs.unstable; [
       ])
