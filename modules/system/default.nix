@@ -49,6 +49,7 @@ in {
         prowlarr.enable = lib.mkForce false;
         seerr.enable = lib.mkForce false;
         flaresolverr.enable = lib.mkForce false;
+        vaultwarden.enable = lib.mkForce false;
         qbittorrent.enable = lib.mkForce false;
         caddy.enable = lib.mkForce false;
         tor.enable = lib.mkForce false;

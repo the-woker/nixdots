@@ -27,5 +27,6 @@
     tailscale.enable = true;
     users.enable = true;
     wireless.enable = true;
+    vaultwarden.enable = true;
   };
 }

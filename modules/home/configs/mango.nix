@@ -113,8 +113,9 @@ in {
       {
         "SUPER+r" = "reload_config";
         "SUPER+b" = "spawn,mullvad-browser";
-        "SUPER+p" = "spawn_shell,pkill rofi-rbw || rofi-rbw --selector wofi -a copy -t username";
-        "SUPER+SHIFT+p" = "spawn_shell,pkill rofi-rbw || rofi-rbw --selector wofi -a copy -t password";
+        "SUPER+p" = "spawn,bw-type user";
+        "SUPER+SHIFT+p" = "spawn,bw-type pass";
+        "SUPER+CTRL+p" = "spawn,bw-type totp";
         "SUPER+q" = "killclient";
         "SUPER+w" = "spawn_shell,wallpicker";
         "SUPER+space" = "spawn_shell,wofi";

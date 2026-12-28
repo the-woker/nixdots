@@ -15,6 +15,9 @@
     # Allow all traffic on the tailscale0 virtual interface
     ${pkgs.nftables}/bin/nft insert rule inet mullvad input iifname "tailscale0" accept 2>/dev/null || true
     ${pkgs.nftables}/bin/nft insert rule inet mullvad output oifname "tailscale0" accept 2>/dev/null || true
+    # Keep split DNS active for *.ts.net
+    ${pkgs.systemd}/bin/resolvectl dns tailscale0 100.100.100.100 2>/dev/null || true
+    ${pkgs.systemd}/bin/resolvectl domain tailscale0 '~ts.net' 2>/dev/null || true
   '';
 in {
   config = lib.mkIf cfg.enable {
@@ -30,7 +33,7 @@ in {
         RemainAfterExit = true;
         ExecStartPre = "${pkgs.coreutils}/bin/sleep 1";
         ExecStart = "${pkgs.systemd}/bin/resolvectl dns tailscale0 100.100.100.100";
-        ExecStartPost = "${pkgs.systemd}/bin/resolvectl domain tailscale0 ~ts.net";
+        ExecStartPost = "${pkgs.systemd}/bin/resolvectl domain tailscale0 '~ts.net'";
       };
     };
     services.tailscale = {
