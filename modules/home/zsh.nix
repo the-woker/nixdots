@@ -18,7 +18,7 @@ in {
         ns = "nix-search-tv print | fzf --preview 'nix-search-tv preview {}'";
         pkg = "nvim ~/nixdots/modules/system/packages.nix && nrs";
         npa = "nix profile add .";
-        die = "shutdown -h now";
+        bye = "shutdown -h now";
         nrs = "sudo nixos-rebuild switch --flake ~/nixdots#${settings.hostname}";
         hms = "home-manager switch --flake ~/nixdots#${settings.name}@${settings.hostname}";
         nfu = "nix flake update";
