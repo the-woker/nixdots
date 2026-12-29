@@ -86,6 +86,7 @@ in {
         '';
       };
       initContent = ''
+        setopt interactivecomments
         bindkey -s '^T' '[ -z "$TMUX" ] && tmux\n'
         bindkey -s '^E' 'y\n'
 
