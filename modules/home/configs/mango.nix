@@ -112,7 +112,7 @@ in {
     bind.default =
       {
         "SUPER+r" = "reload_config";
-        "SUPER+b" = "spawn,mullvad-browser";
+        "SUPER+b" = "spawn,librewolf";
         "SUPER+p" = "spawn,bw-type user";
         "SUPER+SHIFT+p" = "spawn,bw-type pass";
         "SUPER+CTRL+p" = "spawn,bw-type totp";

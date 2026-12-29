@@ -55,7 +55,7 @@ in {
             neededForUsers = true;
           };
           "tailscale-dns" = {
-            owner = "root";
+            owner = settings.name;
             mode = "0400";
           };
         };
