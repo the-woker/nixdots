@@ -26,7 +26,7 @@
                 --border=rounded \
                 --prompt="Switch / New > " \
                 --header="Enter: switch/create | Ctrl-x: kill session" \
-                --color="bg+:#850505,fg+:#f0eded,hl:#ff3b47,hl+:#ff3b47,border:#d40000,prompt:#d40000,pointer:#ff3b47,header:#b04b57" \
+                --color="bg:#0d0b0c,fg:#f0eded,bg+:#850505,fg+:#f0eded,hl:#ff3b47,hl+:#ff3b47,border:#d40000,prompt:#d40000,pointer:#ff3b47,header:#b04b57" \
                 --bind="ctrl-x:execute-silent(echo {} | sed 's/^\[session\] //' | xargs -r tmux kill-session)+reload(tmux list-sessions -F '#{session_name}' | grep -v '^$CURRENT$' | sed 's/^/[session] /'; zoxide query -l | sed 's/^/[dir]     /')" \
                 --preview='
                   if [[ {} == "[session]"* ]]; then
@@ -138,13 +138,13 @@ in {
       bind c new-window -c "#{pane_current_path}"
       bind r source-file ~/.config/tmux/tmux.conf \; display-message "Config reloaded"
 
-      bind f display-popup -E -w 80% -h 75% -S "fg=#d40000" -T " Sessions & Projects " "${session-switcher}/bin/tmux-session-switcher"
+      bind f display-popup -E -w 80% -h 75% -s "bg=#0d0b0c,fg=#f0eded" -S "bg=#0d0b0c,fg=#d40000" -T " Sessions & Projects " "${session-switcher}/bin/tmux-session-switcher"
 
-      bind y display-popup -E -w 85% -h 85% -d "#{pane_current_path}" -S "fg=#d40000" -T " Yazi " "${yazi-popup}/bin/yazi-popup"
+      bind y display-popup -E -w 85% -h 85% -d "#{pane_current_path}" -s "bg=#0d0b0c,fg=#f0eded" -S "bg=#0d0b0c,fg=#d40000" -T " Yazi " "${yazi-popup}/bin/yazi-popup"
 
-      bind p if-shell -F '#{==:#{session_name},scratch}' 'detach-client' 'display-popup -E -w 80% -h 80% -d "#{pane_current_path}" -S "fg=#d40000" -T " Scratchpad " "TMUX= tmux new-session -A -s scratch"'
+      bind p if-shell -F '#{==:#{session_name},scratch}' 'detach-client' 'display-popup -E -w 80% -h 80% -d "#{pane_current_path}" -s "bg=#0d0b0c,fg=#f0eded" -S "bg=#0d0b0c,fg=#d40000" -T " Scratchpad " "TMUX= tmux new-session -A -s scratch"'
 
-      bind g display-popup -E -w 85% -h 85% -d "#{pane_current_path}" -S "fg=#d40000" -T " Git " "command -v lazygit >/dev/null && lazygit || zsh -ic 'git status; exec zsh'"
+      bind g display-popup -E -w 85% -h 85% -d "#{pane_current_path}" -s "bg=#0d0b0c,fg=#f0eded" -S "bg=#0d0b0c,fg=#d40000" -T " Git " "command -v lazygit >/dev/null && lazygit || zsh -ic 'git status; exec zsh'"
 
       set -g status-position top
       set -g status-interval 5
@@ -162,6 +162,8 @@ in {
 
       set -g pane-border-style "fg=#221b1d"
       set -g pane-active-border-style "fg=#d40000"
+      set -g popup-style "bg=#0d0b0c,fg=#f0eded"
+      set -g popup-border-style "bg=#0d0b0c,fg=#d40000"
       set -g popup-border-lines rounded
       set -g message-style "bg=#850505,fg=#f0eded,bold"
       set -g mode-style "bg=#850505,fg=#f0eded,bold"
