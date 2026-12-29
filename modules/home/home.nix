@@ -33,9 +33,6 @@ in {
             cmake
             ninja
             gdb
-            wtype
-            rbw
-            pinentry-gnome3
           ]
           ++ map targetSystem (
             with inputs; [

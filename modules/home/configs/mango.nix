@@ -44,9 +44,6 @@ in {
         "wbg -s /home/${settings.name}/nixdots/hosts/berserk.png"
         "veila lock"
       ];
-      exec = [
-        "rbw-unlock"
-      ];
 
       circle_layout = "tile,monocle";
       monocle_tab_mode = 0;
@@ -113,9 +110,6 @@ in {
       {
         "SUPER+r" = "reload_config";
         "SUPER+b" = "spawn,librewolf";
-        "SUPER+p" = "spawn,bw-type user";
-        "SUPER+SHIFT+p" = "spawn,bw-type pass";
-        "SUPER+CTRL+p" = "spawn,bw-type totp";
         "SUPER+q" = "killclient";
         "SUPER+w" = "spawn_shell,wallpicker";
         "SUPER+space" = "spawn_shell,wofi";
