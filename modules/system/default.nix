@@ -42,7 +42,7 @@ in {
   specialisation = lib.mkIf (settings.hostname == "desktop") {
     low-ram.configuration = {
       system.nixos.tags = ["low-ram"];
-      services = {
+      systemd.services = {
         jellyfin.enable = lib.mkForce false;
         sonarr.enable = lib.mkForce false;
         radarr.enable = lib.mkForce false;
@@ -53,10 +53,8 @@ in {
         qbittorrent.enable = lib.mkForce false;
         caddy.enable = lib.mkForce false;
         tor.enable = lib.mkForce false;
-      };
-      systemd.services = {
-        podman-opengym-api.wantedBy = lib.mkForce [];
-        podman-opengym-web.wantedBy = lib.mkForce [];
+        podman-opengym-api.enable = lib.mkForce false;
+        podman-opengym-web.enable = lib.mkForce false;
       };
     };
   };
