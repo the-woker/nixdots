@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   settings,
   ...
 }: let
@@ -14,15 +15,10 @@ in {
       mode = "0400";
     };
 
-    services.mullvad-vpn = {
-      enable = true;
-      gui.enable = true;
-    };
-
     sops.secrets.i2p_desktop_ssh = {};
 
     sops.templates."i2pd-tunnels.conf" = lib.mkIf (settings.hostname == "thinkpad") {
-      owner = "i2pd";
+      mode = "0400";
       content = ''
         [desktop-ssh]
         type = client
@@ -30,6 +26,11 @@ in {
         port = 2222
         destination = ${config.sops.placeholder.i2p_desktop_ssh}
       '';
+    };
+
+    services.mullvad-vpn = {
+      enable = true;
+      gui.enable = true;
     };
 
     services.i2pd = {
@@ -41,7 +42,7 @@ in {
           socksproxy.enabled = true;
         }
         // lib.optionalAttrs (settings.hostname == "thinkpad") {
-          tunconf = config.sops.templates."i2pd-tunnels.conf".path;
+          tunnelsdir = "/tmp/tunnels.d";
         };
       serverTunnels = lib.mkIf (settings.hostname == "desktop") {
         ssh = {
@@ -50,6 +51,14 @@ in {
           keys = "ssh-keys.dat";
         };
       };
+    };
+
+    systemd.services.i2pd = lib.mkIf (settings.hostname == "thinkpad") {
+      after = ["sops-nix.service"];
+      serviceConfig.ExecStartPre = [
+        "+${pkgs.coreutils}/bin/install -d -m 0755 /tmp/tunnels.d"
+        "+${pkgs.coreutils}/bin/install -m 0444 ${config.sops.templates."i2pd-tunnels.conf".path} /tmp/tunnels.d/desktop-ssh.conf"
+      ];
     };
 
     systemd.services."mullvad-setup" = {
