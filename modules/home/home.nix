@@ -33,6 +33,7 @@ in {
             cmake
             ninja
             gdb
+            lazygit
           ]
           ++ map targetSystem (
             with inputs; [
