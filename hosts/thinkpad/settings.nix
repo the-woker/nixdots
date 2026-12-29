@@ -6,8 +6,11 @@
     zsh.enable = true;
     theme.enable = true;
     wallpaper.enable = true;
+    terminal = "foot";
   };
   systemSettings = {
+    arr.enable = true;
+    caddy.enable = true;
     mullvad.enable = true;
     tlp.enable = false;
     windows.enable = false;
@@ -22,6 +25,9 @@
     qbittorrent.enable = false;
     sops.enable = true;
     steam.enable = true;
+    tailscale.enable = true;
     users.enable = true;
+    vaultwarden.enable = true;
+    opengym.enable = true;
   };
 }

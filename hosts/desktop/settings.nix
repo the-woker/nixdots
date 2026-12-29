@@ -6,6 +6,7 @@
     wallpaper.enable = true;
     theme.enable = true;
     zsh.enable = true;
+    terminal = "ghostty";
   };
   systemSettings = {
     arr.enable = true;

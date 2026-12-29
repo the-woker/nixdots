@@ -1,27 +1,27 @@
 {
   lib,
   config,
+  settings,
   ...
-}:
-with lib; let
-  getDir = dir:
-    mapAttrs (file: type:
-      if type == "directory"
-      then getDir "${dir}/${file}"
-      else file) (
-      builtins.readDir dir
-    );
+}: let
+  dirEntries = builtins.readDir ./.;
 
-  importAll = dir:
-    builtins.filter (file: hasSuffix ".nix" file && file != "default.nix") (
-      builtins.attrNames (getDir dir)
-    );
-
-  files = map (file: ./${file}) (importAll ./.);
+  files = lib.pipe dirEntries [
+    (lib.filterAttrs (
+      name: type:
+        type
+        == "regular"
+        && lib.hasSuffix ".nix" name
+        && !(builtins.elem name ["default.nix" "foot.nix" "ghostty.nix"])
+    ))
+    builtins.attrNames
+    (map (file: ./${file}))
+  ];
 in {
-  imports = files ++ [./fastfetch];
-
-  # home.sessionVariables = {
-  #   XDG_CONFIG_HOME = "${config.home.homeDirectory}/.config";
-  # };
+  imports =
+    files
+    ++ [./fastfetch]
+    ++ lib.optionals (builtins.elem settings.homeSettings.terminal ["ghostty" "foot"]) [
+      ./${settings.homeSettings.terminal}.nix
+    ];
 }
