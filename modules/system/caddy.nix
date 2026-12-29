@@ -59,6 +59,13 @@ in {
             header_up X-Real-IP {remote_host}
           }
         '';
+
+        "${config.networking.hostName}.{$TAILSCALE_DNS}:8445".extraConfig = ''
+          tls {
+            get_certificate tailscale
+          }
+          reverse_proxy localhost:5000
+        '';
         "${config.networking.hostName}.{$TAILSCALE_DNS}:8444".extraConfig = ''
           tls {
             get_certificate tailscale
@@ -70,6 +77,7 @@ in {
           handle {
             reverse_proxy localhost:8000
           }
+
         '';
       };
     };

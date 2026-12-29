@@ -14,6 +14,7 @@
       ];
       cores = 10;
       max-jobs = 1;
+      trusted-users = ["root" "@wheel"];
     };
     daemonCPUSchedPolicy = "batch";
     daemonIOSchedClass = "idle";
@@ -60,6 +61,7 @@
   };
 
   security.polkit.enable = true;
+
   security.polkit.extraConfig = ''
     polkit.addRule(function(action, subject) {
       if (

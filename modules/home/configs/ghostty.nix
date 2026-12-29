@@ -3,7 +3,7 @@
     enable = true;
 
     settings = {
-      font-family = "JetBrainsMono Nerd Font";
+      font-family = "Caelusevka Nerd Font";
       font-size = 13;
       confirm-close-surface = false;
       clipboard-read = "allow";
