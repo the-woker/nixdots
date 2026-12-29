@@ -86,7 +86,7 @@ in {
         '';
       };
       initContent = ''
-        bindkey -s '^T' 'tmux\n'
+        bindkey -s '^T' '[ -z "$TMUX" ] && tmux\n'
         bindkey -s '^E' 'y\n'
 
         eval "$(starship init zsh)"
