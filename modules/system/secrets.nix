@@ -58,6 +58,10 @@ in {
             owner = settings.name;
             mode = "0400";
           };
+          "vaultwarden-password" = {
+            owner = settings.name;
+            mode = "0400";
+          };
         };
       };
     })

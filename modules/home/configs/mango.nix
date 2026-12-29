@@ -21,9 +21,25 @@
       value = "toggleview,${toString i}";
     }
   ]) (builtins.genList (x: x + 1) 9));
+  copy-vw = pkgs.writeShellApplication {
+    name = "copy-vw";
+    runtimeInputs = with pkgs; [wl-clipboard coreutils];
+    text = ''
+      SECRET="/run/secrets/vaultwarden-password"
+      [ -r "$SECRET" ] || exit 1
+
+      tr -d '\r\n' < "$SECRET" | wl-copy --sensitive --paste-once
+
+      (
+        sleep 20
+        wl-copy --clear
+      ) >/dev/null 2>&1 &
+    '';
+  };
 in {
   imports = [inputs.mango.hmModules.mango];
   wayland.windowManager.mango.enable = true;
+  home.packages = [copy-vw];
 
   xdg = {
     enable = true;
@@ -112,6 +128,7 @@ in {
         "SUPER+b" = "spawn,librewolf";
         "SUPER+q" = "killclient";
         "SUPER+w" = "spawn_shell,wallpicker";
+        "SUPER+v" = "spawn,${copy-vw}/bin/copy-vw";
         "SUPER+space" = "spawn_shell,wofi";
         "NONE+XF86AudioRaiseVolume" = "spawn,wpctl set-volume @DEFAULT_SINK@ 2%+";
         "NONE+XF86AudioLowerVolume" = "spawn,wpctl set-volume @DEFAULT_SINK@ 2%-";
