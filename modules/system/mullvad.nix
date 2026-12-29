@@ -19,20 +19,36 @@ in {
       gui.enable = true;
     };
 
-    services.tor = {
+    sops.secrets.i2p_desktop_ssh = {};
+
+    sops.templates."i2pd-tunnels.conf" = lib.mkIf (settings.hostname == "thinkpad") {
+      owner = "i2pd";
+      content = ''
+        [desktop-ssh]
+        type = client
+        address = 127.0.0.1
+        port = 2222
+        destination = ${config.sops.placeholder.i2p_desktop_ssh}
+      '';
+    };
+
+    services.i2pd = {
       enable = true;
-      client.enable = true;
-      relay.onionServices.ssh = {
-        version = 3;
-        map = [
-          {
-            port = 22;
-            target = {
-              addr = "127.0.0.1";
-              port = 22;
-            };
-          }
-        ];
+      settings =
+        {
+          http.enabled = true;
+          httpproxy.enabled = true;
+          socksproxy.enabled = true;
+        }
+        // lib.optionalAttrs (settings.hostname == "thinkpad") {
+          tunconf = config.sops.templates."i2pd-tunnels.conf".path;
+        };
+      serverTunnels = lib.mkIf (settings.hostname == "desktop") {
+        ssh = {
+          host = "127.0.0.1";
+          port = 22;
+          keys = "ssh-keys.dat";
+        };
       };
     };
 

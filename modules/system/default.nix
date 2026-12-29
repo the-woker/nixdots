@@ -52,7 +52,7 @@ in {
         vaultwarden.enable = lib.mkForce false;
         qbittorrent.enable = lib.mkForce false;
         caddy.enable = lib.mkForce false;
-        tor.enable = lib.mkForce false;
+        i2pd.enable = lib.mkForce false;
         podman-opengym-api.enable = lib.mkForce false;
         podman-opengym-web.enable = lib.mkForce false;
       };
