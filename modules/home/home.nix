@@ -52,6 +52,13 @@ in {
         ssh = {
           enable = true;
           enableDefaultConfig = false;
+          matchBlocks = lib.mkIf (settings.hostname == "thinkpad") {
+            "desktop-i2p" = {
+              hostname = "127.0.0.1";
+              port = 2222;
+              user = settings.name;
+            };
+          };
         };
         git = {
           enable = true;
