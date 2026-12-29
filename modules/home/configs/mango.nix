@@ -159,8 +159,7 @@ in {
         "SUPER+SHIFT+q" = "quit";
         "SUPER+semicolon" = "viewtoleft_have_client";
         "SUPER+apostrophe" = "viewtoright_have_client";
-        "SUPER+f" = "spawn_shell,mmsg dispatch switch_layout && pkill -SIGUSR1 waybar";
-        "SUPER+SHIFT+f" = "togglefullscreen";
+        "SUPER+f" = "togglefullscreen";
         "ALT+R" = "setkeymode,resize";
         "SUPER+h" = "focusdir,left";
         "SUPER+j" = "focusdir,down";
