@@ -36,10 +36,30 @@
       ) >/dev/null 2>&1 &
     '';
   };
+  toggle-wofi = pkgs.writeShellApplication {
+    name = "toggle-wofi";
+
+    runtimeInputs = with pkgs; [
+      coreutils
+      procps
+      wofi
+    ];
+
+    text = ''
+      mode="''${1:-drun}"
+
+      if pid="$(pgrep -x '.wofi-wrapped' | head -n1 || true)" && [ -n "''${pid:-}" ]; then
+        kill "$pid"
+        exit 0
+      fi
+
+      exec wofi --show "$mode"
+    '';
+  };
 in {
   imports = [inputs.mango.hmModules.mango];
   wayland.windowManager.mango.enable = true;
-  home.packages = [copy-vw];
+  home.packages = [copy-vw toggle-wofi];
 
   xdg = {
     enable = true;
@@ -129,7 +149,7 @@ in {
         "SUPER+q" = "killclient";
         "SUPER+w" = "spawn_shell,wallpicker";
         "SUPER+v" = "spawn,${copy-vw}/bin/copy-vw";
-        "SUPER+space" = "spawn_shell,wofi";
+        "SUPER+space" = "spawn,${toggle-wofi}/bin/toggle-wofi";
         "NONE+XF86AudioRaiseVolume" = "spawn,wpctl set-volume @DEFAULT_SINK@ 2%+";
         "NONE+XF86AudioLowerVolume" = "spawn,wpctl set-volume @DEFAULT_SINK@ 2%-";
         "NONE+XF86AudioNext" = "spawn,playerctl next";
