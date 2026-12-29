@@ -4,14 +4,15 @@
 
     settings = {
       font-family = "JetBrainsMono Nerd Font";
-      font-size = 12;
-
+      font-size = 13;
+      confirm-close-surface = false;
       clipboard-read = "allow";
       clipboard-write = "allow";
       scrollback-limit = 1000000; # ~1 MB per surface instead of 10 MB
       background-opacity = 0.5;
       background = "#000000";
       foreground = "#e0e0e0";
+
       palette = [
         "0=#000000"
         "1=#d72638" # red
