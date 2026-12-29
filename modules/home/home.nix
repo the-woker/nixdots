@@ -57,6 +57,12 @@ in {
               hostname = "127.0.0.1";
               port = 2222;
               user = settings.name;
+              extraOptions = {
+                RequestTTY = "yes";
+                RemoteCommand = "tmux new-session -A -s main";
+                ServerAliveInterval = "15";
+                ServerAliveCountMax = "3";
+              };
             };
           };
         };
