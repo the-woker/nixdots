@@ -148,6 +148,13 @@ in {
           icon = "utilities-system-monitor";
           tailscalePath = ":8447";
         };
+
+        forgejo = mkWebApp {
+          name = "Forgejo";
+          genericName = "Self-Hosted Git & CI";
+          icon = "git";
+          tailscalePath = ":8448";
+        };
       };
 
       services.mpris-proxy.enable = true;

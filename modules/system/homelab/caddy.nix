@@ -91,6 +91,14 @@ in {
           }
           reverse_proxy localhost:8090
         '';
+
+        "${config.networking.hostName}.{$TAILSCALE_DNS}:8448".extraConfig = ''
+          tls {
+            get_certificate tailscale
+          }
+          encode zstd gzip
+          reverse_proxy localhost:3002
+        '';
       };
     };
   };

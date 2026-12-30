@@ -17,6 +17,8 @@
     "podman-opengym-api"
     "podman-opengym-web"
     "beszel-hub"
+    "forgejo"
+    "forgejo-runner-desktop"
   ];
   files = builtins.filter (
     name: lib.hasSuffix ".nix" name && name != "default.nix"

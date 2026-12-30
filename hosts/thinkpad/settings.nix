@@ -33,5 +33,6 @@
     users.enable = true;
     vaultwarden.enable = false;
     windows.enable = false;
+    forgejo.enable = false;
   };
 }
