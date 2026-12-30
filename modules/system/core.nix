@@ -1,23 +1,65 @@
-{settings, ...}: {
+{
+  settings,
+  pkgs,
+  lib,
+  ...
+}: {
   nixpkgs.config.allowUnfree = true;
 
   zramSwap = {
     enable = true;
     memoryPercent = 50;
   };
+
+  boot.tmp = lib.mkIf (settings.hostname == "desktop") {
+    useTmpfs = true;
+    tmpfsSize = "16G";
+  };
   nix = {
-    optimise.automatic = true;
+    package = pkgs.lix;
+
+    optimise = {
+      automatic = true;
+      dates = ["weekly"];
+    };
+
     settings = {
       experimental-features = [
         "nix-command"
         "flakes"
       ];
-      cores = 10;
-      max-jobs = 1;
-      trusted-users = ["root" "@wheel"];
+      extra-deprecated-features = [
+        "or-as-identifier"
+      ];
+
+      max-jobs =
+        if settings.hostname == "desktop"
+        then 10
+        else "auto";
+      cores = 0; #
+
+      min-free = 1073741824;
+      max-free = 10737418240;
+
+      http-connections = 128;
+      max-substitution-jobs = 128;
+      connect-timeout = 5;
+      stalled-download-timeout = 30;
+      fallback = true;
+
+      eval-cache = true;
+      builders-use-substitutes = true;
+      keep-outputs = true;
+      keep-derivations = true;
+
+      extra-sandbox-paths = ["/var/cache/ccache"];
+
+      trusted-users = ["root" "@wheel" "forgejo-runner"];
     };
-    daemonCPUSchedPolicy = "batch";
-    daemonIOSchedClass = "idle";
+
+    daemonCPUSchedPolicy = "other";
+    daemonIOSchedClass = "best-effort";
+    daemonIOSchedPriority = 0;
   };
   time.timeZone = "America/Vancouver";
 
