@@ -44,7 +44,7 @@ in {
         };
         actions = {
           ENABLED = true;
-          DEFAULT_ACTIONS_URL = "https://forgejo.org";
+          DEFAULT_ACTIONS_URL = "https://code.forgejo.org";
         };
       };
     };
