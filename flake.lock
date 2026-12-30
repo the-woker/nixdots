@@ -137,11 +137,11 @@
     "grub": {
       "flake": false,
       "locked": {
-        "lastModified": 1795799874,
-        "narHash": "sha256-mwUXDr8olvSV3QJ7FLEV+JTutplpq63yUYpq+8BE8Qo=",
+        "lastModified": 1798607060,
+        "narHash": "sha256-kYys0WRcKDOXN38yD9osII3qVigToxUFdPje+cOVb24=",
         "ref": "refs/heads/main",
-        "rev": "ae874475a6d2e43ab9cc7bfcafc006a8d8ce49fc",
-        "revCount": 15,
+        "rev": "0d59c4bd340565381653876850e3a182b92b1030",
+        "revCount": 16,
         "type": "git",
         "url": "https://desktop.tailda839b.ts.net:8448/ratjerky/grub-theme"
       },
