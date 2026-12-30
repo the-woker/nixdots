@@ -9,12 +9,16 @@
   mullvadEnabled = settings.systemSettings.mullvad.enable or false;
 
   mullvadTailscaleFix = pkgs.writeShellScript "mullvad-tailscale-fix" ''
-    ${pkgs.iproute2}/bin/ip rule show | grep -q '50:.*to 100.64.0.0/10 lookup 52' || \
-      ${pkgs.iproute2}/bin/ip rule add to 100.64.0.0/10 lookup 52 priority 50 2>/dev/null || true
+    ${pkgs.iproute2}/bin/ip rule show | grep -q '45:.*to 100.64.0.0/10 lookup 52' || \
+      ${pkgs.iproute2}/bin/ip rule add to 100.64.0.0/10 lookup 52 priority 45 2>/dev/null || true
 
     MANGLE=$(${pkgs.nftables}/bin/nft list chain inet mullvad mangle 2>/dev/null || true)
     echo "$MANGLE" | grep -q '100.64.0.0/10' || \
       ${pkgs.nftables}/bin/nft insert rule inet mullvad mangle ip daddr 100.64.0.0/10 ct mark set 0x00000f41 meta mark set 0x6d6f6c65 2>/dev/null || true
+
+    NAT=$(${pkgs.nftables}/bin/nft list chain inet mullvad nat 2>/dev/null || true)
+    echo "$NAT" | grep -q 'oifname "tailscale0" accept' || \
+      ${pkgs.nftables}/bin/nft insert rule inet mullvad nat oifname "tailscale0" accept 2>/dev/null || true
 
     RULES=$(${pkgs.nftables}/bin/nft list table inet mullvad 2>/dev/null || true)
     echo "$RULES" | grep -q 'meta mark 0x6d6f6c65 accept' || \
