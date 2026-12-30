@@ -4,7 +4,7 @@ in {
   programs.foot.enable = true;
   xdg.configFile."foot/foot.ini".source = iniFormat.generate "foot-config.ini" {
     main = {
-      font = "Caelusevka Nerd Font:size=12";
+      font = "Caelusevka Nerd Font Mono:size=12";
     };
     security = {
       osc52 = "enabled";
