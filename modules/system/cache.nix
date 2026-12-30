@@ -82,7 +82,6 @@ in {
         bindAddress = "127.0.0.1";
         port = 5000;
         secretKeyFile = config.sops.secrets."nix-cache-key".path;
-        extraParams = "--workers 4";
       };
 
       systemd.services.nix-serve = {
