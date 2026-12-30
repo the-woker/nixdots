@@ -19,7 +19,17 @@ in {
         pkg = "nvim ~/nixdots/modules/system/packages.nix && nrs";
         npa = "nix profile add .";
         bye = "shutdown -h now";
-        nrs = "sudo nixos-rebuild switch --flake ~/nixdots#${settings.hostname}";
+        nrs =
+          if settings.hostname == "desktop"
+          then "sudo nixos-rebuild switch --flake ~/nixdots#desktop"
+          else ''
+            if timeout 0.5 bash -c '</dev/tcp/desktop.tailda839b.ts.net/8445' 2>/dev/null; then
+              sudo nixos-rebuild switch --flake ~/nixdots#${settings.hostname}
+            else
+              echo "Desktop cache unreachable, building locally without remote cache/builder..."
+              sudo nixos-rebuild switch --flake ~/nixdots#${settings.hostname} --option extra-substituters "" --option builders ""
+            fi
+          '';
         nr = "nix run";
         hms = "home-manager switch --flake ~/nixdots#${settings.name}@${settings.hostname}";
         nfu = "nix flake update";

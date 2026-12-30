@@ -23,7 +23,7 @@ in {
       sops.templates."nix-substituters.conf" = {
         mode = "0444";
         content = ''
-          extra-substituters = https://desktop.${config.sops.placeholder."tailscale-dns"}:8445?priority=10
+          extra-substituters = https://desktop.${config.sops.placeholder."tailscale-dns"}:8445?priority=10&connect-timeout=2
           extra-trusted-public-keys = desktop-cache-1:mfPo1HHphnfbQZoLmCx0N5CUYqjtd1Oqs8BQ9Mo+OYs=
         '';
       };
