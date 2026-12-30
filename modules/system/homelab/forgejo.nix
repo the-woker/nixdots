@@ -19,6 +19,8 @@ in {
       lfs.enable = true;
       settings = {
         server = {
+          DOMAIN = "desktop.tailda839b.ts.net";
+          ROOT_URL = "https://ts.net";
           HTTP_ADDR = "127.0.0.1";
           HTTP_PORT = 3002;
           SSH_PORT = 2223;
