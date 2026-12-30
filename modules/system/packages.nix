@@ -164,7 +164,7 @@ in {
       ])
     ++ map targetSystem (
       with inputs; [
-        cproj
+        c
         bbport
         newp
         quad

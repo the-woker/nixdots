@@ -18,7 +18,7 @@
         "url": "https://desktop.tailda839b.ts.net:8448/ratjerky/bbport"
       }
     },
-    "cproj": {
+    "c": {
       "inputs": {
         "nixpkgs": "nixpkgs_2"
       },
@@ -506,7 +506,7 @@
     "root": {
       "inputs": {
         "bbport": "bbport",
-        "cproj": "cproj",
+        "c": "c",
         "disko": "disko",
         "fetch": "fetch",
         "fibpass": "fibpass",
