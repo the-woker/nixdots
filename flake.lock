@@ -177,11 +177,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798332669,
-        "narHash": "sha256-HDOt+SFfOLF1RoRuUSSl3GCYFcVNJMxdHp/1xmXg6fE=",
+        "lastModified": 1798607061,
+        "narHash": "sha256-FGBtbqbOJi9pjxtX5tkO3c4ako2rbGiKW1T1tL282dE=",
         "ref": "refs/heads/main",
-        "rev": "787701f364219170c27e6076235a99064f974339",
-        "revCount": 12,
+        "rev": "51efd9f625a7482d516c4070ffe1db6b1e521027",
+        "revCount": 13,
         "type": "git",
         "url": "https://desktop.tailda839b.ts.net:8448/ratjerky/jellyfin-theme"
       },
