@@ -24,6 +24,11 @@ in {
         ];
       }
     ];
+    systemd.services.forgejo-runner-desktop.serviceConfig = {
+      NoNewPrivileges = lib.mkForce false;
+      ProtectSystem = lib.mkForce false;
+      ProtectHome = lib.mkForce false;
+    };
 
     services.forgejo = {
       enable = true;
