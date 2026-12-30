@@ -24,11 +24,6 @@ in {
         ];
       }
     ];
-    systemd.services.forgejo-runner-desktop.serviceConfig = {
-      NoNewPrivileges = lib.mkForce false;
-      ProtectSystem = lib.mkForce false;
-      ProtectHome = lib.mkForce false;
-    };
 
     services.forgejo = {
       enable = true;
@@ -54,6 +49,16 @@ in {
       };
     };
 
+    # Inside modules/system/homelab/forgejo.nix
+    systemd.services.forgejo-runner-desktop = {
+      after = ["forgejo.service"];
+      wants = ["forgejo.service"];
+      serviceConfig = {
+        NoNewPrivileges = lib.mkForce false;
+        ProtectSystem = lib.mkForce false;
+        ProtectHome = lib.mkForce false;
+      };
+    };
     services.forgejo-runner = {
       package = pkgs.forgejo-runner;
       instances.desktop = {
