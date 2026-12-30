@@ -28,7 +28,7 @@
     nvim.url = "git+https://desktop.tailda839b.ts.net:8448/ratjerky/nvim.git";
     fetch.url = "github:areofyl/fetch";
     nu.url = "git+https://desktop.tailda839b.ts.net:8448/ratjerky/nu";
-    cproj.url = "git+https://desktop.tailda839b.ts.net:8448/ratjerky/c";
+    c.url = "git+https://desktop.tailda839b.ts.net:8448/ratjerky/c";
     grub = {
       url = "git+https://desktop.tailda839b.ts.net:8448/ratjerky/grub-theme";
       flake = false;
