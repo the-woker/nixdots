@@ -9,15 +9,15 @@
       "locked": {
         "lastModified": 1798317803,
         "narHash": "sha256-Pag84Yo9nYWKMHGT2GwlbFn0JWFvMCSY1MiTBJTPBRs=",
-        "owner": "the-woker",
-        "repo": "bbport",
+        "ref": "refs/heads/main",
         "rev": "4ebf5fe4c915a7d6531430ddf3460eacc2323936",
-        "type": "github"
+        "revCount": 7,
+        "type": "git",
+        "url": "https://desktop.tailda839b.ts.net:8448/ratjerky/bbport"
       },
       "original": {
-        "owner": "the-woker",
-        "repo": "bbport",
-        "type": "github"
+        "type": "git",
+        "url": "https://desktop.tailda839b.ts.net:8448/ratjerky/bbport"
       }
     },
     "cproj": {
@@ -27,15 +27,15 @@
       "locked": {
         "lastModified": 1798599205,
         "narHash": "sha256-2zhN6L+KzjP6XMwpBeYWOGPbnNA09MMvpP7x7yyxs9g=",
-        "owner": "the-woker",
-        "repo": "c",
+        "ref": "refs/heads/main",
         "rev": "7dc216673b00f0c7597334cbfdf0b81ccaee9c5f",
-        "type": "github"
+        "revCount": 4,
+        "type": "git",
+        "url": "https://desktop.tailda839b.ts.net:8448/ratjerky/c"
       },
       "original": {
-        "owner": "the-woker",
-        "repo": "c",
-        "type": "github"
+        "type": "git",
+        "url": "https://desktop.tailda839b.ts.net:8448/ratjerky/c"
       }
     },
     "disko": {
@@ -83,15 +83,15 @@
       "locked": {
         "lastModified": 1796403833,
         "narHash": "sha256-r4HIZjCK1+20hEosDTaRbX5VMW7bp/YMKoIGr3BkmDE=",
-        "owner": "the-woker",
-        "repo": "fibpass",
+        "ref": "refs/heads/main",
         "rev": "4684f39408d765d3099b1290df354f1c5023c91f",
-        "type": "github"
+        "revCount": 12,
+        "type": "git",
+        "url": "https://desktop.tailda839b.ts.net:8448/ratjerky/fibpass"
       },
       "original": {
-        "owner": "the-woker",
-        "repo": "fibpass",
-        "type": "github"
+        "type": "git",
+        "url": "https://desktop.tailda839b.ts.net:8448/ratjerky/fibpass"
       }
     },
     "flake-parts": {
@@ -139,15 +139,15 @@
       "locked": {
         "lastModified": 1795799874,
         "narHash": "sha256-mwUXDr8olvSV3QJ7FLEV+JTutplpq63yUYpq+8BE8Qo=",
-        "owner": "the-woker",
-        "repo": "grub-theme",
+        "ref": "refs/heads/main",
         "rev": "ae874475a6d2e43ab9cc7bfcafc006a8d8ce49fc",
-        "type": "github"
+        "revCount": 15,
+        "type": "git",
+        "url": "https://desktop.tailda839b.ts.net:8448/ratjerky/grub-theme"
       },
       "original": {
-        "owner": "the-woker",
-        "repo": "grub-theme",
-        "type": "github"
+        "type": "git",
+        "url": "https://desktop.tailda839b.ts.net:8448/ratjerky/grub-theme"
       }
     },
     "home-manager": {
@@ -179,15 +179,15 @@
       "locked": {
         "lastModified": 1798332669,
         "narHash": "sha256-HDOt+SFfOLF1RoRuUSSl3GCYFcVNJMxdHp/1xmXg6fE=",
-        "owner": "the-woker",
-        "repo": "jellyfin-theme",
+        "ref": "refs/heads/main",
         "rev": "787701f364219170c27e6076235a99064f974339",
-        "type": "github"
+        "revCount": 12,
+        "type": "git",
+        "url": "https://desktop.tailda839b.ts.net:8448/ratjerky/jellyfin-theme"
       },
       "original": {
-        "owner": "the-woker",
-        "repo": "jellyfin-theme",
-        "type": "github"
+        "type": "git",
+        "url": "https://desktop.tailda839b.ts.net:8448/ratjerky/jellyfin-theme"
       }
     },
     "mango": {
@@ -219,15 +219,15 @@
       "locked": {
         "lastModified": 1796403902,
         "narHash": "sha256-PXBLKIWOmbavBI071LRtE6m1e85nLHOkchM49rMD+eA=",
-        "owner": "the-woker",
-        "repo": "newp",
+        "ref": "refs/heads/main",
         "rev": "1ce6d758b582de3c32bdf22ee17f5dfaf9f109f9",
-        "type": "github"
+        "revCount": 14,
+        "type": "git",
+        "url": "https://desktop.tailda839b.ts.net:8448/ratjerky/newp"
       },
       "original": {
-        "owner": "the-woker",
-        "repo": "newp",
-        "type": "github"
+        "type": "git",
+        "url": "https://desktop.tailda839b.ts.net:8448/ratjerky/newp"
       }
     },
     "nix-flatpak": {
@@ -427,15 +427,15 @@
       "locked": {
         "lastModified": 1797267508,
         "narHash": "sha256-/sMREe7YZXyxX6PkHH66xFlldIlmpuyoO2CyfACIdbU=",
-        "owner": "the-woker",
-        "repo": "nu",
+        "ref": "refs/heads/main",
         "rev": "fb96a7a7725ab02427a9ab3cfbc359b89e5c4081",
-        "type": "github"
+        "revCount": 5,
+        "type": "git",
+        "url": "https://desktop.tailda839b.ts.net:8448/ratjerky/nu"
       },
       "original": {
-        "owner": "the-woker",
-        "repo": "nu",
-        "type": "github"
+        "type": "git",
+        "url": "https://desktop.tailda839b.ts.net:8448/ratjerky/nu"
       }
     },
     "nvim": {
@@ -446,15 +446,15 @@
       "locked": {
         "lastModified": 1798599341,
         "narHash": "sha256-ZATsW22aL87l5GSv0Ihvyi5ocsxOHXz6hEffL5AjbXY=",
-        "owner": "the-woker",
-        "repo": "nvim",
+        "ref": "refs/heads/main",
         "rev": "f47198134f9f31409f770bdf51e28d94413dc1d6",
-        "type": "github"
+        "revCount": 40,
+        "type": "git",
+        "url": "https://desktop.tailda839b.ts.net:8448/ratjerky/nvim.git"
       },
       "original": {
-        "owner": "the-woker",
-        "repo": "nvim",
-        "type": "github"
+        "type": "git",
+        "url": "https://desktop.tailda839b.ts.net:8448/ratjerky/nvim.git"
       }
     },
     "quad": {
@@ -464,15 +464,15 @@
       "locked": {
         "lastModified": 1796403934,
         "narHash": "sha256-DMiIWx51DOramfxy2mamX2rFZrgZNspZO5rYTOwheOo=",
-        "owner": "the-woker",
-        "repo": "quad",
+        "ref": "refs/heads/main",
         "rev": "daba370b49194cb0606dd670c8b2700eb0492baa",
-        "type": "github"
+        "revCount": 3,
+        "type": "git",
+        "url": "https://desktop.tailda839b.ts.net:8448/ratjerky/quad"
       },
       "original": {
-        "owner": "the-woker",
-        "repo": "quad",
-        "type": "github"
+        "type": "git",
+        "url": "https://desktop.tailda839b.ts.net:8448/ratjerky/quad"
       }
     },
     "root": {

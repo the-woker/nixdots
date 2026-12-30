@@ -13,6 +13,18 @@ in {
       mode = "0400";
     };
 
+    security.sudo.extraRules = [
+      {
+        users = ["forgejo-runner"];
+        commands = [
+          {
+            command = "/run/current-system/sw/bin/nixos-rebuild";
+            options = ["NOPASSWD"];
+          }
+        ];
+      }
+    ];
+
     services.forgejo = {
       enable = true;
       database.type = "sqlite3";
@@ -20,7 +32,7 @@ in {
       settings = {
         server = {
           DOMAIN = "desktop.tailda839b.ts.net";
-          ROOT_URL = "https://ts.net";
+          ROOT_URL = "https://desktop.tailda839b.ts.net:8448";
           HTTP_ADDR = "127.0.0.1";
           HTTP_PORT = 3002;
           SSH_PORT = 2223;

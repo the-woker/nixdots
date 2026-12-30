@@ -1,0 +1,21 @@
+name: Rebuild NixOS
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: nix 
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Update flake lock (optional)
+        run: |
+          nix flake update
+
+      - name: Switch NixOS configuration
+        run: |
+          sudo nixos-rebuild switch --flake .#desktop

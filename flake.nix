@@ -20,19 +20,19 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    newp.url = "github:the-woker/newp";
+    newp.url = "git+https://desktop.tailda839b.ts.net:8448/ratjerky/newp";
 
     fibpass = {
-      url = "github:the-woker/fibpass";
+      url = "git+https://desktop.tailda839b.ts.net:8448/ratjerky/fibpass";
     };
 
-    quad.url = "github:the-woker/quad";
-    nvim.url = "github:the-woker/nvim";
+    quad.url = "git+https://desktop.tailda839b.ts.net:8448/ratjerky/quad";
+    nvim.url = "git+https://desktop.tailda839b.ts.net:8448/ratjerky/nvim.git";
     fetch.url = "github:areofyl/fetch";
-    nu.url = "github:the-woker/nu";
-    cproj.url = "github:the-woker/c";
+    nu.url = "git+https://desktop.tailda839b.ts.net:8448/ratjerky/nu";
+    cproj.url = "git+https://desktop.tailda839b.ts.net:8448/ratjerky/c";
     grub = {
-      url = "github:the-woker/grub-theme";
+      url = "git+https://desktop.tailda839b.ts.net:8448/ratjerky/grub-theme";
       flake = false;
     };
     veila = {
@@ -45,11 +45,11 @@
     };
 
     bbport = {
-      url = "github:the-woker/bbport";
+      url = "git+https://desktop.tailda839b.ts.net:8448/ratjerky/bbport";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     jellyfin-theme = {
-      url = "github:the-woker/jellyfin-theme";
+      url = "git+https://desktop.tailda839b.ts.net:8448/ratjerky/jellyfin-theme";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
