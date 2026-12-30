@@ -48,7 +48,7 @@ in {
           settings = lib.mkMerge [
             {
               "desktop-forgejo" = {
-                Host = "desktop.tailda839b.ts.net";
+                HostName = "desktop.tailda839b.ts.net";
                 User = "git";
                 Port = 2223;
               };
