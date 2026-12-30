@@ -23,6 +23,7 @@
     network.enable = true;
     obs.enable = false;
     qbittorrent.enable = true;
+    norgb.enable = true;
     sops.enable = true;
     steam.enable = true;
     tailscale.enable = true;
