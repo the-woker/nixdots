@@ -60,7 +60,7 @@ in {
     })
 
     (lib.mkIf isDesktop {
-      networking.hosts."127.0.0.1" = ["desktop.tailda839b.ts.net"];
+      networking.hosts."100.76.32.123" = ["desktop.tailda839b.ts.net"];
 
       users.users.nix-serve = {
         isSystemUser = true;

@@ -11,7 +11,6 @@
   };
 
   systemSettings = {
-    adguardhome.enable = false;
     arr.enable = false;
     beszel.enable = false;
     caddy.enable = false;

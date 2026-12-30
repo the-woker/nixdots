@@ -33,6 +33,11 @@ in {
       gui.enable = true;
     };
 
+    boot.tmp = lib.mkIf (settings.hostname == "desktop") {
+      useTmpfs = true;
+      tmpfsSize = "16G";
+    };
+
     services.i2pd = {
       enable = true;
       settings =
@@ -89,7 +94,7 @@ in {
         ${mullvadBin} auto-connect set on || true
         ${mullvadBin} lockdown-mode set on || true
         ${mullvadBin} lan set allow || true
-        ${mullvadBin} dns set custom 100.76.32.123 || true
+        ${mullvadBin} dns set default --block-ads --block-trackers || true
 
         ${mullvadBin} relay set tunnel-protocol wireguard || true
         ${mullvadBin} tunnel set wireguard --quantum-resistant off --mtu 1380 || true
