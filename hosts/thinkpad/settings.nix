@@ -33,5 +33,6 @@
     vaultwarden.enable = false;
     windows.enable = false;
     forgejo.enable = false;
+    norgb.enable = false;
   };
 }
