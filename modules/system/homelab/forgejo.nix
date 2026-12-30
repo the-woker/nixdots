@@ -40,7 +40,7 @@ in {
           BUILTIN_SSH_SERVER_USER = "git";
         };
         service = {
-          DISABLE_REGISTRATION = false;
+          DISABLE_REGISTRATION = true;
         };
         actions = {
           ENABLED = true;
