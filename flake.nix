@@ -69,13 +69,43 @@
         };
         modules = [
           ./hosts/${host}
+          inputs.home-manager.nixosModules.home-manager
+          {
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              extraSpecialArgs = {
+                inherit inputs;
+                settings = import ./hosts/${host}/settings.nix;
+              };
+              users.ratjerky = {
+                imports = [
+                  inputs.sops-nix.homeManagerModules.sops
+                  ./modules/home/home.nix
+                ];
+              };
+            };
+          }
         ];
       };
     mkHome = host: let
       settings = import ./hosts/${host}/settings.nix;
+      homePkgs = import nixpkgs {
+        inherit system;
+        config.allowUnfree = true;
+        overlays = [
+          (final: _prev: {
+            unstable = import inputs.nixpkgs-unstable {
+              system = final.stdenv.hostPlatform.system;
+              config.allowUnfree = true;
+            };
+          })
+        ];
+      };
     in
       (import ./modules/home {
-        inherit inputs pkgs settings;
+        inherit inputs settings;
+        pkgs = homePkgs;
       }).${
         settings.name
       };

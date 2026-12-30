@@ -21,7 +21,7 @@ with lib; let
   files = map (file: ./${file}) (importAll ./.);
 in {
   _module.args.disks = ["/dev/nvme0n1"];
-  imports = files ++ [./veila ./font];
+  imports = files ++ [./veila ./font ./homelab];
 
   programs = {
     dconf.enable = true;

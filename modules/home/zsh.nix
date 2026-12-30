@@ -62,28 +62,27 @@ in {
       };
       siteFunctions = {
         lab = lib.mkIf (settings.hostname == "desktop") ''
-          local base="/nix/var/nix/profiles/system"
-               case "$1" in
-                 off)
-                   echo "Switching to low-ram profile (stopping homelab services)..."
-                   sudo "$base/specialisation/low-ram/bin/switch-to-configuration" test
-                   ;;
-                 on)
-                   echo "Restoring full homelab profile..."
-                   sudo "$base/bin/switch-to-configuration" test
-                   ;;
-                 status)
-                   if [ -d /run/current-system/specialisation/low-ram ]; then
-                     echo "Homelab: ON (full profile active)"
-                   else
-                     echo "Homelab: OFF (low-ram profile active)"
-                   fi
-                   ;;
-                 *)
-                   echo "Usage: lab {on|off|status}"
-                   return 1
-                   ;;
-               esac
+          case "$1" in
+            off)
+              echo "Stopping homelab services..."
+              sudo systemctl stop homelab.target
+              ;;
+            on)
+              echo "Starting homelab services..."
+              sudo systemctl start homelab.target
+              ;;
+            status)
+              if systemctl is-active --quiet homelab.target; then
+                echo "Homelab: ON"
+              else
+                echo "Homelab: OFF"
+              fi
+              ;;
+            *)
+              echo "Usage: lab {on|off|status}"
+              return 1
+              ;;
+          esac
         '';
       };
       initContent = ''
