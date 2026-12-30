@@ -217,11 +217,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1796403902,
-        "narHash": "sha256-PXBLKIWOmbavBI071LRtE6m1e85nLHOkchM49rMD+eA=",
+        "lastModified": 1798607061,
+        "narHash": "sha256-UKeAd+MPxjuxCvDf10i3wGb++3qydWV+EZx59ToOHmw=",
         "ref": "refs/heads/main",
-        "rev": "1ce6d758b582de3c32bdf22ee17f5dfaf9f109f9",
-        "revCount": 14,
+        "rev": "09051db3ea10adf556ec422323c6a1dd3e928bc1",
+        "revCount": 15,
         "type": "git",
         "url": "https://desktop.tailda839b.ts.net:8448/ratjerky/newp"
       },
@@ -444,11 +444,11 @@
         "wrappers": "wrappers"
       },
       "locked": {
-        "lastModified": 1798599341,
-        "narHash": "sha256-ZATsW22aL87l5GSv0Ihvyi5ocsxOHXz6hEffL5AjbXY=",
+        "lastModified": 1798607062,
+        "narHash": "sha256-J9Yj5J7NKbL+DJ5mljMw1K/cjEIECszi52PEoyITXfM=",
         "ref": "refs/heads/main",
-        "rev": "f47198134f9f31409f770bdf51e28d94413dc1d6",
-        "revCount": 40,
+        "rev": "7182a3af3440122440b916388058f8966f56bb0a",
+        "revCount": 43,
         "type": "git",
         "url": "https://desktop.tailda839b.ts.net:8448/ratjerky/nvim.git"
       },
