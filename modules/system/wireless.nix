@@ -4,7 +4,7 @@
   lib,
   ...
 }: let
-  cfg = settings.systemSettings.font;
+  cfg = settings.systemSettings.wireless;
 in {
   config = lib.mkIf cfg.enable {
     hardware = {

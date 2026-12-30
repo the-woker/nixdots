@@ -41,10 +41,10 @@
       min-free = 1073741824;
       max-free = 10737418240;
 
-      http-connections = 25;
-      max-substitution-jobs = 16;
-      connect-timeout = 15;
-      stalled-download-timeout = 60;
+      http-connections = 128;
+      max-substitution-jobs = 128;
+      connect-timeout = 5;
+      stalled-download-timeout = 30;
       fallback = true;
 
       eval-cache = true;

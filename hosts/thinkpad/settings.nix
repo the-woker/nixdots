@@ -34,5 +34,6 @@
     windows.enable = false;
     forgejo.enable = false;
     norgb.enable = false;
+    wireless.enable = true;
   };
 }
