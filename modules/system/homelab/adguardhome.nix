@@ -21,10 +21,7 @@ in {
             tailscaleIp
           ];
           port = 53;
-          upstream_dns = [
-            "https://quad9.net"
-            "https://cloudflare-dns.com"
-          ];
+          upstream_dns = ["https://9.9.9.9/dns-query" "https://1.1.1.1/dns-query"];
         };
       };
     };

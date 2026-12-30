@@ -26,6 +26,7 @@ in {
             ninja
             gdb
             lazygit
+            inputs.home-manager.packages.${pkgs.stdenv.hostPlatform.system}.default
           ]
           ++ map targetSystem (
             with inputs; [
@@ -134,6 +135,18 @@ in {
           genericName = "Workout Tracker";
           icon = "applications-health";
           tailscalePath = ":8444";
+        };
+        adguard = mkWebApp {
+          name = "AdGuard Home";
+          genericName = "Network Ad Blocker & DNS";
+          icon = "security-high";
+          tailscalePath = ":8446";
+        };
+        beszel = mkWebApp {
+          name = "Beszel";
+          genericName = "Server Monitoring";
+          icon = "utilities-system-monitor";
+          tailscalePath = ":8447";
         };
       };
 

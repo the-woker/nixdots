@@ -89,7 +89,11 @@ in {
         ${mullvadBin} auto-connect set on || true
         ${mullvadBin} lockdown-mode set on || true
         ${mullvadBin} lan set allow || true
-        ${mullvadBin} dns set default || true
+        ${mullvadBin} dns set custom ${
+          if settings.hostname == "desktop"
+          then "127.0.0.1"
+          else "100.76.32.123"
+        } || true
 
         ${mullvadBin} relay set tunnel-protocol wireguard || true
         ${mullvadBin} tunnel set wireguard --quantum-resistant off --mtu 1380 || true

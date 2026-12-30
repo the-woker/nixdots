@@ -158,6 +158,7 @@ in {
       aria2
       nftables
       openrgb
+      dig
     ]
     ++ (with pkgs.unstable; [
       ])
