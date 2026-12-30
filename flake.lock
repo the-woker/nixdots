@@ -81,11 +81,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1796403833,
-        "narHash": "sha256-r4HIZjCK1+20hEosDTaRbX5VMW7bp/YMKoIGr3BkmDE=",
+        "lastModified": 1798607052,
+        "narHash": "sha256-r8GLf+Z+SilyIy95yyVSu7tv/PqDqbxM7K2p8CBNUqM=",
         "ref": "refs/heads/main",
-        "rev": "4684f39408d765d3099b1290df354f1c5023c91f",
-        "revCount": 12,
+        "rev": "f73faec228c198b37c15622de2338c13ecfd1b77",
+        "revCount": 13,
         "type": "git",
         "url": "https://desktop.tailda839b.ts.net:8448/ratjerky/fibpass"
       },
