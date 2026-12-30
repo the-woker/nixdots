@@ -36,5 +36,5 @@ jobs:
 
       - name: Switch NixOS configuration
         run: |
-          sudo nixos-rebuild switch --flake .#desktop
+          /run/wrappers/bin/sudo /run/current-system/sw/bin/nixos-rebuild switch --flake .#desktop
 
