@@ -20,6 +20,7 @@ in {
         npa = "nix profile add .";
         bye = "shutdown -h now";
         nrs = "sudo nixos-rebuild switch --flake ~/nixdots#${settings.hostname}";
+        nr = "nix run";
         hms = "home-manager switch --flake ~/nixdots#${settings.name}@${settings.hostname}";
         nfu = "nix flake update";
         tat = "tmux attach -t";
