@@ -4,18 +4,35 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
+    inputs:
+      input_name:
+        description: 'Flake input to update (leave empty for normal rebuild)'
+        required: false
+        default: ''
 
 jobs:
   deploy:
-    runs-on: nix 
+    runs-on: nix
     steps:
-      - name: Checkout repository
+      - name: Checkout nixdots
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.FLAKE_UPDATE_TOKEN }}
 
-      - name: Update flake lock (optional)
+      - name: Update specific flake input
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.input_name != '' }}
         run: |
-          nix flake update
+          nix flake update "${{ inputs.input_name }}"
+          if ! git diff --quiet flake.lock; then
+            git config user.name "Forgejo Actions"
+            git config user.email "actions@desktop.tailda839b.ts.net"
+            git add flake.lock
+            git commit -m "chore(flake): update ${{ inputs.input_name }}"
+            git push
+          fi
 
       - name: Switch NixOS configuration
         run: |
           sudo nixos-rebuild switch --flake .#desktop
+
