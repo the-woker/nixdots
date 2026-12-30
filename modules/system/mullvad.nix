@@ -17,6 +17,11 @@ in {
 
     sops.secrets.i2p_desktop_ssh = {};
 
+    networking.networkmanager = {
+      enable = true;
+      dns = "systemd-resolved";
+    };
+
     sops.templates."i2pd-tunnels.conf" = lib.mkIf (settings.hostname == "thinkpad") {
       mode = "0400";
       content = ''
@@ -94,7 +99,7 @@ in {
         ${mullvadBin} auto-connect set on || true
         ${mullvadBin} lockdown-mode set on || true
         ${mullvadBin} lan set allow || true
-        ${mullvadBin} dns set default --block-ads --block-trackers || true
+        ${mullvadBin} dns set custom 1.1.1.1 9.9.9.9 || true
 
         ${mullvadBin} relay set tunnel-protocol wireguard || true
         ${mullvadBin} tunnel set wireguard --quantum-resistant off --mtu 1380 || true
