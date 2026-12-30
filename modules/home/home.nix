@@ -45,19 +45,31 @@ in {
         ssh = {
           enable = true;
           enableDefaultConfig = false;
-          matchBlocks = lib.mkIf (settings.hostname == "thinkpad") {
-            "desktop-i2p" = {
-              hostname = "127.0.0.1";
-              port = 2222;
-              user = settings.name;
-              extraOptions = {
+          settings = lib.mkMerge [
+            {
+              "desktop-forgejo" = {
+                Host = "desktop.tailda839b.ts.net";
+                User = "git";
+                Port = 2223;
+              };
+            }
+            (lib.mkIf (settings.hostname == "thinkpad") {
+              "desktop-i2p" = {
+                HostName = "127.0.0.1";
+                Port = 2222;
+                User = settings.name;
                 RequestTTY = "yes";
                 RemoteCommand = "tmux new-session -A -s main";
-                ServerAliveInterval = "15";
-                ServerAliveCountMax = "3";
+                ServerAliveInterval = 15;
+                ServerAliveCountMax = 3;
               };
-            };
-          };
+            })
+            (lib.mkIf cfg.enable {
+              "*" = {
+                IdentityFile = "/run/secrets/ssh-private";
+              };
+            })
+          ];
         };
         git = {
           enable = true;

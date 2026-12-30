@@ -106,24 +106,24 @@
     text = ''
       WALL_DIR="''${1:-$HOME/Wallpapers}"
       CACHE_DIR="$HOME/.cache/wallpicker-thumbs"
+      [ -d "$WALL_DIR" ] || exit 0
       mkdir -p "$CACHE_DIR"
 
       CHOICE=$(
-        find "$WALL_DIR" -maxdepth 2 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) | sort | while read -r img; do
+        find -L "$WALL_DIR" -maxdepth 2 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) | sort | while read -r img; do
           hash=$(sha256sum "$img" | cut -d' ' -f1)
           thumb="$CACHE_DIR/$hash.png"
           [ -f "$thumb" ] || magick "$img" -thumbnail 250x141^ -gravity center -extent 250x141 "$thumb"
-          printf 'img:%s:text:%s\n' "$thumb" "$(basename "$img")"
-        done | wofi -c "${wofiWallConf}" -s "${wofiWallStyle}"
+          printf 'img:%s:text:%s\n' "$thumb" "$img"
+        done | wofi -c "${wofiWallConf}" -s "${wofiWallStyle}" || true
       )
 
       [ -z "$CHOICE" ] && exit 0
-      FILENAME="''${CHOICE##*:text:}"
-      SELECTED=$(find "$WALL_DIR" -maxdepth 2 -type f -name "$FILENAME" | head -n 1)
+      SELECTED="''${CHOICE##*:text:}"
 
-      if [ -n "$SELECTED" ]; then
-        pkill -x wbg || true
-        wbg "$SELECTED" >/dev/null 2>&1 &
+      if [ -f "$SELECTED" ]; then
+        pkill -x '(\.wbg-wrapped|wbg)' || true
+        setsid -f wbg -s "$SELECTED" >/dev/null 2>&1
       fi
     '';
   };
