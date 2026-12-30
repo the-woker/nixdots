@@ -49,12 +49,21 @@ in {
       };
     };
 
-    # Inside modules/system/homelab/forgejo.nix
+    users.users.forgejo-runner = {
+      isSystemUser = true;
+      group = "forgejo-runner";
+    };
+    users.groups.forgejo-runner = {};
+
     systemd.services.forgejo-runner-desktop = {
       after = ["forgejo.service"];
       wants = ["forgejo.service"];
       serviceConfig = {
+        DynamicUser = lib.mkForce false;
+        User = "forgejo-runner";
+        Group = "forgejo-runner";
         NoNewPrivileges = lib.mkForce false;
+        RestrictSUIDSGID = lib.mkForce false;
         ProtectSystem = lib.mkForce false;
         ProtectHome = lib.mkForce false;
       };
