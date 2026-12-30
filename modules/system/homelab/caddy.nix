@@ -77,7 +77,19 @@ in {
           handle {
             reverse_proxy localhost:8000
           }
+        '';
 
+        "${config.networking.hostName}.{$TAILSCALE_DNS}:8446".extraConfig = ''
+          tls {
+            get_certificate tailscale
+          }
+          reverse_proxy localhost:3000
+        '';
+        "${config.networking.hostName}.{$TAILSCALE_DNS}:8447".extraConfig = ''
+          tls {
+            get_certificate tailscale
+          }
+          reverse_proxy localhost:8090
         '';
       };
     };

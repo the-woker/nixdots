@@ -30,5 +30,7 @@
     wireless.enable = true;
     vaultwarden.enable = true;
     opengym.enable = true;
+    beszel.enable = true;
+    adguardhome.enable = true;
   };
 }
