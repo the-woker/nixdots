@@ -177,6 +177,13 @@ in {
           icon = "git";
           tailscalePath = ":8448";
         };
+
+        slskd = mkWebApp {
+          name = "slskd";
+          genericName = "Soulseek Client";
+          icon = "applications-multimedia";
+          tailscalePath = "/slskd/";
+        };
       };
 
       services.mpris-proxy.enable = true;
