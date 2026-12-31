@@ -46,7 +46,7 @@ in {
         accepted_formats = CD,Digital Media,Vinyl
 
         [Search Settings]
-        search_timeout = 5000
+        search_timeout = 15000
         maximum_peer_queue = 50
         minimum_peer_upload_speed = 0
         minimum_filename_match_ratio = 0.8
