@@ -88,6 +88,7 @@ in {
           port = 5030;
           url_base = "/slskd";
           https.disabled = true;
+          authentication.disabled = true;
         };
         directories = {
           downloads = "/mnt/media/soulseek";
