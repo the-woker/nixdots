@@ -104,7 +104,7 @@ in {
     };
 
     virtualisation.oci-containers.containers.soularr = {
-      image = "mrusse08/soularr:latest";
+      image = "docker.io/mrusse08/soularr:latest";
       user = "${toString config.users.users.${settings.name}.uid}:${toString config.users.groups.jellyfin.gid}";
       extraOptions = ["--network=host"];
       environment = {
