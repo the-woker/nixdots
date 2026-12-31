@@ -23,11 +23,14 @@ in {
           if settings.hostname == "desktop"
           then "sudo nixos-rebuild switch --flake ~/nixdots#desktop"
           else ''
-            if timeout 0.5 bash -c '</dev/tcp/desktop.tailda839b.ts.net/8445' 2>/dev/null; then
-              sudo nixos-rebuild switch --flake ~/nixdots#${settings.hostname}
+            if timeout 3 bash -c '</dev/tcp/desktop.tailda839b.ts.net/22' 2>/dev/null; then
+              sudo nixos-rebuild switch \
+                --flake ~/nixdots#thinkpad \
+                --build-host ratjerky@desktop.tailda839b.ts.net \
+                --elevate=sudo
             else
-              echo "Desktop cache unreachable, building locally without remote cache/builder..."
-              sudo nixos-rebuild switch --flake ~/nixdots#${settings.hostname} --option extra-substituters "" --option builders ""
+              echo "Desktop unreachable, building locally..."
+              sudo nixos-rebuild switch --flake ~/nixdots#thinkpad --option extra-substituters "" --option builders ""
             fi
           '';
         nr = "nix run";

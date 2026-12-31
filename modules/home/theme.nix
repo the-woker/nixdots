@@ -5,7 +5,7 @@
   settings,
   ...
 }: let
-  cfg = settings.homeSettings.zsh;
+  cfg = settings.homeSettings.theme;
 in {
   config = lib.mkIf cfg.enable {
     home.packages = with pkgs; [
