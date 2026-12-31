@@ -73,9 +73,12 @@ in {
         };
         git = {
           enable = true;
-          settings.user = {
-            name = "woker";
-            email = settings.email;
+          settings = {
+            user = {
+              name = "woker";
+              email = settings.email;
+            };
+            pull.rebase = true;
           };
         };
       };
