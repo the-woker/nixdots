@@ -29,16 +29,16 @@ in {
       content = ''
         [Lidarr]
         api_key = ${config.sops.placeholder."lidarr-api-key"}
-        host_url = http://127.0.0
-        download_dir = /downloads
+        host_url = http://localhost:8686/lidarr
+        download_dir = /mnt/media/soulseek
 
         [Slskd]
         api_key = ${config.sops.placeholder."slskd-api-key"}
-        host_url = http://127.0.0
+        host_url = http://localhost:5030
+        url_base = /slskd
         download_dir = /downloads
         delete_searches = True
         stalled_timeout = 3600
-
         [Release Settings]
         use_most_common_tracknum = True
         allow_multi_disc = True
