@@ -10,7 +10,7 @@
     "radarr"
     "prowlarr"
     "seerr"
-    "flaresolverr"
+    "podman-byparr"
     "vaultwarden"
     "qbittorrent"
     "caddy"
