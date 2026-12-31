@@ -49,11 +49,11 @@ in {
         search_timeout = 5000
         maximum_peer_queue = 50
         minimum_peer_upload_speed = 0
-        minimum_filename_match_ratio = 0.5
+        minimum_filename_match_ratio = 0.8
         allowed_filetypes = flac 24/192,flac 16/44.1,flac,mp3 320,mp3
         ignored_users =
         search_for_tracks = True
-        album_prepend_artist = False
+        album_prepend_artist = True
         track_prepend_artist = True
         search_type = incrementing_page
         number_of_albums_to_grab = 10
