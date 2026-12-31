@@ -15,6 +15,8 @@ in {
         "d /mnt/media/torrents/radarr 0775 ${settings.name} jellyfin -"
         "d /mnt/media/shows 0775 ${settings.name} jellyfin -"
         "d /mnt/media/movies 0775 ${settings.name} jellyfin -"
+        "d /mnt/media/torrents/lidarr 0775 ${settings.name} jellyfin -"
+        "d /mnt/media/music 0775 ${settings.name} jellyfin -"
       ]
       else [];
 
@@ -44,6 +46,22 @@ in {
         server = {
           port = 7878;
           urlbase = "/radarr";
+        };
+        auth = {
+          method = "External";
+          required = "DisabledForLocalAddresses";
+        };
+      };
+    };
+    services.lidarr = {
+      enable = true;
+      user = settings.name;
+      group = "jellyfin";
+      openFirewall = false;
+      settings = {
+        server = {
+          port = 8686;
+          urlbase = "/lidarr";
         };
         auth = {
           method = "External";

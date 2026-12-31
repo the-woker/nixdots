@@ -47,6 +47,7 @@ in {
         sonarr.enable = lib.mkForce false;
         radarr.enable = lib.mkForce false;
         prowlarr.enable = lib.mkForce false;
+        lidarr.enable = lib.mkForce false;
         seerr.enable = lib.mkForce false;
         flaresolverr.enable = lib.mkForce false;
         vaultwarden.enable = lib.mkForce false;

@@ -127,6 +127,13 @@ in {
           icon = "radarr";
           tailscalePath = "/radarr";
         };
+
+        lidarr = mkWebApp {
+          name = "Lidarr";
+          genericName = "Musci Manager";
+          icon = "Lidarr";
+          tailscalePath = "/lidarr";
+        };
         prowlarr = mkWebApp {
           name = "Prowlarr";
           genericName = "Indexer Manager";

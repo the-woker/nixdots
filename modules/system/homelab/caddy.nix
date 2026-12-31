@@ -39,6 +39,10 @@ in {
           handle /radarr* {
             reverse_proxy localhost:7878
           }
+
+          handle /lidarr* {
+            reverse_proxy localhost:8686
+          }
           handle /prowlarr* {
             reverse_proxy localhost:9696
           }

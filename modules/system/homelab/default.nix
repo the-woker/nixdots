@@ -4,6 +4,7 @@
   ...
 }: let
   homelabServices = [
+    "lidarr"
     "jellyfin"
     "sonarr"
     "radarr"
