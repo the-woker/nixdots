@@ -49,7 +49,8 @@ in {
         prowlarr.enable = lib.mkForce false;
         lidarr.enable = lib.mkForce false;
         seerr.enable = lib.mkForce false;
-        podman-byparr.enable = lib.mkForce false;
+        slskd.enable = lib.mkForce false;
+        podman-soularr.enable = lib.mkForce false;
         vaultwarden.enable = lib.mkForce false;
         qbittorrent.enable = lib.mkForce false;
         caddy.enable = lib.mkForce false;

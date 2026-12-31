@@ -4,13 +4,14 @@
   ...
 }: let
   homelabServices = [
-    "lidarr"
     "jellyfin"
     "sonarr"
     "radarr"
+    "lidarr"
     "prowlarr"
     "seerr"
-    "podman-byparr"
+    "slskd"
+    "podman-soularr"
     "vaultwarden"
     "qbittorrent"
     "caddy"

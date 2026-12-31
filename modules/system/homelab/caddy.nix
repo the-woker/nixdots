@@ -43,6 +43,11 @@ in {
           handle /lidarr* {
             reverse_proxy localhost:8686
           }
+
+          handle /slskd* {
+            reverse_proxy localhost:5030
+          }
+
           handle /prowlarr* {
             reverse_proxy localhost:9696
           }

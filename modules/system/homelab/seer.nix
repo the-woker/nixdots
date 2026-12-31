@@ -70,14 +70,6 @@ in {
       };
     };
 
-    virtualisation.oci-containers.containers.byparr = {
-      image = "ghcr.io/thephaseless/byparr:latest";
-      ports = ["127.0.0.1:8191:8191"];
-      extraOptions = [
-        "--shm-size=1g"
-        "--tmpfs=/tmp:exec,mode=1777,size=1G"
-      ];
-    };
     services.prowlarr = {
       enable = true;
       openFirewall = false;
