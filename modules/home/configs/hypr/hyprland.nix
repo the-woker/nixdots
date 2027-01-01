@@ -80,6 +80,31 @@ in {
       enable = true;
       systemd.enable = false;
       settings = {
+        env = [
+          {
+            _args = [
+              "GDK_WAYLAND_DISABLE"
+              "ext_background_effect_manager_v1"
+            ];
+          }
+        ];
+
+        window_rule = [
+          {
+            name = "foot-opacity";
+            match = {
+              class = "^(foot)$";
+            };
+            opacity = "0.85 0.80";
+          }
+          {
+            name = "ghostty-blur";
+            match = {
+              class = "^(com\\.mitchellh\\.ghostty)$";
+            };
+            opacity = "0.99 0.99";
+          }
+        ];
         config = {
           general = {
             border_size = 0;
@@ -90,8 +115,17 @@ in {
               offset = "0 5";
               color = "rgba(00000099)";
             };
+            blur = {
+              enabled = true;
+              size = 5;
+              passes = 2;
+              new_optimizations = false; # Matches blur_optimized = 0
+              ignore_opacity = true;
+            };
           };
         };
+
+        # Only apply 0.85/0.80 opacity to Foot (Ghostty already uses background-opacity = 0.5)
 
         mod = {
           _var = "SUPER";
@@ -149,6 +183,26 @@ in {
               _args = [
                 (lib.generators.mkLuaInline "\"XF86AudioLowerVolume\"")
                 (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"wpctl set-volume @DEFAULT_SINK@ 2%-\")")
+              ];
+            }
+            {
+              _args = [
+                (lib.generators.mkLuaInline "\"XF86AudioNext\"")
+                (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"playerctl next\")")
+              ];
+            }
+
+            {
+              _args = [
+                (lib.generators.mkLuaInline "\"XF86AudioPrev\"")
+                (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"playerctl previous\")")
+              ];
+            }
+
+            {
+              _args = [
+                (lib.generators.mkLuaInline "\"XF86AudioPlay\"")
+                (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"playerctl play-pause\")")
               ];
             }
             # mouse movements

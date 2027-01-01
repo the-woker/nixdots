@@ -10,6 +10,7 @@
       clipboard-write = "allow";
       scrollback-limit = 1000000; # ~1 MB per surface instead of 10 MB
       background-opacity = 0.5;
+      background-blur = true;
       background = "#000000";
       foreground = "#e0e0e0";
 
