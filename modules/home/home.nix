@@ -103,12 +103,18 @@ in {
           name = "Color Picker";
           terminal = false;
         };
-
         hyprlock = {
           exec = "hyprlock";
           genericName = "Lock";
           name = "hyprlock";
           terminal = false;
+        };
+
+        actions = mkWebApp {
+          name = "Forgejo Actions";
+          genericName = "Forgejo Actions";
+          icon = "applications-multimedia";
+          tailscalePath = ":8448/ratjerky/nixdots/actions";
         };
         seerr = mkWebApp {
           name = "Seerr";
