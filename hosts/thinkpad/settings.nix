@@ -17,10 +17,12 @@
     disko.enable = true;
     flatpak.enable = false;
     font.enable = true;
+    forgejo.enable = false;
     jellyfin.enable = false;
     mango.enable = false;
     mullvad.enable = true;
     network.enable = true;
+    norgb.enable = false;
     nvidia.enable = false;
     obs.enable = false;
     opengym.enable = false;
@@ -32,8 +34,6 @@
     users.enable = true;
     vaultwarden.enable = false;
     windows.enable = false;
-    forgejo.enable = false;
-    norgb.enable = false;
     wireless.enable = true;
   };
 }
