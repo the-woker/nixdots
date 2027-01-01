@@ -30,7 +30,7 @@ in {
         margin: 2px 0px 2px 8px;
       }
 
-      /* Occupied tags (not empty, not currently active) */
+      /* Occupied workspaces (not empty, not currently active) */
       #workspaces button {
         color: ${third-accent};
         background-color: transparent;
@@ -41,12 +41,12 @@ in {
         margin: 1px 2px;
       }
 
-      /* Empty tags */
+      /* Empty workspaces */
       #workspaces button.empty {
         color: ${secondary-accent};
       }
 
-      /* Focused / active tag */
+      /* Focused / active workspace */
       #workspaces button.active {
         color: ${primary-accent};
       }
@@ -57,9 +57,9 @@ in {
         background: transparent;
       }
 
-
       #mpris,
-      #window {
+      #window,
+      #submap {
         background-color: #0a0a0a;
         color: ${primary-accent};
         border: 1px solid #242424;
@@ -105,11 +105,11 @@ in {
 
         modules-left = [
           "mpris"
-          "mango/window"
+          "hyprland/window"
         ];
         modules-center = [
-          "mango/workspaces"
-          "mango/layout"
+          "hyprland/workspaces"
+          "hyprland/submap"
         ];
         modules-right = [
           "clock"
@@ -118,19 +118,26 @@ in {
           "memory"
         ];
 
-        "mango/workspaces" = {
+        "hyprland/workspaces" = {
           format = "{icon}";
           format-icons = {
             default = "";
           };
+          persistent-workspaces = {
+            "*" = 9;
+          };
           on-click = "activate";
-          on-click-right = "toggle";
         };
 
-        "mango/window" = {
+        "hyprland/window" = {
           format = "{title}";
           max-length = 45;
           separate-outputs = true;
+        };
+
+        "hyprland/submap" = {
+          format = "{}";
+          tooltip = false;
         };
 
         battery = {

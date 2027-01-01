@@ -8,6 +8,7 @@
     theme.enable = true;
     wallpaper.enable = true;
     terminal = "foot";
+    hypr.enable = true;
   };
 
   systemSettings = {

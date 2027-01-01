@@ -103,7 +103,7 @@
     };
     loginShellInit = ''
       if [ "$(tty)" = /dev/tty1 ]; then
-        exec mango -c ~/.config/mango/config.toml
+        exec start-hyprland
       fi
     '';
   };

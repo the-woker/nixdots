@@ -20,7 +20,7 @@
 in {
   imports =
     files
-    ++ [./fastfetch]
+    ++ [./fastfetch ./hypr]
     ++ lib.optionals (builtins.elem settings.homeSettings.terminal ["ghostty" "foot"]) [
       ./${settings.homeSettings.terminal}.nix
     ];

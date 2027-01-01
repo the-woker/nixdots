@@ -7,6 +7,7 @@
     theme.enable = true;
     zsh.enable = true;
     terminal = "ghostty";
+    hypr.enable = true;
   };
   systemSettings = {
     arr.enable = true;
