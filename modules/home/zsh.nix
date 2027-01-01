@@ -34,6 +34,7 @@ in {
             fi
           '';
         nr = "nix run";
+        nb = "nix build";
         hms = "home-manager switch --flake ~/nixdots#${settings.name}@${settings.hostname}";
         nfu = "nix flake update";
         tat = "tmux attach -t";
