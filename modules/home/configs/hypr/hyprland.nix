@@ -128,7 +128,7 @@ in {
 
             {
               _args = [
-                (lib.generators.mkLuaInline "mod .. \" + B\"")
+                (lib.generators.mkLuaInline "mod .. \" + W\"")
                 (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"wallpicker\")")
               ];
             }
@@ -247,15 +247,21 @@ in {
           ]
           ++ tagBinds;
 
-        on = {
-          _args = [
-            "hyprland.start"
-            (lib.generators.mkLuaInline "function()\n  hl.exec_cmd(\"waybar\")\nend")
-            (lib.generators.mkLuaInline "function()\n  hl.exec_cmd(\"mpris-proxy\")\nend")
-            (lib.generators.mkLuaInline "function()\n  hl.exec_cmd(\"wbg -s /home/${settings.name}/nixdots/hosts/berserk.png\")\nend")
-            (lib.generators.mkLuaInline "function()\n  hl.exec_cmd(\"hyprlock\")\nend")
-          ];
-        };
+        on = [
+          {
+            _args = [
+              "hyprland.start"
+              (lib.generators.mkLuaInline ''
+                function()
+                  hl.exec_cmd("waybar")
+                  hl.exec_cmd("mpris-proxy")
+                  hl.exec_cmd("${lib.getExe pkgs.wbg} -s /home/${settings.name}/nixdots/hosts/berserk.png")
+                  hl.exec_cmd("hyprlock")
+                end
+              '')
+            ];
+          }
+        ];
       };
     };
   };
