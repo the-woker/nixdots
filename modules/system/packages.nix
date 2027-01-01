@@ -159,6 +159,7 @@ in {
       nftables
       openrgb
       dig
+      trash-cli
     ]
     ++ (with pkgs.unstable; [
       ])
