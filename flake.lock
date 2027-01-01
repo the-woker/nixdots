@@ -23,11 +23,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1798765607,
-        "narHash": "sha256-SoQbYjqRxhPF8Jren2JYAA9+mMj0R78ei4HXpAK855A=",
+        "lastModified": 1798771990,
+        "narHash": "sha256-i536MOsupEKaz8nUiJkYWYZJLi2DsrCIGq3AndvNQNo=",
         "ref": "refs/heads/main",
-        "rev": "4106932356dbef9d4f6606d2fcec43641437a940",
-        "revCount": 13,
+        "rev": "cbfa9b9aaacf81084cc7177fb4b468524e14da17",
+        "revCount": 14,
         "type": "git",
         "url": "https://desktop.tailda839b.ts.net:8448/ratjerky/c"
       },
