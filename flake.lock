@@ -472,11 +472,11 @@
         "wrappers": "wrappers"
       },
       "locked": {
-        "lastModified": 1798774473,
-        "narHash": "sha256-RqHdiEJlcTlKc7QxHQ5eg2bKJQR/zZLdKo25ENWIFIU=",
+        "lastModified": 1798774506,
+        "narHash": "sha256-pXRfcqsNlMxABL+lFh58jgwSbbA2eh6zfCghckCUho4=",
         "ref": "refs/heads/main",
-        "rev": "02d545d825b09b27d0a59c456d16d09317ca0e85",
-        "revCount": 36,
+        "rev": "12e82ce3cfdb9b8d03d78b42cda62fc59de48474",
+        "revCount": 37,
         "type": "git",
         "url": "https://desktop.tailda839b.ts.net:8448/ratjerky/nvim.git"
       },
