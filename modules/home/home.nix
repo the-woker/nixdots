@@ -103,6 +103,13 @@ in {
           name = "Color Picker";
           terminal = false;
         };
+
+        hyprlock = {
+          exec = "hyprlock";
+          genericName = "Lock";
+          name = "hyprlock";
+          terminal = false;
+        };
         seerr = mkWebApp {
           name = "Seerr";
           genericName = "Media Request Manager";

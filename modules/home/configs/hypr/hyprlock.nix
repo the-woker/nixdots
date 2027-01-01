@@ -5,6 +5,21 @@
   ...
 }: let
   cfg = settings.homeSettings.hypr;
+  song-status = pkgs.writeShellApplication {
+    name = "song-status";
+    runtimeInputs = [pkgs.playerctl];
+    text = ''
+      out="$(playerctl -p playerctld,bluez metadata --format '   {{ title }} - {{ artist }}' 2>/dev/null \
+        || playerctl metadata --format '   {{ title }} - {{ artist }}' 2>/dev/null \
+        || true)"
+
+      if [ -n "$out" ]; then
+        printf '%s\n' "$out"
+      else
+        printf ' \n'
+      fi
+    '';
+  };
 in {
   config = lib.mkIf cfg.enable {
     programs.hyprlock = {
@@ -63,7 +78,7 @@ in {
           # Song status (top-left, using playerctl instead of missing ~/.config/Scripts/song-status)
           {
             monitor = "";
-            text = ''cmd[update:1000] ${pkgs.playerctl}/bin/playerctl metadata --format "   {{ title }} - {{ artist }}" 2>/dev/null || echo ""'';
+            text = "cmd[update:1000] ${song-status}/bin/song-status";
             color = "rgba(242, 243, 244, 0.75)";
             font_size = 14;
             font_family = "SF Pro Text";
@@ -71,7 +86,6 @@ in {
             halign = "left";
             valign = "center";
           }
-          # Date
           {
             monitor = "";
             text = ''cmd[update:1000] echo "$(date +"%A, %B %d")"'';
