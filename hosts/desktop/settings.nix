@@ -18,7 +18,6 @@
     font.enable = true;
     forgejo.enable = true;
     jellyfin.enable = true;
-    mango.enable = true;
     mullvad.enable = true;
     network.enable = true;
     norgb.enable = true;

@@ -20,7 +20,6 @@
     font.enable = true;
     forgejo.enable = false;
     jellyfin.enable = false;
-    mango.enable = false;
     mullvad.enable = true;
     network.enable = true;
     norgb.enable = false;

@@ -37,10 +37,6 @@
       url = "github:naurissteins/Veila";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    mango = {
-      url = "github:mangowm/mango";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     bbport.url = "git+https://desktop.tailda839b.ts.net:8448/ratjerky/bbport";
     jellyfin-theme.url = "git+https://desktop.tailda839b.ts.net:8448/ratjerky/jellyfin-theme";
   };
