@@ -141,7 +141,6 @@ in {
       upscayl-ncnn
       usbutils
       uxplay
-      vesktop
       vim
       vlc
       vulkan-headers
