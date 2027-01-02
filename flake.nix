@@ -38,6 +38,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     bbport.url = "git+https://desktop.tailda839b.ts.net:8448/ratjerky/bbport";
+    mysort.url = "git+https://desktop.tailda839b.ts.net:8448/ratjerky/mysort";
     jellyfin-theme.url = "git+https://desktop.tailda839b.ts.net:8448/ratjerky/jellyfin-theme";
   };
 

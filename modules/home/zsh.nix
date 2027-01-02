@@ -1,6 +1,7 @@
 {
   lib,
   settings,
+  config,
   ...
 }: let
   cfg = settings.homeSettings.zsh;
@@ -8,6 +9,7 @@ in {
   config = lib.mkIf cfg.enable {
     programs.zsh = {
       enable = true;
+      dotDir = "${config.xdg.configHome}/zsh";
 
       enableCompletion = true;
       autosuggestion.enable = true;
@@ -104,11 +106,13 @@ in {
         bindkey -s '^T' '[ -z "$TMUX" ] && tmux\n'
         bindkey -s '^E' 'y\n'
 
-        eval "$(starship init zsh)"
-        eval "$(zoxide init zsh)"
-        eval "$(direnv hook zsh)"
+        # eval "$(starship init zsh)"
+        # eval "$(zoxide init zsh)"
+        # eval "$(direnv hook zsh)"
 
-        echo -ne '\e[6 q'
+        if [[ -o interactive ]]; then
+          echo -ne '\e[6 q'
+        fi
       '';
     };
 

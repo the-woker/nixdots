@@ -55,122 +55,123 @@ in {
   ];
   environment.systemPackages = with pkgs;
     [
-      vim
-      wget
-      curl
-      git
-      luarocks
-      zsh
-      playerctl
-      pamixer
-      zoxide
-      starship
+      age
+      alsa-utils
+      aria2
+      avahi
       blueman
-      nodejs
+      bluetui
+      bluez-experimental
+      brightnessctl
+      bt-connect
+      btop
       clang
       clang-tools
-      libclang
-      lua
-      stylua
-      unzip
+      cmake
+      curl
+      dig
+      direnv
+      dmidecode
+      exfat
+      fastfetch
+      fd
+      ffmpeg
+      file
+      freefont_ttf
+      fzf
+      ghostscript
+      ghostty
+      git
+      github-cli
+      glfw
       glslang
+      gnat15
+      gnumake
+      grim
+      gum
+      helvum
+      icu
+      jellyfin-desktop
+      jq
+      libclang
+      libreoffice
+      limine-full
+      lm_sensors
+      lswt
+      lua
+      luarocks
+      masterpdfeditor4
+      mkvtoolnix
+      mpv
+      nftables
+      nil
+      ninja
+      nix-prefetch-github
+      nix-search-tv
+      nixfmt
+      nixpkgs-fmt
+      nodejs
+      nvtop
+      openrgb
+      pamixer
+      paps
+      pciutils
+      pdfminer
+      pinentry-gnome3
+      playerctl
+      protonmail-desktop
+      protonup-qt
+      psmisc
+      python3
+      ranger
+      recomplauncher
+      rofi
+      satty
+      slurp
+      smem
+      sops
+      spotifywm
+      starship
+      stylua
+      thunderbird-bin
+      tmux
+      trash-cli
+      unrar
+      unzip
+      upscayl-ncnn
+      usbutils
+      uxplay
+      vesktop
+      vim
+      vlc
       vulkan-headers
       vulkan-loader
       vulkan-validation-layers
-      cmake
-      ninja
-      btop
-      nixpkgs-fmt
-      nil
-      fzf
-      direnv
-      fastfetch
-      alsa-utils
-      gnat15
-      nix-prefetch-github
-      freefont_ttf
-      glfw
-      zip
-      python3
-      file
-      icu
-      age
-      sops
-      vlc
-      protonup-qt
-      unrar
-      jq
-      limine-full
-      wl-clipboard
-      grim
-      satty
-      slurp
-      ffmpeg
-      wl-color-picker
-      tmux
-      usbutils
-      psmisc
-      yt-dlp
-      nvtop
-      lm_sensors
-      dmidecode
-      wine
-      nix-search-tv
-      bluez-experimental
-      nixfmt
-      bluetui
-      uxplay
-      avahi
-      gum
-      helvum
-      wofi
-      github-cli
-      upscayl-ncnn
-      pciutils
-      wl-clip-persist
-      masterpdfeditor4
-      brightnessctl
-      smem
-      gnumake
-      spotifywm
-      pdfminer
-      fd
-      bt-connect
-      ghostscript
-      paps
-      vesktop
-      lswt
-      thunderbird-bin
-      ranger
-      pinentry-gnome3
-      wtype
-      rofi
       wbg
+      wget
+      wine
+      wl-clip-persist
+      wl-clipboard
+      wl-color-picker
+      wofi
+      wtype
       xrdb
-      libreoffice
-      protonmail-desktop
-      mkvtoolnix
-      exfat
-      ghostty
-      jellyfin-desktop
-      mpv
-      recomplauncher
-      aria2
-      nftables
-      openrgb
-      dig
-      trash-cli
+      yt-dlp
+      zip
+      zoxide
+      zsh
     ]
     ++ (with pkgs.unstable; [
       ])
     ++ map targetSystem (
       with inputs; [
-        c
         bbport
-        newp
-        quad
+        c
         fibpass
+        mysort
+        newp
         nu
+        quad
       ]
     );
 }
